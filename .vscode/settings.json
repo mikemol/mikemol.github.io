@@ -87,5 +87,8 @@
             "language": "markdown",
             "scheme": "file"
         }
-    ]
+    ],
+    "[markdown]": {
+        "editor.wordWrap": "wordWrapColumn"
+    }
 }
