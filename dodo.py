@@ -11,6 +11,39 @@ DOCS_DIR = pathlib.Path("docs")
 POSTS_DIR = pathlib.Path("posts")
 
 
+# ⚑ THE RENDERER IS PINNED TO AN IMAGE THIS REPO BUILDS (Containerfile.render).
+# A .dot does not determine its own picture — graphviz 2.38 and 14.1.2 lay the same
+# source out with zero shared geometry — so the renderer is a source input, and
+# leaving it to the host split this corpus into 29 files from 2014 and 10 from now.
+# The host ALSO cannot render 12 of them at all: Ubuntu ships graphviz without
+# libgvplugin-neato-layout, so circo/fdp/neato/osage/patchwork/twopi fail outright.
+# Building the image answers both without sudo and without adopting a third version.
+RENDER_IMAGE = "localhost/mikemol-render:14.1.2"
+
+
+def _render_prefix():
+    """The argv prefix that runs `dot` inside the pinned image, or [] to use the host.
+
+    Falls back to the host binary when podman or the image is unavailable, so a
+    checkout without a built image still renders the `dot`-layout diagrams instead
+    of failing — the same lesson as the PNG optimizer: an unavailable tool must
+    degrade, not block.
+    """
+    if not shutil.which("podman"):
+        return []
+    try:
+        r = subprocess.run(["podman", "image", "exists", RENDER_IMAGE], timeout=30)
+        if r.returncode != 0:
+            return []
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return ["podman", "run", "--rm", "-v", f"{pathlib.Path.cwd()}:/work:z",
+            "-w", "/work", RENDER_IMAGE]
+
+
+_RENDER = _render_prefix()
+
+
 def _find_oxipng():
     """Absolute path to oxipng, or None — mise owns it (see mise.toml).
 
@@ -97,8 +130,8 @@ def task_assets():
         png_file = dot_file.with_suffix(".png")
 
         actions = [
-            f"dot -Tsvg -o {svg_file} {dot_file}",
-            f"dot -Tpng -o {png_file} {dot_file}",
+            _RENDER + ["dot", "-Tsvg", "-o", str(svg_file), str(dot_file)],
+            _RENDER + ["dot", "-Tpng", "-o", str(png_file), str(dot_file)],
         ]
         # ⚑ OPTIMIZATION IS CONDITIONAL, AND ITS ABSENCE MUST NOT BLOCK A RENDER.
         # This step was `pngquant … && pngcrush …` with neither tool installed, so
@@ -114,7 +147,7 @@ def task_assets():
         # rendered colour outranks file size — this repo publishes a colorblind-safe
         # palette, and quantizing it is the one transform that could perturb it.
         if _OXIPNG:
-            actions.append(f"{_OXIPNG} -o 4 --strip safe -q {png_file}")
+            actions.append([_OXIPNG, "-o", "4", "--strip", "safe", "-q", str(png_file)])
 
         yield {
             "name": str(dot_file.relative_to(DOCS_DIR)),

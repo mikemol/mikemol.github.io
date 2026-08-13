@@ -1,0 +1,71 @@
+# Containerfile.render — the renderer this repo's diagrams are defined by.
+#
+# ⚑ THE RENDERER IS PART OF THE SOURCE, NOT PART OF THE MACHINE. A .dot file does
+# not determine its own picture: graphviz 2.38 and 14.1.2 lay out the SAME source
+# with zero shared geometry strings, so "which version rendered this" is an input to
+# every committed .svg/.png. Leaving that input to whatever the host happened to have
+# is what split this corpus in two — 29 files rendered by 2.38.0 (2014) and 10 by
+# 14.1.2, differing for no reason anyone chose.
+#
+# ⚑ AND THE HOST COULD NOT RENDER 12 OF THEM AT ALL. Ubuntu ships graphviz WITHOUT
+# libgvplugin-neato-layout, so circo/fdp/neato/osage/patchwork/twopi — every engine
+# except `dot` — failed with "Layout type not recognized". The available answers were
+# all bad: sudo apt (ties the build to one machine), or a stock alpine/nixery image
+# (graphviz 12.2.1, a THIRD version, re-splitting the corpus). Building the image is
+# the answer that fixes the tooling instead of routing around it.
+#
+# Pinned to ubuntu:26.04 because its graphviz is 14.1.2-1ubuntu1 — the same version
+# the host carries, so adopting this image does not regress the 10 files already
+# rendered at 14.1.2 and does not force a version choice nobody asked for.
+FROM docker.io/ubuntu:26.04
+
+# graphviz                     the renderer
+# libgvplugin-neato-layout8    circo/fdp/neato/osage/patchwork/twopi — NOT a
+#                              dependency of `graphviz`, and its absence is the
+#                              whole reason 12 diagrams could not be rebuilt
+# gsfonts                      ⚑ THE FONT IS A LAYOUT INPUT. graphviz asks
+#                              fontconfig for "Times,serif" and MEASURES the label
+#                              to size its node. With only fonts-liberation the
+#                              container resolved Liberation Serif where the host
+#                              resolves Nimbus Roman, and every render came out
+#                              sub-pixel different (rx=83.08 vs 83.6, width 580 vs
+#                              581pt) — same layout, different text metrics. gsfonts
+#                              provides Nimbus Roman, which took the corpus from
+#                              "every file differs" to 21 of 27 byte-identical.
+#
+#                              ⚑ THE REMAINING SIX ARE NOT FIXED BY A FONT PACKAGE.
+#                              blog-workflow and its relatives still land 1pt narrower
+#                              (580 vs 581) with the same font family, the same bold
+#                              and italic faces, and identical fontconfig hinting —
+#                              the delta is sub-pixel width accumulation across their
+#                              multi-line `\n` labels, where the host's and Ubuntu's
+#                              builds of Nimbus Roman round a fraction differently.
+#                              It is deterministic on BOTH sides (three runs each,
+#                              stable), so it is an environment difference and not
+#                              nondeterminism. That is exactly why the renderer is
+#                              pinned HERE: once this image owns every render, the
+#                              host's rounding stops being an input at all.
+# fonts-liberation             kept: the sans/mono fallbacks a diagram may name
+#
+# oxipng is deliberately NOT here: Ubuntu does not package it, and mise already
+# pins it per-checkout (mise.toml). PNG optimization is lossless and post-hoc, so it
+# does not affect what the renderer produced — the reproducibility that matters is
+# the LAYOUT, and that is what this image owns.
+RUN apt-get update -qq \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      graphviz \
+      libgvplugin-neato-layout8 \
+      gsfonts \
+      fonts-liberation \
+ && rm -rf /var/lib/apt/lists/*
+
+# Fail the BUILD, not the first render, if the plugin set is incomplete: `dot -c`
+# registers plugins and the engines must all resolve.
+RUN dot -V \
+ && for engine in dot neato circo fdp twopi osage patchwork; do \
+      echo 'digraph{a->b}' | dot -K"$engine" -Tsvg >/dev/null \
+        || { echo "MISSING LAYOUT ENGINE: $engine" >&2; exit 1; }; \
+    done \
+ && echo "all layout engines resolve"
+
+WORKDIR /work
