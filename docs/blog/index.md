@@ -2,6 +2,8 @@
 
 A collection of posts...
 
+### 2026
+* [Earley Parsing As Deductive Unfolding](2026/06/26/earley-parsing-as-deductive-unfolding/index.md)
 ### 2022
 * [Phoenix Guards Pt 1](2022/09/01/phoenix-guards-pt-1/index.md)
 * [Mike Writes](2022/08/31/mike-writes/index.md)
@@ -21,5 +23,5 @@ A collection of posts...
 * [Blog Workflow](2018/01/09/blog-workflow/index.md)
 * [Graphviz Jekyll Js](2018/01/07/graphviz-jekyll-js/index.md)
 * [Ifttt Integration Test F1Edfb94 570F 48C3 98A7 8Baf826205C4](2018/01/06/ifttt-integration-test-f1edfb94-570f-48c3-98a7-8baf826205c4/index.md)
-* [Here I Go Again With A Blog](2018/01/05/here-i-go-again-with-a-blog/index.md)
 * [Blank Renders](2018/01/05/blank-renders/index.md)
+* [Here I Go Again With A Blog](2018/01/05/here-i-go-again-with-a-blog/index.md)

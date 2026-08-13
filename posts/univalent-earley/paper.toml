@@ -1,0 +1,21 @@
+[paper]
+title = "Earley Parsing as Deductive Unfolding"
+subtitle = "Every claim about the algorithm below is checked by a real Earley recognizer embedded in this post — an unverified sentence does not ship."
+rubric = "rubric.tsv"
+warrants = ["warrants.bib"]
+out = "paper.md"
+numbered = false       # a blog post reads better with unnumbered sections
+references = false      # no bibliography section — the claims are the citations
+
+# Custom check type: `claim:<key>` runs the per-claim witness in checks/earley.py,
+# a real Earley recognizer that asserts the specific property each claim names.
+[checks.claim]
+cmd = "python3 checks/earley.py {target}"
+
+# Blog metadata — read by the build seam (scripts/build_posts.py) to emit the
+# front-matter mkdocs wants; ignored by the paperkit engine itself.
+[blog]
+date = "2026-06-26"
+slug = "earley-parsing-as-deductive-unfolding"
+categories = ["parsing", "logic"]
+out = "docs/blog/2026/06/26/earley-parsing-as-deductive-unfolding/index.md"
