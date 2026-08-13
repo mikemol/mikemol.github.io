@@ -1,6 +1,7 @@
 # dodo.py
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -8,6 +9,27 @@ import tomllib
 # Define the base directory for all documentation
 DOCS_DIR = pathlib.Path("docs")
 POSTS_DIR = pathlib.Path("posts")
+
+
+def _find_oxipng():
+    """Absolute path to oxipng, or None — mise owns it (see mise.toml).
+
+    Resolved once, by path rather than by shell lookup, because doit's actions run
+    under /bin/sh without mise's shims on PATH. `mise which` is the authority; a
+    bare PATH hit is accepted as a fallback for a checkout that manages it another
+    way. Returning None is a supported state: the render still happens, unoptimized.
+    """
+    try:
+        r = subprocess.run(["mise", "which", "oxipng"], capture_output=True,
+                           text=True, timeout=15)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return shutil.which("oxipng")
+
+
+_OXIPNG = _find_oxipng()
 
 
 def _post_projects():
@@ -69,24 +91,36 @@ def task_assets():
     Regenerate SVG and PNG assets from their source .dot files.
     This task will only run if a .dot file has been modified.
     """
-    dot_files = list(DOCS_DIR.glob("**/*.dot"))
+    dot_files = sorted(DOCS_DIR.glob("**/*.dot"))
     for dot_file in dot_files:
         svg_file = dot_file.with_suffix(".svg")
         png_file = dot_file.with_suffix(".png")
-        
+
+        actions = [
+            f"dot -Tsvg -o {svg_file} {dot_file}",
+            f"dot -Tpng -o {png_file} {dot_file}",
+        ]
+        # ⚑ OPTIMIZATION IS CONDITIONAL, AND ITS ABSENCE MUST NOT BLOCK A RENDER.
+        # This step was `pngquant … && pngcrush …` with neither tool installed, so
+        # every asset task died at exit 127 on the FIRST .dot alphabetically and no
+        # diagram in the tree could be re-rendered at all — a colour fix in five
+        # sources sat unrendered because an optional size step was mandatory. The
+        # evidence it had not run in years is in the tree: the committed PNGs are
+        # truecolor, not the 8-bit palette pngquant would have produced.
+        #
+        # oxipng replaces pngcrush (lossless recompression) and is pinned in
+        # mise.toml so it travels with the checkout. pngquant is NOT replaced: it is
+        # lossy quantization, oxipng has no equivalent mode, and correctness of the
+        # rendered colour outranks file size — this repo publishes a colorblind-safe
+        # palette, and quantizing it is the one transform that could perturb it.
+        if _OXIPNG:
+            actions.append(f"{_OXIPNG} -o 4 --strip safe -q {png_file}")
+
         yield {
             "name": str(dot_file.relative_to(DOCS_DIR)),
             "file_dep": [dot_file],
             "targets": [svg_file, png_file],
-            "actions": [
-                f"dot -Tsvg -o {svg_file} {dot_file}",
-                f"dot -Tpng -o {png_file} {dot_file}",
-                # Add optimization commands for PNGs
-                (
-                    f"pngquant --force --ext .png --quality 95-100 {png_file} && "
-                    f"pngcrush -ow -brute -l 9 -q {png_file}"
-                ),
-            ],
+            "actions": actions,
             "clean": True,
         }
 
