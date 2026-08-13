@@ -14,10 +14,13 @@ docs/blog/index.md
 site/
 Thumbs.db
 
-# Build output of scripts/build_posts.py: paperkit gates posts/<project>/, then this
-# seam prepends front-matter and writes the published post here. The SOURCE is the
-# project under posts/; these are re-derivable from it and must not be hand-edited.
-docs/blog/2026/
+# ⚑ PUBLISHED POSTS ARE TRACKED, THOUGH scripts/build_posts.py GENERATES THEM.
+# They were briefly ignored here as "re-derivable build output"; that broke the site.
+# The published tree IS what mkdocs serves, and dodo.py's task_index builds the blog
+# index by globbing docs/blog/**/index.md — so on a fresh clone the post was absent,
+# the index regenerated without it, and it vanished from the site entirely. This repo's
+# standing precedent is the same: all 39 .png and .svg renders are tracked despite the
+# *.png rule above. Regenerate with build_posts.py; never hand-edit under docs/blog/.
 
 # paperkit's grade cache — machine state keyed to an engine hash, per-checkout.
 posts/*/.delta-cache.json
