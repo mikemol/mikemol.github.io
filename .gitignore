@@ -11,5 +11,18 @@ __pycache__/
 *$py.class
 # Dynamically generated.
 docs/blog/index.md
-site/   
+site/
 Thumbs.db
+
+# Build output of scripts/build_posts.py: paperkit gates posts/<project>/, then this
+# seam prepends front-matter and writes the published post here. The SOURCE is the
+# project under posts/; these are re-derivable from it and must not be hand-edited.
+docs/blog/2026/
+
+# paperkit's grade cache — machine state keyed to an engine hash, per-checkout.
+posts/*/.delta-cache.json
+
+# The summit drop zone: incoming letters must not dirty this tree.
+# Ruling: ~/github/summit/proceedings/rulings/inbox-drop-zone.md
+# Ignored from HERE rather than by a file inside it, so provisioning adds nothing to git status.
+/inbox/

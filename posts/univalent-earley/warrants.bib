@@ -1,0 +1,74 @@
+% warrants.bib — the claims of "Earley Parsing as Deductive Unfolding".
+% Each @misc entry is one independently-checkable claim: a statement, the rubric
+% section it belongs to, its prose-order dependency (from), the connector that
+% attaches it to its predecessor (join), the grounding it rests on (rests-on,
+% projected as cross-references), and its verifier (check).  The projector weaves
+% these into prose; the gate ships the post only if every cited claim's witness in
+% checks/earley.py passes.  check grammar:  claim:<key>  runs that witness.
+
+% ── thesis ───────────────────────────────────────────────────────────────────
+@misc{thesis,
+  section = {thesis},
+  claim   = {parsing a string against a grammar is not a search but a deductive unfolding --- the mechanical revelation of whether the string follows from the grammar's rules},
+  check   = {claim:no-backtracking}
+}
+@misc{chart-tableau,
+  section = {thesis}, from = {thesis}, join = {, and },
+  claim   = {the Earley chart is the tableau of that deduction: one column of proven items for each position in the input},
+  rests-on = {thesis},
+  check   = {claim:chart-shape}
+}
+
+% ── grammar ──────────────────────────────────────────────────────────────────
+@misc{seed,
+  section = {grammar},
+  claim   = {a grammar is the axiomatic seed --- a finite set of rules from which an unbounded language of valid strings unfolds},
+  check   = {claim:decides-membership}
+}
+@misc{concat-and,
+  section = {grammar}, from = {seed}, join = {; },
+  claim   = {concatenation is logical conjunction, a composite rule that holds only when every one of its parts does},
+  check   = {claim:concatenation-and}
+}
+@misc{alt-or,
+  section = {grammar}, from = {concat-and}, join = {, while },
+  claim   = {alternation is logical disjunction, a rule offering a choice that any one of its alternatives satisfies},
+  check   = {claim:alternation-or}
+}
+
+% ── parsing ──────────────────────────────────────────────────────────────────
+@misc{predict,
+  section = {parsing},
+  claim   = {prediction opens a sub-goal --- to seek a nonterminal is to admit every one of its rules as something that might be proven here},
+  check   = {claim:predict-expands}
+}
+@misc{scan,
+  section = {parsing}, from = {predict}, join = {; },
+  claim   = {scanning discharges a terminal against the evidence, consuming an input symbol that matches what a rule awaits},
+  check   = {claim:scan-consumes}
+}
+@misc{complete,
+  section = {parsing}, from = {scan}, join = {; and },
+  claim   = {completion is Modus Ponens, a fully proven [sub-goal](@predict) advancing every goal that was waiting upon it},
+  rests-on = {predict, scan},
+  check   = {claim:completer-modus-ponens}
+}
+
+% ── fixpoint ─────────────────────────────────────────────────────────────────
+@misc{closure,
+  section = {fixpoint},
+  claim   = {each column is driven to a fixed point, deducing new items until no rule can add another},
+  check   = {claim:chart-closed}
+}
+@misc{accept,
+  section = {fixpoint}, from = {closure}, join = {, and },
+  claim   = {the string is a [theorem](@thesis) of the grammar exactly when the final column holds a [completed](@complete) start rule spanning the whole input},
+  rests-on = {thesis, complete},
+  check   = {claim:acceptance}
+}
+@misc{left-rec,
+  section = {fixpoint}, from = {accept}, join = {; and so },
+  claim   = {because the deduction is a [fixed point](@closure) and never a [backtracking search](@thesis), even a left-recursive rule terminates},
+  rests-on = {thesis, closure},
+  check   = {claim:left-recursion}
+}

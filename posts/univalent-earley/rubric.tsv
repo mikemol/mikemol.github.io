@@ -1,0 +1,6 @@
+# rubric.tsv — the sections of this post, in document order.
+# key <TAB> heading title
+thesis	Parsing as Deductive Unfolding
+grammar	The Grammar as Axiomatic Seed
+parsing	The Three Inference Rules
+fixpoint	Fixed Point, Acceptance, and Left Recursion
