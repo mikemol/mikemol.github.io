@@ -5,8 +5,8 @@ digraph {
     newrank=true
     {
         rank=same
-        node [color="#F0E444" fontcolor=black shape=box]
-        edge [constraint=false color="#f0E444"]
+        node [color="#F0E442" fontcolor=black shape=box]
+        edge [constraint=false color="#F0E442"]
         sh_nn [label="Sh\nNon-Login\nNon-Interactive"]
         sh_ni [label="Sh\nNon-Login\nInteractive"]
         sh_ln [label="Sh\nLogin\nNon-Interactive"]
@@ -72,7 +72,7 @@ digraph {
     edge [color="orange"]
     sh_ni -> sh_ni_env -> sh_ni_running
     
-    edge [color="#35b4e9"]
+    edge [color="#56B4E9"]
     sh_ln -> sh_ln_home_profile -> sh_ln_running
 
     edge [color="#009e73"]
