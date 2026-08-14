@@ -1,0 +1,48 @@
+[paper]
+title = "A Color-Safe Palette"
+rubric = "rubric.tsv"
+warrants = ["warrants.bib"]
+out = "paper.md"
+numbered = false
+references = false
+
+# ⚑ THE Δ SANDBOX ROOT IS DECLARED, NOT INFERRED. The mutation grader copies a
+# bounded root into a clean sandbox and re-runs each check there. Inferred, that root
+# would be this project's parent (`posts/`) — and `corpus-conforms` reaches past it,
+# to the repo's docs/assets/**/*.dot, which is exactly what makes that check a claim
+# about the REPOSITORY rather than a restatement of the table. Undeclared it graded
+# `broken` ("check does not pass in a pristine sandbox"), not because the check is
+# wrong but because the sandbox could not see what it checks. Two levels up is the
+# honest bounded root.
+#
+# This is el-openglo's `declared-relative-root` route out of summit's
+# friction-delta-sandbox-root, the most-seconded friction on that floor — four
+# delegates, four routes. This repo is the fourth to need it and the first to hit it
+# from a witness that deliberately refuses to pass vacuously: told it can see no
+# corpus, `corpus-conforms` fails rather than reporting success over an empty set, so
+# in an unbounded sandbox it is `broken` precisely BECAUSE it declines to be
+# `vacuous`. That trade is the finding.
+root = "../.."
+
+# Custom check type: `claim:<key>` runs the named witness in checks/palette.py.
+[checks.claim]
+cmd = "python3 checks/palette.py {target}"
+
+# ⚑ THE TABLES ARE EMITTED, NOT AUTHORED. Each entry names a rubric section and the
+# `--emit-table` mode whose output is composed into that section by the build seam
+# (scripts/build_posts.py). The witness owns the rows; the document renders them.
+#
+# They are NOT carried inside a claim: paperkit rewrites a pipe table's `| --- |`
+# separator to `| — |` in a claim field and silently destroys the table
+# (filed as friction-claim-table-separator-becomes-emdash). The raw-comment hatch
+# would evade that, and is deliberately unused — a table passed through as opaque
+# text is not in the claim-DAG at all, so nothing could grade it.
+[tables]
+percentages = "percent"
+hex = "hex"
+
+[blog]
+date = "2018-02-11"
+slug = "color-safe-palette"
+categories = ["technique", "colorblind"]
+out = "docs/blog/2018/02/11/color-safe-palette/index.md"

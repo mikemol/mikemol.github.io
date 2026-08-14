@@ -1,0 +1,9 @@
+# rubric.tsv — the sections of this post, in document order.
+# key <TAB> heading title
+#
+# The two table sections keep the published headings verbatim: this post is a
+# migration of an existing 2018 post, and the republished file must be
+# byte-identical to what is already committed.
+motivation	Why this page exists
+percentages	Percentages RGB, CMYK
+hex	0-255 Range, Hex and Combined-hex
