@@ -139,9 +139,77 @@ CHECKS = {
 }
 
 
+# ⚑ THE TABLE IS A PROJECTION AND NEVER A SOURCE. The published tables are EMITTED
+# from the dicts above rather than hand-written and checked afterwards, which is a
+# stronger guarantee than any check: a transcription slip stops being a defect that
+# a witness catches and becomes a state that cannot be represented.
+#
+# This post is the case that proves it. `#35B4E9` sat in five committed diagrams and
+# was not a random typo — 35 is sky blue's R *percentage*, from the OTHER table on
+# this very page, transcribed into the hex column where 56 belonged. Emitted, that
+# is unrepresentable: the hex column can only come from PALETTE, which holds no 35.
+#
+# The shape is substrate's (catalog/reuse-index.md, 963 rows generated from
+# typechecked Agda cores), filed to summit as corroboration-table-as-projection-
+# substrate. What that filing states it CANNOT show is whether the inversion
+# survives being attached to a claim-DAG — which is what this post tests.
+#
+# GFM is emitted deliberately: `| --- |` separators, because paperkit rewrites them
+# to `| — |` inside a claim field and destroys the table
+# (friction-claim-table-separator-becomes-emdash). The tables are therefore composed
+# into the document by the build seam, NOT smuggled through a claim as raw text.
+def _swatch(name):
+    """The name cell: the colour's own name, rendered IN that colour.
+
+    ⚑ THE SWATCH IS GENERATED FROM THE SAME ROW IT LABELS. The published post wrote
+    this span by hand in both tables, which is a third place a hex could be
+    mistyped — and the worst one, because a wrong swatch colour is invisible to a
+    reader who cannot see the difference, which is precisely this post's audience.
+    Emitted from PALETTE, the swatch cannot disagree with the value beside it.
+    """
+    return f'<span style="color:{PALETTE[name][3]}; font-weight:bold"> {name} </span>'
+
+
+def emit_hex_table():
+    """The 0-255 + hex table, as GFM. Columns match the published post exactly."""
+    rows = ["| Color Name | R | G | B | hex(R) | hex(G) | hex(B) | combined |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for name, (r, g, b, hexval) in PALETTE.items():
+        rows.append(f"| {_swatch(name)} | {r} | {g} | {b} | "
+                    f"{r:02X} | {g:02X} | {b:02X} | {hexval} |")
+    return "\n".join(rows)
+
+
+def emit_percent_table():
+    """The percentage/CMYK table, as GFM.
+
+    The swatch comes from PALETTE even though the numbers come from PERCENTAGES:
+    the two tables describe the same eight colours, and `channels-in-range` is the
+    witness that asserts their name sets agree.
+    """
+    rows = ["| Color Name | R | G | B | C | M | Y | K |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for name, vals in PERCENTAGES.items():
+        rows.append("| " + _swatch(name) + " | "
+                    + " | ".join(str(v) for v in vals) + " |")
+    return "\n".join(rows)
+
+
+EMITTERS = {"hex": emit_hex_table, "percent": emit_percent_table}
+
+
 def main(argv):
+    if argv and argv[0] == "--emit-table":
+        which = argv[1] if len(argv) > 1 else ""
+        if which not in EMITTERS:
+            print("usage: palette.py --emit-table <" + "|".join(EMITTERS) + ">",
+                  file=sys.stderr)
+            return 2
+        print(EMITTERS[which]())
+        return 0
     if not argv or argv[0] not in CHECKS:
-        print("usage: palette.py <" + "|".join(CHECKS) + ">", file=sys.stderr)
+        print("usage: palette.py <" + "|".join(CHECKS) + ">"
+              " | --emit-table <" + "|".join(EMITTERS) + ">", file=sys.stderr)
         return 2
     return CHECKS[argv[0]]()
 

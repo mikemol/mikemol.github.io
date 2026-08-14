@@ -37,6 +37,56 @@ def web_body(project: Path) -> str:
         raise RuntimeError(f"web projection failed for {project.name}: {out.stderr}")
     return out.stdout
 
+def compose_tables(body: str, project: Path, tables: dict) -> str:
+    """Insert each emitted table under its rubric section.
+
+    ⚑ THE TABLE IS A PROJECTION AND NEVER A SOURCE. `[tables]` in paper.toml maps a
+    rubric section key to a `--emit-table` mode of the project's witness; the witness
+    owns the rows and this composes them into the document. No cell is hand-typed
+    anywhere, so a transposition is not a defect to be caught but a state that cannot
+    be represented — the shape substrate filed as corroboration-table-as-projection.
+
+    The tables are composed HERE rather than carried in a claim because paperkit
+    rewrites `| --- |` to `| — |` inside a claim field and silently destroys the
+    table (friction-claim-table-separator-becomes-emdash). The raw-comment hatch
+    would evade that rewrite and is deliberately unused: a table passed through as
+    opaque text is outside the claim-DAG, so nothing can grade it.
+    """
+    if not tables:
+        return body
+    headings = dict(_rubric(project))
+    for key, mode in tables.items():
+        title = headings.get(key)
+        if title is None:
+            raise RuntimeError(f"[tables] names section {key!r}, absent from rubric.tsv")
+        out = subprocess.run([sys.executable, "checks/palette.py", "--emit-table", mode],
+                             cwd=project, capture_output=True, text=True)
+        if out.returncode != 0:
+            raise RuntimeError(f"emit-table {mode} failed for {project.name}: {out.stderr}")
+        marker = f"## {title}\n"
+        if marker not in body:
+            raise RuntimeError(f"section heading {title!r} not in projection")
+        head, _, rest = body.partition(marker)
+        # Drop the projector's empty-section placeholder; the table IS the content.
+        rest = rest.replace(
+            "<!-- structural section: connective prose, no required claim atom -->\n",
+            "", 1)
+        body = head + marker + "\n" + out.stdout.strip() + "\n" + rest.lstrip("\n")
+    return body
+
+
+def _rubric(project: Path) -> list[tuple[str, str]]:
+    """[(key, heading)] from rubric.tsv — the section roster the projector uses."""
+    rows = []
+    for line in (project / "rubric.tsv").read_text().splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        key, _, title = line.partition("\t")
+        if title:
+            rows.append((key.strip(), title.strip()))
+    return rows
+
+
 ROOT = Path(__file__).resolve().parents[1]
 POSTS = ROOT / "posts"
 ENGINE = Path(os.environ.get("PAPERKIT_ENGINE", Path.home() / "github" / "paperkit" / "paperkit"))
@@ -74,7 +124,8 @@ def build_one(project: Path, check: bool) -> bool:
         return False
 
     # 3: publish front-matter + the gated prose to the docs/ destination.
-    published = front_matter(paper, blog) + web_body(project)
+    published = front_matter(paper, blog) + compose_tables(
+        web_body(project), project, cfg.get("tables", {}))
     dest = ROOT / blog["out"]
 
     if check:
