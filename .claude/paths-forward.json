@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 32,
+  "counter": 33,
   "waypoints": [
     {
       "symbol": "W1",
@@ -472,19 +472,19 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "On the operator's yes: pull request, merge on green, then have the reviewer supersede R5.",
-      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change. | 2026-12-29T22:18:52Z: Extended after review tick 7: claim links, swallowed paragraphs and headings refused; 6 tests pass; 41 pages 0 defects. Not run on GitHub. | 2026-12-29T22:47:28Z: G0 for tick 8: idle, no card ready; expected nothing to change. | 2026-12-29T22:48:15Z: Limit: the check does not catch a section heading that is missing altogether. | 2026-12-29T22:50:20Z: False refusal of code-only cells fixed with tests; all heading markers refused; 8 tests pass, 41 pages 0 defects. Still not caught: a missing section heading, cross-page fragments. Never run on GitHub. | 2026-12-29T23:03:15Z: G0 before publishing. Operator 2026-12-29: 'Yes, publish, merge if it passes, and so republish.' Sensor: the pull request run, then the main run's publish check and the public pages. Expected: 8 tests pass, built-page check 0 defects, main deploy passes, / and both posts 200.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change. | 2026-12-29T22:18:52Z: Extended after review tick 7: claim links, swallowed paragraphs and headings refused; 6 tests pass; 41 pages 0 defects. Not run on GitHub. | 2026-12-29T22:47:28Z: G0 for tick 8: idle, no card ready; expected nothing to change. | 2026-12-29T22:48:15Z: Limit: the check does not catch a section heading that is missing altogether. | 2026-12-29T22:50:20Z: False refusal of code-only cells fixed with tests; all heading markers refused; 8 tests pass, 41 pages 0 defects. Still not caught: a missing section heading, cross-page fragments. Never run on GitHub. | 2026-12-29T23:03:15Z: G0 before publishing. Operator 2026-12-29: 'Yes, publish, merge if it passes, and so republish.' Sensor: the pull request run, then the main run's publish check and the public pages. Expected: 8 tests pass, built-page check 0 defects, main deploy passes, / and both posts 200. | 2026-12-29T23:08:03Z: Pull request #9 rebase-merged (main 8de2ca5); run 52633389811 passed including the built-page check and the publish check; /built-from/8de2ca5….txt and the palette page return 200. no commit: the proof is the run.",
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": "2026-12-29T23:03:15Z",
+      "last_worked": "2026-12-29T23:08:03Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T230803Z",
       "manifest": [
         "scripts/check_site.py",
         "tests/test_check_site.py"
@@ -615,20 +615,23 @@
     {
       "symbol": "W28",
       "title": "Ask luthen-observability for an outside probe of the public site with content check and freshness alert",
-      "status": "ready",
+      "status": "blocked",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "luthen-observability:W4850"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
       "evidence": "",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T23:08:02Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W29",
@@ -651,19 +654,21 @@
     {
       "symbol": "W30",
       "title": "Remove the retired Universal Analytics tag",
-      "status": "working",
+      "status": "blocked",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "operator: decide [sign-off] publish the analytics-tag removal to main, which redeploys the site"
+      ],
+      "blocked_kind": "human",
       "next_bounded_step": "",
       "evidence": "",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:06:00Z",
+      "last_worked": "2026-12-29T23:06:03Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -709,6 +714,25 @@
       "caused_by": "W22",
       "last_worked": null,
       "ticks_blocked": 0
+    },
+    {
+      "symbol": "W33",
+      "title": "No home path in the public repository: the queue's project_root is committed with one (github:W538)",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "github"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Take the writer's fix for an absolute project_root once the host's fleet card lands, then rewrite the queue through it. Do not hand-edit the file.",
+      "evidence": "2026-12-29T23:06:38Z: Privacy audit 2026-12-29: .claude/paths-forward.json line 3 is a home path, pushed in pull requests 5, 8 and 9. The built site's three mail hits are vendored theme files: martin.donath@squidfunk.com and taku@chasen.org, neither the operator's.",
+      "issued_at": "2026-12-29T23:06:31Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W538",
+      "last_worked": "2026-12-29T23:06:38Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],

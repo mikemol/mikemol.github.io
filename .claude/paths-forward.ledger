@@ -101,3 +101,8 @@
 2026-12-29T23:05:46Z  interrupt W32  minted    -         "Design: stay on MkDocs 1.x or move to a maintained successor"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
 2026-12-29T23:05:59Z  status W31  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T23:06:00Z  status W30  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:06:03Z  status W30  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:06:04Z  status W28  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:06:31Z  interrupt W33  minted    -         "No home path in the public repository: the queue's project_root is committed with one (github:W538)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W538
+2026-12-29T23:06:38Z  status W33  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:08:03Z  status W21  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
