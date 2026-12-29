@@ -318,21 +318,21 @@
     {
       "symbol": "W14",
       "title": "Pin oxipng to an exact version and observe CI's missing-oxipng refusal",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W12"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T20:50:48Z: Landed 2dd75ab. Pull request #5 run 52610811976 passed on 2dd75ab. Failing side observed locally 2026-12-29: with a stand-in podman and no oxipng, doit list raised 'oxipng is not available'.",
       "issued_at": "2026-12-29T20:48:33Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R4",
-      "last_worked": "2026-12-29T20:48:40Z",
+      "last_worked": "2026-12-29T20:50:48Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T205048Z",
       "manifest": [
         "mise.toml"
       ],
@@ -341,18 +341,21 @@
     {
       "symbol": "W15",
       "title": "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
+      "blocked_on": [
+        "W12"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "After the merge, read the Dependabot list on main and see which alerts survive the removal of requirements.txt.",
       "evidence": "",
       "issued_at": "2026-12-29T20:48:34Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R4",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T20:49:00Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],
