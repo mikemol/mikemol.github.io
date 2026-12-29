@@ -472,17 +472,19 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [
+        "operator: decide [sign-off] publish the built-page check to main, which redeploys the site, outside the grant that covered pull request #8"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "On the operator's yes: pull request, merge on green, then have the reviewer supersede R5.",
+      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub.",
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": "2026-12-29T22:05:05Z",
+      "last_worked": "2026-12-29T22:05:20Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
