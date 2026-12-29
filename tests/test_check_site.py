@@ -38,6 +38,18 @@ class RenderedDefectTests(unittest.TestCase):
         self.assertIn("swallowed", found(TABLE + "Closing words.\n"))
         self.assertEqual(found(TABLE + "\nClosing words.\n"), "")
 
+    def test_cells_holding_only_code_are_content(self) -> None:
+        """A sound row of code cells passes; an all-code swallowed line does not."""
+        self.assertEqual(found(TABLE + "| name | `#E69F00` |\n"), "")
+        self.assertIn("swallowed", found(TABLE + "`leftover()`\n"))
+
+    def test_heading_marker_of_any_level_shown_as_text(self) -> None:
+        """A marker that reached the reader, outside code."""
+        for marker in ("#", "###"):
+            page = f"<article><p>{marker} Title</p></article>"
+            self.assertIn("heading shown as text", "\n".join(DEFECTS(page)))
+        self.assertEqual(found("    ## a comment in code\n"), "")
+
     def test_claim_link_left_unrewritten(self) -> None:
         """A claim link renders as a link to a file named @key."""
         self.assertIn("unrewritten", found("[sub-goal](@predict)"))
