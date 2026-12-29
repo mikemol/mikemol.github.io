@@ -431,17 +431,19 @@
     {
       "symbol": "W19",
       "title": "After Deploy, fail the run unless the public site serves that run's commit",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W15"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T21:24:01Z: Written and committed locally; curl for an undeployed commit's file exited 22. The passing side needs a deploy from main.",
       "issued_at": "2026-12-29T21:23:47Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R5",
-      "last_worked": "2026-12-29T21:23:49Z",
+      "last_worked": "2026-12-29T21:24:01Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -452,17 +454,19 @@
     {
       "symbol": "W20",
       "title": "Test that both build_posts guards raise, and run the tests in CI",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W15"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T21:24:01Z: Committed with W19; 2 tests pass locally. Not yet run in CI.",
       "issued_at": "2026-12-29T21:23:48Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R5",
-      "last_worked": "2026-12-29T21:23:50Z",
+      "last_worked": "2026-12-29T21:24:01Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
