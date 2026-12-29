@@ -395,6 +395,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "mikemol-hooks" },
+    { name = "mikemol-pathsforward" },
 ]
 
 [package.metadata]
@@ -408,7 +409,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "mikemol-hooks", git = "https://github.com/mikemol/mtools.git?subdirectory=hooks&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc" }]
+dev = [
+    { name = "mikemol-hooks", git = "https://github.com/mikemol/mtools.git?subdirectory=hooks&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc" },
+    { name = "mikemol-pathsforward", git = "https://github.com/mikemol/mtools.git?subdirectory=pathsforward&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc" },
+]
 
 [[package]]
 name = "mikemol-hooks"
@@ -418,6 +422,11 @@ dependencies = [
     { name = "mypy" },
     { name = "ruff" },
 ]
+
+[[package]]
+name = "mikemol-pathsforward"
+version = "0.1.0"
+source = { git = "https://github.com/mikemol/mtools.git?subdirectory=pathsforward&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc#9d0e534326cc411a3a149b45fb4b657ffd2054fc" }
 
 [[package]]
 name = "mkdocs"

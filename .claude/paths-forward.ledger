@@ -1,0 +1,17 @@
+2026-12-29T19:15:45Z  interrupt W1   minted    -         "Restore the fail-closed guard hooks from a sha-pinned mikemol-hooks dependency, and drop the symlinked struct hook"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-11-20-skills-struct-guard.md
+2026-12-29T19:15:46Z  interrupt W2   minted    -         "Adopt the paths-forward queue through the pinned writer and bring the blog back online (github:W533)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T19:15:47Z  interrupt W3   minted    -         "Make the Pages deploy build what the local build builds (uv.lock, pinned renderer), witnessed by a green run that does not publish"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T19:15:47Z  interrupt W4   minted    -         "Find what wrote .claude/settings.json, which is one hard link shared with the resumes repo"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T19:15:48Z  interrupt W5   minted    -         "Publish: get the operator's word on which unpushed commits go out, and whether the WIP draft is held back"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T19:15:49Z  interrupt W6   minted    -         "First new post: the agent fleet field report, once github:W532 resolves its verification gaps"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T19:15:49Z  interrupt W7   minted    -         "Answer the summit enrolment letter: run the summit capability query and file what applies"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-08-13-summit-invitation.md
+2026-12-29T19:15:50Z  interrupt W8   minted    -         "Pin or check the paperkit sibling read in scripts/build_posts.py (mtools:W1019)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-10-15-mtools-sibling-pin-check.md
+2026-12-29T19:15:58Z  status W1   ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:28Z  status W1   working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:49Z  status W4   ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:50Z  status W5   ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:51Z  status W6   ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:53Z  status W3   ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:16:54Z  status W2   ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:17:27Z  interrupt W9   minted    -         "Run the queue's writer and reader from this repo's own sha-pinned mikemol-pathsforward (nemik adoption warning)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=nemik
+2026-12-29T19:17:33Z  status W9   ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

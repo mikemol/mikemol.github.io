@@ -14,7 +14,9 @@ dependencies = [
 [dependency-groups]
 dev = [
     "mikemol-hooks",
+    "mikemol-pathsforward",
 ]
 
 [tool.uv.sources]
 mikemol-hooks = { git = "https://github.com/mikemol/mtools.git", subdirectory = "hooks", rev = "9d0e534326cc411a3a149b45fb4b657ffd2054fc" }
+mikemol-pathsforward = { git = "https://github.com/mikemol/mtools.git", subdirectory = "pathsforward", rev = "9d0e534326cc411a3a149b45fb4b657ffd2054fc" }
