@@ -54,3 +54,5 @@
 2026-12-29T21:06:27Z  interrupt W17  minted    -         "Fix the Earley post's in-page links, which publish as (@key) and 404; refuse a link with no anchor at build time"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-29T21:06:27Z  status W17  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T21:06:57Z  status W17  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:09:45Z  interrupt W18  minted    -         "Hold the Earley/UDEN draft back from the site: move it out of docs/"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-29T21:09:46Z  status W18  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
