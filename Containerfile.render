@@ -17,7 +17,8 @@
 # Pinned to ubuntu:26.04 because its graphviz is 14.1.2-1ubuntu1 — the same version
 # the host carries, so adopting this image does not regress the 10 files already
 # rendered at 14.1.2 and does not force a version choice nobody asked for.
-FROM docker.io/ubuntu:26.04
+# The digest is what is pinned; the tag beside it is for the reader.
+FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # graphviz                     the renderer
 # libgvplugin-neato-layout8    circo/fdp/neato/osage/patchwork/twopi — NOT a
@@ -61,7 +62,9 @@ RUN apt-get update -qq \
 
 # Fail the BUILD, not the first render, if the plugin set is incomplete: `dot -c`
 # registers plugins and the engines must all resolve.
-RUN dot -V \
+# The archive may move graphviz under a pinned base image, so the version is
+# compared, not only printed: a different one lays the diagrams out differently.
+RUN dot -V 2>&1 | grep -F "graphviz version 14.1.2 " \
  && for engine in dot neato circo fdp twopi osage patchwork; do \
       echo 'digraph{a->b}' | dot -K"$engine" -Tsvg >/dev/null \
         || { echo "MISSING LAYOUT ENGINE: $engine" >&2; exit 1; }; \

@@ -560,7 +560,7 @@
     {
       "symbol": "W25",
       "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W22"
       ],
@@ -572,8 +572,14 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T23:16:48Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml",
+        "Containerfile.render"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W26",
