@@ -338,19 +338,19 @@
     {
       "symbol": "W15",
       "title": "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "On the operator's yes: push to a branch, open a pull request, merge on green, then confirm the alert list is empty.",
-      "evidence": "2026-12-29T21:32:56Z: G0 before publishing. Operator 2026-12-29: 'Yes.' to opening a pull request, merging on green and republishing. Sensor: the pull request run, then the main run's publish check, the public pages and the alert list. Expected: tests and a full mkdocs build pass; main deploy passes its check; / and both posts 200; 0 open alerts.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T21:32:56Z: G0 before publishing. Operator 2026-12-29: 'Yes.' to opening a pull request, merging on green and republishing. Sensor: the pull request run, then the main run's publish check, the public pages and the alert list. Expected: tests and a full mkdocs build pass; main deploy passes its check; / and both posts 200; 0 open alerts. | 2026-12-29T21:37:42Z: Pull request #8 rebase-merged; main run 52618804732 on 43abc4b passed including the publish check; public pages 200; 0 open Dependabot alerts. no commit: the proof is the run and the alert list.",
       "issued_at": "2026-12-29T20:48:34Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R4",
-      "last_worked": "2026-12-29T21:32:56Z",
+      "last_worked": "2026-12-29T21:37:42Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T213742Z",
       "manifest": [
         "uv.lock"
       ],
@@ -429,21 +429,19 @@
     {
       "symbol": "W19",
       "title": "After Deploy, fail the run unless the public site serves that run's commit",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W15"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T21:24:01Z: Written and committed locally; curl for an undeployed commit's file exited 22. The passing side needs a deploy from main.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T21:24:01Z: Written and committed locally; curl for an undeployed commit's file exited 22. The passing side needs a deploy from main. | 2026-12-29T21:37:43Z: Landed 26ea31c. Passed on main run 52618804732; the failing side was curl exiting 22 for an undeployed commit, locally.",
       "issued_at": "2026-12-29T21:23:47Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R5",
-      "last_worked": "2026-12-29T21:24:01Z",
+      "last_worked": "2026-12-29T21:37:43Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T213743Z",
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -452,21 +450,19 @@
     {
       "symbol": "W20",
       "title": "Test that both build_posts guards raise, and run the tests in CI",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W15"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T21:24:01Z: Committed with W19; 2 tests pass locally. Not yet run in CI.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T21:24:01Z: Committed with W19; 2 tests pass locally. Not yet run in CI. | 2026-12-29T21:37:44Z: Landed 26ea31c. The guard tests ran and passed in CI in runs 52618422956 and 52618804732.",
       "issued_at": "2026-12-29T21:23:48Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R5",
-      "last_worked": "2026-12-29T21:24:01Z",
+      "last_worked": "2026-12-29T21:37:44Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T213744Z",
       "manifest": [
         "tests/test_build_posts.py",
         ".github/workflows/deploy.yml"
