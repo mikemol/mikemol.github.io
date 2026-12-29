@@ -295,21 +295,21 @@
     {
       "symbol": "W13",
       "title": "Install the repo's pinned oxipng in CI so published PNGs are optimized as local ones are, before the merge",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W12"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T20:24:42Z: Landed 5d47752 and 0092d03. Pull request #5 run 52606265059 passed on 0092d03 with REQUIRE_PINNED_RENDERER set, which now also raises when oxipng is absent.",
       "issued_at": "2026-12-29T20:20:57Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
-      "last_worked": "2026-12-29T20:20:57Z",
+      "last_worked": "2026-12-29T20:24:42Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T202442Z",
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
