@@ -50,3 +50,6 @@
 2026-12-29T20:50:48Z  status W14  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T21:04:57Z  interrupt W16  minted    -         "Fix the palette page: composed tables swallow the following heading and paragraph; refuse that at build time"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-29T21:04:58Z  status W16  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:05:40Z  status W16  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:06:27Z  interrupt W17  minted    -         "Fix the Earley post's in-page links, which publish as (@key) and 404; refuse a link with no anchor at build time"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-29T21:06:27Z  status W17  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 16,
+  "counter": 17,
   "waypoints": [
     {
       "symbol": "W1",
@@ -360,6 +360,30 @@
     {
       "symbol": "W16",
       "title": "Fix the palette page: composed tables swallow the following heading and paragraph; refuse that at build time",
+      "status": "done",
+      "enables": [
+        "W12"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T21:05:40Z: Landed d7f654d. Served page now has both h2 headings and two tables with no swallowed rows; build_posts raised 'a table swallows the line' with the fix reverted.",
+      "issued_at": "2026-12-29T21:04:57Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-29T21:05:40Z",
+      "ticks_blocked": 0,
+      "completed": "20261229T210540Z",
+      "manifest": [
+        "scripts/build_posts.py",
+        "docs/blog/2018/02/11/color-safe-palette/index.md"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W17",
+      "title": "Fix the Earley post's in-page links, which publish as (@key) and 404; refuse a link with no anchor at build time",
       "status": "working",
       "enables": [
         "W12"
@@ -369,15 +393,15 @@
       "blocked_kind": null,
       "next_bounded_step": "",
       "evidence": "",
-      "issued_at": "2026-12-29T21:04:57Z",
+      "issued_at": "2026-12-29T21:06:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-29T21:04:58Z",
+      "last_worked": "2026-12-29T21:06:27Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         "scripts/build_posts.py",
-        "docs/blog/2018/02/11/color-safe-palette/index.md"
+        "docs/blog/2026/06/26/earley-parsing-as-deductive-unfolding/index.md"
       ],
       "size_class": "small"
     }
