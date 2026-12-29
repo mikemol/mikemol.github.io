@@ -540,7 +540,7 @@
     {
       "symbol": "W24",
       "title": "Least privilege in Actions: read-only PR builds, deploy from main with actions/deploy-pages, no third-party write token",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W22"
       ],
@@ -552,8 +552,15 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T23:47:05Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml",
+        ".github/rulesets/main.json",
+        ".github/settings.md"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W25",

@@ -6,7 +6,7 @@ repository root.
 
 ## `main` is protected
 
-No deletion, no force push, and changes arrive by pull request with the `deploy`
+No deletion, no force push, and changes arrive by pull request with the `build`
 check green. No approving review is required: there is one maintainer.
 
     gh api --method POST repos/mikemol/mikemol.github.io/rulesets --input .github/rulesets/main.json
