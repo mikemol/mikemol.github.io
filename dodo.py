@@ -97,6 +97,12 @@ def _find_oxipng() -> str | None:
 
 _OXIPNG = _find_oxipng()
 
+# CI requires its pinned tools: without the optimizer it would publish PNGs that a
+# local build would not have produced, and say nothing.
+if not _OXIPNG and os.environ.get("REQUIRE_PINNED_RENDERER"):
+    _MISSING = "oxipng is not available; see mise.toml"
+    raise RuntimeError(_MISSING)
+
 
 def _post_projects() -> list[tuple[pathlib.Path, pathlib.Path]]:
     """List (project_dir, published_path) for every posts/*/paper.toml.

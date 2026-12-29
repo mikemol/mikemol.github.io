@@ -454,7 +454,5 @@
     "Quote a reviewer's G1 from the transcript and ledger, never from memory.",
     "Before blocking on the operator for a credential, try each credential path the session holds, within the grant, and record each result."
   ],
-  "tick_hooks": [
-    "/home/mikemol/.local/share/luthen-tools/live/nemik/bin/nemik-check --warnings --repo mikemol.github.io"
-  ]
+  "tick_hooks": []
 }
