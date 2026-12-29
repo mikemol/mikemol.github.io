@@ -97,17 +97,19 @@
     {
       "symbol": "W5",
       "title": "Publish: get the operator's word on which unpushed commits go out, and whether the WIP draft is held back",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
+      "blocked_on": [
+        "operator: act [credential] run: git -C ~/github/mikemol.github.io push origin HEAD:refs/heads/onboarding"
+      ],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "2026-12-29T19:16:50Z: origin/main..main on 2026-12-29, newest first: d96c7d7, 61717ea, 73acce4, 3a5a0a7, 65b4e5b, b9b1057, 9b83985, 931f5b5, 13b2cc9, 23149f2, 6db92ae. Last push f9e8a20, 2025-09-13. Ran git log origin/main..main; nothing was pushed. | 2026-12-29T19:23:07Z: Operator ruling in this session, 2026-12-29: '(a), for now.' (a) = push the unpushed commits to a branch and open a pull request, which builds without deploying; merge on green. The draft 13b2cc9 was not held back. Merging to main is not yet asked for.",
+      "evidence": "2026-12-29T19:16:50Z: origin/main..main on 2026-12-29, newest first: d96c7d7, 61717ea, 73acce4, 3a5a0a7, 65b4e5b, b9b1057, 9b83985, 931f5b5, 13b2cc9, 23149f2, 6db92ae. Last push f9e8a20, 2025-09-13. Ran git log origin/main..main; nothing was pushed. | 2026-12-29T19:23:07Z: Operator ruling in this session, 2026-12-29: '(a), for now.' (a) = push the unpushed commits to a branch and open a pull request, which builds without deploying; merge on green. The draft 13b2cc9 was not held back. Merging to main is not yet asked for. | 2026-12-29T19:23:21Z: Ran the push 2026-12-29: 'git@github.com: Permission denied (publickey)'; ssh-add -l: 'The agent has no identities.' no machine-held source: this session has no loaded SSH key, W5.",
       "issued_at": "2026-12-29T19:15:48Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:23:07Z",
+      "last_worked": "2026-12-29T19:23:21Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -206,5 +208,51 @@
   "leases": [],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
-  "lock": null
+  "lock": null,
+  "retros": [
+    {
+      "title": "Tick 1: pinned paperkit for the post seam (W8), deploy workflow (W3), summit letter (W7)",
+      "card": "mikemol.github.io:W8",
+      "precommit": "G0 (W8 evidence, 2026-12-29T19:17:50Z, before --tick-open): advance W8 (and W7 if it fits); actuator: make the paperkit engine a recorded input of scripts/build_posts.py; sensor: build_posts.py --check through the repo venv; expected: the published post reads up to date from a sha-recorded paperkit, with PAPERKIT_ENGINE unset.",
+      "frozen_timeline": "19:17:51 tick-open (9 of 9 symbols; ready W7, W8; UNSCORED 7; 3 nudges due). 19:17:57 uv add paperkit b587710. 19:18:46 W4 done; 19:18:47 reply to luthen-observability. 19:18:51 uv add paperkit 960ba38, then --check. 19:19:01 [blog].out renamed to dest; 19:19:06 --check. 19:19:30 and 19:19:56 dodo.py rewritten. 19:20:00 W8 marked working; 19:20:02 commit c9578e6. 19:20:14 W8 done, W3 working; bac4597; W3 blocked on W5. 19:20:57 W7 done. 19:21:18 tick-close. 3d8fecc records queue state.",
+      "delta": "W8 met G0: build_posts.py no longer reads PAPERKIT_ENGINE or a sibling tree, pyproject and uv.lock pin b587710, and the card records both posts up to date. Beyond G0: the newer engine reserved [blog].out, so two paper.toml files and dodo.py changed; W3, not named in G0, was also advanced. Divergences in loop practice: W8 (and W1 before the tick) was marked working after its edits were made, nemik weights were not synced with 7 cards unscored, the 3 due nudges were neither sent nor declined, and the G1 sent for review misplaced the W4 close before the tick.",
+      "trigger": "The first tick of a newly adopted queue ran with no stored standing rules or tick hooks (tick-open printed 'standing: none stored').",
+      "root": "Nothing in this repo's law makes the loop prompt's per-card steps (mark working before the first edit, sync ranking, answer each NUDGE) fire at the step where they apply; they are prose read once at arming.",
+      "contributing": "The work started before the tick opened, so card state followed commits instead of leading them; a green-only deploy witness was chosen on a host with neither podman nor graphviz.",
+      "sustain": "G0 was written before --tick-open with a concrete sensor and was met. The sibling read was replaced by a recorded pin, not patched around. W3 evidence states exactly what was not checked (podman render, diagram render, GitHub run) and the card stayed blocked rather than done. Nothing was pushed; the publish decision is carded as an operator ask (W5).",
+      "enforcement_layer": "trigger",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "the pull-request workflow run log for the deploy workflow, read for whether the diagrams were rendered through the pinned image",
+        "channel": "GitHub Actions run, available only after the operator answers W5",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W3",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "The CI build goes red, or its log visibly shows, when the render does not go through localhost/mikemol-render:14.1.2. Today dodo.py _render_prefix falls back to the host dot silently, so a green run does not witness W3's title. The same card either installs oxipng in CI or records that CI PNGs are unoptimized and differ from a local build."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "--standing-set or --tick-hooks-set stores rules that tick-open prints (mark working with a manifest before the first edit; sync nemik-rank into --weights-from before choosing; send or record a reason for every NUDGE), and the next tick's ledger shows ready>working stamped before that card's first edit and tick-open shows no UNSCORED cards."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "git status --porcelain no longer lists .claude/paths-forward.md: the writer's render output is ignored beside its lock file, before the first push makes the tree public."
+        },
+        {
+          "certify_change": "G1 as sent said the W4 close happened before the tick; the transcript shows tick-open at 2026-12-29T19:17:51Z and W4 marked done at 19:18:46Z. G1 also omitted the message to luthen-observability (19:18:47Z) and the trial pin of paperkit 960ba38 (19:18:51Z). Later G1s are to be quoted from the transcript and ledger, not recalled."
+        }
+      ],
+      "id": "mikemol.github.io:R1"
+    }
+  ],
+  "retro_counter": 1
 }
