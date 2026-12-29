@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 22,
+  "counter": 32,
   "waypoints": [
     {
       "symbol": "W1",
@@ -498,7 +498,16 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "github"
+        "github",
+        "W24",
+        "W25",
+        "W26",
+        "W27",
+        "W28",
+        "W29",
+        "W30",
+        "W31",
+        "W32"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "With the host's choice of fleet mechanisms, or the defaults stated to it, atomize into child cards.",
@@ -506,9 +515,200 @@
       "issued_at": "2026-12-29T23:03:59Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-29T23:04:08Z",
+      "last_worked": "2026-12-29T23:05:46Z",
       "ticks_blocked": 0,
       "completed": null
+    },
+    {
+      "symbol": "W23",
+      "title": "Consult the resumes session for an operator profile to guide how the blog is built, structured and maintained (github:W537)",
+      "status": "blocked",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "resumes"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "When a resumes session shows in ListAgents, ask it for the profile, citing W22 and W23. Internal input only: none of its text goes on the blog without the operator's word.",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:34Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W537",
+      "last_worked": "2026-12-29T23:05:39Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W24",
+      "title": "Least privilege in Actions: read-only PR builds, deploy from main with actions/deploy-pages, no third-party write token",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W25",
+      "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W26",
+      "title": "Run the pinned privacy audit over source and built site as a gate rung, with its policy named",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W27",
+      "title": "Give the blog a local commit gate: mkdocs build --strict, link check, privacy audit, house Python checks",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W28",
+      "title": "Ask luthen-observability for an outside probe of the public site with content check and freshness alert",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W29",
+      "title": "Declare the wanted GitHub settings in a repo file for the operator to apply",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W30",
+      "title": "Remove the retired Universal Analytics tag",
+      "status": "working",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": "2026-12-29T23:06:00Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "mkdocs.yml"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W31",
+      "title": "Operator choice: whether the blog has any analytics",
+      "status": "blocked",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "operator: decide [sign-off] whether the blog has any analytics at all (host and session recommend none)"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": "2026-12-29T23:05:59Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W32",
+      "title": "Design: stay on MkDocs 1.x or move to a maintained successor",
+      "status": "ready",
+      "enables": [
+        "W22"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T23:05:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "W22",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [],
