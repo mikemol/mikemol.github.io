@@ -49,7 +49,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:21:02Z",
-      "ticks_blocked": 1,
+      "ticks_blocked": 2,
       "completed": null
     },
     {
@@ -70,7 +70,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:21:01Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -110,7 +110,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:39:45Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null,
       "warrants": [
         {
@@ -157,7 +157,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 1,
+      "ticks_blocked": 2,
       "completed": null
     },
     {
@@ -257,23 +257,26 @@
     },
     {
       "symbol": "W11",
-      "title": "Clear retro R1's enforcement-layer violation: its recurring finding needs a hook or gate, or a superseding retro declaring it one-off",
-      "status": "ready",
+      "title": "Refuse an Edit or Write while no card is working, then supersede retro R1 at the hook layer",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "Next tick: send the persistent reviewer R1's violation and add its superseding retro.",
-      "evidence": "",
+      "blocked_on": [
+        "mtools"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Ask mtools for a PreToolUse mode that refuses an edit with no working card; wire it, show one refusal and one allow, then have the reviewer supersede R1.",
+      "evidence": "2026-12-29T19:47:30Z: G0 for tick 2: advance W11. Actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1. Sensor: nemik-check --warnings --repo mikemol.github.io. Expected: the R1 Violation row is gone once the superseding retro is added. | 2026-12-29T19:50:16Z: Reviewer tick 2: no installed hook refuses this (mikemol-hook-work-claims is advisory); the G0 expectation that a superseding retro would clear R1 now is withdrawn.",
       "issued_at": "2026-12-29T19:39:57Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
-      "last_worked": "2026-12-29T19:39:57Z",
+      "last_worked": "2026-12-29T19:50:16Z",
       "ticks_blocked": 0,
       "manifest": [
         ".claude/paths-forward.json"
       ],
-      "size_class": "small"
+      "size_class": "small",
+      "completed": null
     }
   ],
   "residue": [],
@@ -324,14 +327,53 @@
         }
       ],
       "id": "mikemol.github.io:R1"
+    },
+    {
+      "title": "Tick 2: clearing R1's enforcement-layer violation (W11)",
+      "card": "mikemol.github.io:W11",
+      "precommit": "G0 (W11 evidence, 2026-12-29T19:47:30Z, before tick-open): advance W11; actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1; sensor: nemik-check --warnings --repo mikemol.github.io; expected: the R1 Violation row is gone once the superseding retro is added.",
+      "frozen_timeline": "19:47:29 G0 written, then tick-open (ready W11; 2 nudges due). 19:47:30 nemik-rank --json (weights not applied); onboarding branch absent. 19:48:11 W11 marked working. 19:48:12 tick hook stored. 19:48:13 tick-close, W11 advanced, nudges declined on the ledger.",
+      "delta": "No superseding retro was written, so the Violation row remains. R1's recurring class is per-card steps that do not fire where they apply. No hook or gate installed here refuses an edit made with no working card, and the stored tick hook only prints nemik's rows. A superseding row declaring the layer hook, or the class one-off, would clear the row and state something untrue: the class occurred on W8 and W1, and the stored rule to sync weights was not followed in the next tick.",
+      "trigger": "G0 named a superseding record as the thing that would clear a violation whose text asks for a fix at a stronger layer.",
+      "root": "The expected reading was chosen before checking whether any installed hook or gate covers the steps R1 names, so the plan rested on a record change with no measure behind it.",
+      "sustain": "W11 was marked working before the tick hook was stored. The two due nudges were declined with a reason on the ledger. W10 turned R1's silent renderer fallback into a CI failure and was checked both ways locally. The refused push was recorded verbatim and W5 went back to the operator with the exact command.",
+      "enforcement_layer": "instructions",
+      "recurring": false,
+      "one_off": true,
+      "handoff": {
+        "instrument": "nemik-check --warnings --repo mikemol.github.io, read after a measure is wired and R1 is then superseded",
+        "channel": "the tick hook output at the next tick-open",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W11",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "A PreToolUse hook wired in .claude/settings.json refuses an Edit or Write of a repo file while no card is working, shown by one refused and one accepted edit. The hook is asked of mtools (W11 blocked on that card) if no installed or existing mode does it. Only then is R1 superseded with enforcement_layer hook, its delta saying which of R1's three steps the hook covers and which remain printed or instructed."
+        },
+        {
+          "finding_card": "mikemol.github.io:W11",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "W11 is no longer marked working while nothing can advance it (blocked on the hook ask), and carries a vector, so nemik-check no longer warns of an unscored working card."
+        },
+        {
+          "certify_change": "W11's G0 expectation, that a superseding retro removes R1's violation, is withdrawn: supersession restates a record and installs no measure. R1's class is not a one-off."
+        }
+      ],
+      "id": "mikemol.github.io:R2"
     }
   ],
-  "retro_counter": 1,
+  "retro_counter": 2,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
     "Each nudge tick-open lists is sent, or declined with a reason on the ledger.",
     "Never push to main without the operator's word; a push to main deploys the public site.",
     "Quote a reviewer's G1 from the transcript and ledger, never from memory."
+  ],
+  "tick_hooks": [
+    "/home/mikemol/.local/share/luthen-tools/live/nemik/bin/nemik-check --warnings --repo mikemol.github.io"
   ]
 }
