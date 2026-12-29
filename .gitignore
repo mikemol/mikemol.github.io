@@ -1,5 +1,6 @@
 __pycache__/
 .doit.db
+.claude/paths-forward.flock
 .DS_Store
 .tmp/
 .venv/

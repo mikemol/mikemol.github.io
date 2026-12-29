@@ -1,12 +1,12 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 8,
+  "counter": 9,
   "waypoints": [
     {
       "symbol": "W1",
       "title": "Restore the fail-closed guard hooks from a sha-pinned mikemol-hooks dependency, and drop the symlinked struct hook",
-      "status": "working",
+      "status": "done",
       "enables": [
         "skills:W56"
       ],
@@ -16,14 +16,14 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T19:15:58Z: G0: actuator uv add --dev of mikemol-hooks at mtools 9d0e534 (luthen's live pin); sensor: a chained call and a textual read of an .md file; expected: both refused. Observed 2026-12-29: no-chaining refused 'ls inbox && ls docs' ('this command COMPOSES'); structural-query refused 'wc -l inbox/2026-11-20-skills-struct-guard.md' ('this asks about a STRUCTURED artifact textually'). Before the install the guards resolved to nothing: '--init && ls && nemik-inbound' ran unrefused. The letter names skills:W18; nemik-inbound shows the wait as skills:W56.",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:15:58Z: G0: actuator uv add --dev of mikemol-hooks at mtools 9d0e534 (luthen's live pin); sensor: a chained call and a textual read of an .md file; expected: both refused. Observed 2026-12-29: no-chaining refused 'ls inbox && ls docs' ('this command COMPOSES'); structural-query refused 'wc -l inbox/2026-11-20-skills-struct-guard.md' ('this asks about a STRUCTURED artifact textually'). Before the install the guards resolved to nothing: '--init && ls && nemik-inbound' ran unrefused. The letter names skills:W18; nemik-inbound shows the wait as skills:W56. | 2026-12-29T19:16:28Z: Landed d96c7d7 (local only, not pushed): settings, pyproject.toml, uv.lock and the symlink removal in one commit. | 2026-12-29T19:17:25Z: Hook silence read in source (mtools 9d0e534): inbound_asks.py and nemik_check.py emit nothing when there are no rows or the same text was already shown this session. Both later printed on a UserPromptSubmit in this session.",
       "issued_at": "2026-12-29T19:15:45Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-11-20-skills-struct-guard.md",
-      "last_worked": "2026-12-29T19:15:58Z",
+      "last_worked": "2026-12-29T19:17:25Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T191628Z",
       "manifest": [
         ".claude/settings.json",
         "pyproject.toml",
@@ -34,82 +34,105 @@
     {
       "symbol": "W2",
       "title": "Adopt the paths-forward queue through the pinned writer and bring the blog back online (github:W533)",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W3",
+        "W5",
+        "W6"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T19:16:54Z: Queue created with --init on 2026-12-29 and first committed in d96c7d7, with this letter as W2's cause.",
       "issued_at": "2026-12-29T19:15:46Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:16:54Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W3",
       "title": "Make the Pages deploy build what the local build builds (uv.lock, pinned renderer), witnessed by a green run that does not publish",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
-      "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "touches": [
+        "file:.github/workflows/deploy.yml!w"
+      ],
+      "blocked_on": [
+        "W8"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Rewrite .github/workflows/deploy.yml: uv sync --locked --no-dev, and a branch or pull_request trigger that builds without publishing. The mkdocs pre-build hook runs doit, which needs graphviz and runs scripts/build_posts.py against a paperkit sibling clone that CI does not have, so decide how CI gets paperkit (W8).",
+      "evidence": "2026-12-29T19:16:52Z: Read 2026-12-29: deploy.yml installs requirements.txt (absent), floats python 3.x, publishes to gh-pages from main; hooks.py runs doit in on_pre_build; build_posts.py reads PAPERKIT_ENGINE, else a paperkit sibling.",
       "issued_at": "2026-12-29T19:15:47Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:16:53Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "medium",
+      "completed": null
     },
     {
       "symbol": "W4",
       "title": "Find what wrote .claude/settings.json, which is one hard link shared with the resumes repo",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [
+        "luthen-observability"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "Read luthen-observability's answer on what wrote the settings file and whether the hard link with resumes is intended; card what it names.",
+      "evidence": "2026-12-29T19:16:49Z: Observed 2026-12-29: find -samefile under the home directory gives exactly two links, this repo's and resumes' .claude/settings.json. Asked luthen-observability by message the same day. Committed as it stood in d96c7d7 at the host's direction (github:W533). | 2026-12-29T19:17:26Z: Link broken 2026-12-29 at the host's direction by copy and rename, bytes unchanged: stat reads 1 link for this repo (new inode 131430705) and 1 for resumes (239787); git status is clean for the settings file in both. Undo is one ln. Nothing else under the home directory shared the inode.",
       "issued_at": "2026-12-29T19:15:47Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:17:26Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W5",
       "title": "Publish: get the operator's word on which unpushed commits go out, and whether the WIP draft is held back",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "operator: decide which unpushed commits of main go to origin, which deploys the public site: (a) all, (b) all but the WIP draft 13b2cc9 Earley/UDEN notes, or (c) hold until the deploy fix W3 is witnessed (recommended, since the current workflow needs a requirements.txt that main no longer has). Publishing also makes this repo's queue file public"
+      ],
+      "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T19:16:50Z: origin/main..main on 2026-12-29, newest first: d96c7d7, 61717ea, 73acce4, 3a5a0a7, 65b4e5b, b9b1057, 9b83985, 931f5b5, 13b2cc9, 23149f2, 6db92ae. Last push f9e8a20, 2025-09-13. Ran git log origin/main..main; nothing was pushed.",
       "issued_at": "2026-12-29T19:15:48Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:16:50Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W6",
       "title": "First new post: the agent fleet field report, once github:W532 resolves its verification gaps",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "github:W532"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
       "evidence": "",
       "issued_at": "2026-12-29T19:15:49Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:16:51Z",
+      "ticks_blocked": 0,
+      "completed": null
     },
     {
       "symbol": "W7",
@@ -131,38 +154,53 @@
       "symbol": "W8",
       "title": "Pin or check the paperkit sibling read in scripts/build_posts.py (mtools:W1019)",
       "status": "ready",
+      "enables": [
+        "W3",
+        "mtools:W1019"
+      ],
+      "touches": [
+        "file:scripts/build_posts.py!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Pin paperkit: take it as a sha-pinned dependency in pyproject.toml (nemik does) or check the sibling with mikemol-sibling-pin in scripts/build_posts.py, so CI and local build read the same recorded commit.",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:50Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-10-15-mtools-sibling-pin-check.md",
+      "last_worked": "2026-12-29T19:16:52Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        "scripts/build_posts.py",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W9",
+      "title": "Run the queue's writer and reader from this repo's own sha-pinned mikemol-pathsforward (nemik adoption warning)",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "",
       "evidence": "",
-      "issued_at": "2026-12-29T19:15:50Z",
+      "issued_at": "2026-12-29T19:17:27Z",
       "minted_during": "interrupt",
-      "caused_by": "inbox/2026-10-15-mtools-sibling-pin-check.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "caused_by": "nemik",
+      "last_worked": "2026-12-29T19:17:33Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "pyproject.toml",
+        "uv.lock",
+        ".gitignore"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [],
-  "leases": [
-    {
-      "tag": "file:pyproject.toml!w",
-      "holder": "(unlocked)",
-      "waypoint": "W1",
-      "base_sha": "61717ea9faaaa94894e727412838d6d2d2efd972",
-      "taken_at": "2026-12-29T19:15:58Z",
-      "renewed_at": "2026-12-29T19:15:58Z",
-      "expires_at": "2026-12-29T19:45:58Z"
-    },
-    {
-      "tag": "file:uv.lock!w",
-      "holder": "(unlocked)",
-      "waypoint": "W1",
-      "base_sha": "61717ea9faaaa94894e727412838d6d2d2efd972",
-      "taken_at": "2026-12-29T19:15:58Z",
-      "renewed_at": "2026-12-29T19:15:58Z",
-      "expires_at": "2026-12-29T19:45:58Z"
-    }
-  ]
+  "leases": []
 }
