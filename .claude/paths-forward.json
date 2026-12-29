@@ -500,7 +500,6 @@
       "blocked_on": [
         "github",
         "W24",
-        "W25",
         "W26",
         "W27",
         "W28",
@@ -559,21 +558,21 @@
     {
       "symbol": "W25",
       "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T23:18:53Z: Landed 009bebf locally. Not run on GitHub. ubuntu-latest still floats. | 2026-12-29T23:41:43Z: G0 before publishing under the standing yes (W35). Expected: PR run passes with the pinned actions, uv, Python and base image; main deploy passes its checks; home page 200.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:18:53Z: Landed 009bebf locally. Not run on GitHub. ubuntu-latest still floats. | 2026-12-29T23:41:43Z: G0 before publishing under the standing yes (W35). Expected: PR run passes with the pinned actions, uv, Python and base image; main deploy passes its checks; home page 200. | 2026-12-29T23:46:54Z: Pull request #11 rebase-merged (main 20c3e4d); run 52639397867 passed; /built-from/20c3e4d….txt returns 200. ubuntu-latest still floats. no commit: the proof is the run.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:41:43Z",
+      "last_worked": "2026-12-29T23:46:54Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T234654Z",
       "manifest": [
         ".github/workflows/deploy.yml",
         "Containerfile.render"
@@ -795,7 +794,6 @@
       "touches": [],
       "blocked_on": [
         "W24",
-        "W25",
         "W26",
         "W27"
       ],
