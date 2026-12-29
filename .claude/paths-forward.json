@@ -262,15 +262,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "mtools"
+        "mtools:W4938"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Ask mtools for a PreToolUse mode that refuses an edit with no working card; wire it, show one refusal and one allow, then have the reviewer supersede R1.",
-      "evidence": "2026-12-29T19:47:30Z: G0 for tick 2: advance W11. Actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1. Sensor: nemik-check --warnings --repo mikemol.github.io. Expected: the R1 Violation row is gone once the superseding retro is added. | 2026-12-29T19:50:16Z: Reviewer tick 2: no installed hook refuses this (mikemol-hook-work-claims is advisory); the G0 expectation that a superseding retro would clear R1 now is withdrawn.",
+      "evidence": "2026-12-29T19:47:30Z: G0 for tick 2: advance W11. Actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1. Sensor: nemik-check --warnings --repo mikemol.github.io. Expected: the R1 Violation row is gone once the superseding retro is added. | 2026-12-29T19:50:16Z: Reviewer tick 2: no installed hook refuses this (mikemol-hook-work-claims is advisory); the G0 expectation that a superseding retro would clear R1 now is withdrawn. | 2026-12-29T19:52:53Z: mtools-47 confirmed 2026-12-29: no existing mode refuses this; mtools:W4938 adds one, not started. It will send the arming command when it lands.",
       "issued_at": "2026-12-29T19:39:57Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
-      "last_worked": "2026-12-29T19:50:16Z",
+      "last_worked": "2026-12-29T19:52:53Z",
       "ticks_blocked": 0,
       "manifest": [
         ".claude/paths-forward.json"
