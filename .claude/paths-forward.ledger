@@ -41,3 +41,8 @@
 2026-12-29T20:18:31Z  tick  --   idle      none      "idle: 0 ready; PR 5 open and mergeable. Nudges declined: mtools:W4938 is claimed with a promised notice, and the merge ask is already in front of the operator"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T20:20:57Z  interrupt W13  minted    -         "Install the repo's pinned oxipng in CI so published PNGs are optimized as local ones are, before the merge"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:R1
 2026-12-29T20:20:57Z  status W13  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:24:42Z  status W13  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:47:38Z  tick  --   idle      none      "idle: 0 ready; PR 5 open at 0092d03. Nudges declined: github:W532 is the host's own blocked card, mtools:W4938 is claimed with a promised notice, and the merge ask is already in front of the operator"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:48:33Z  interrupt W14  minted    -         "Pin oxipng to an exact version and observe CI's missing-oxipng refusal"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:R4
+2026-12-29T20:48:34Z  interrupt W15  minted    -         "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:R4
+2026-12-29T20:48:40Z  status W14  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

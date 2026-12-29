@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 13,
+  "counter": 15,
   "waypoints": [
     {
       "symbol": "W1",
@@ -48,7 +48,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 1,
+      "ticks_blocked": 2,
       "completed": null
     },
     {
@@ -152,7 +152,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 3,
+      "ticks_blocked": 4,
       "completed": null
     },
     {
@@ -266,7 +266,7 @@
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
       "last_worked": "2026-12-29T19:52:53Z",
-      "ticks_blocked": 1,
+      "ticks_blocked": 2,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -283,13 +283,13 @@
         "operator: decide [sign-off] merge pull request #5 into main, which publishes the public site, outside the (a) grant of pushing a branch and opening the pull request"
       ],
       "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T20:17:28Z: G0 for tick 3: idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state.",
+      "next_bounded_step": "On the operator's yes: merge pull request #5, watch the Pages deploy, and check the live pages.",
+      "evidence": "2026-12-29T20:17:28Z: G0 for tick 3: idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state. | 2026-12-29T20:47:30Z: G0 for tick 4: idle, no card ready; expected PR 5 still open and unmerged.",
       "issued_at": "2026-12-29T20:00:40Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T20:17:28Z",
-      "ticks_blocked": 1,
+      "last_worked": "2026-12-29T20:47:30Z",
+      "ticks_blocked": 2,
       "completed": null
     },
     {
@@ -314,6 +314,45 @@
         ".github/workflows/deploy.yml"
       ],
       "size_class": "small"
+    },
+    {
+      "symbol": "W14",
+      "title": "Pin oxipng to an exact version and observe CI's missing-oxipng refusal",
+      "status": "working",
+      "enables": [
+        "W12"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T20:48:33Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R4",
+      "last_worked": "2026-12-29T20:48:40Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "mise.toml"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W15",
+      "title": "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T20:48:34Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R4",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [],
@@ -443,9 +482,49 @@
         }
       ],
       "id": "mikemol.github.io:R3"
+    },
+    {
+      "title": "Tick 4 (idle) and W13: oxipng in CI before the merge",
+      "card": "mikemol.github.io:W13",
+      "precommit": "G0 (W12 evidence, 2026-12-29T20:47:30Z, before tick-open): idle, no card ready; expected PR 5 still open and unmerged.",
+      "frozen_timeline": "20:20:43 W13 marked working; 20:20:48 commit 5d47752. 20:22:47 the passing run's log could not show oxipng in use. 20:22:52 raise added to dodo.py; 20:22:52 uv run doit list without the variable; 20:22:53 commit 0092d03; run 52606265059 passed. 20:24:42 W13 done. 20:24:46 merge ask to the operator. 20:40:54 watchdog exit 8, restarted. 20:47:28 tick-open (ready 0); 20:47:35 tick-close idle, nudges declined.",
+      "delta": "Tick 4 met G0: PR 5 is open and unmerged at 0092d03. W13's title and the report to the operator call oxipng pinned, but mise.toml says oxipng = \"latest\"; CI resolved 10.2.1 from its cache, and nothing makes a local build use that version. W13's evidence says CI now raises without oxipng, but only the passing side was run: no run or check made the raise fire. The merge report also named 19 unexamined dependency alerts on main, and no card holds them.",
+      "trigger": "A dodo.py comment already said oxipng was pinned in mise.toml, and the card took the word without reading mise.toml's version.",
+      "root": "A card is marked done on a run that succeeded, with no step that reads each claim in its title and evidence against something that could have refuted it.",
+      "contributing": "On this host the renderer requirement raises first, so the oxipng raise cannot be reached by setting the variable alone. W3 closed the same way, with half of R1's first finding unread.",
+      "sustain": "W13 was marked working before its edit. The session saw that a green run could not show the optimizer ran and added a requirement instead of closing on it. The branch was left at the tested commit. The merge was asked of the operator and not inferred. The redundant tick hook was retired. Each nudge was declined with a reason.",
+      "enforcement_layer": "instructions",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "a CI run or local check in which oxipng is absent and the build is expected to fail",
+        "channel": "a test of dodo.py with the renderer lookup satisfied, or a deliberately broken run on a branch",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W12",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "Before the merge, either mise.toml names an exact oxipng version and a pull-request run log shows that version, or the operator is told that oxipng is not pinned (the earlier report said it was) and W12's evidence records it."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "A check in the repo makes dodo.py's oxipng requirement fail with oxipng absent and pass with it present, both results recorded; and before any later card is marked done, its evidence names for each claim the reading that could have refuted it."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "A card exists for the 19 dependency alerts reported on main, listing them as read from GitHub and saying which this branch already resolves."
+        }
+      ],
+      "id": "mikemol.github.io:R4"
     }
   ],
-  "retro_counter": 3,
+  "retro_counter": 4,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
