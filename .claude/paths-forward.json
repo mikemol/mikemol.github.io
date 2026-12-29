@@ -505,7 +505,6 @@
         "W27",
         "W28",
         "W29",
-        "W30",
         "W32"
       ],
       "blocked_kind": "agent",
@@ -560,19 +559,21 @@
     {
       "symbol": "W25",
       "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
-      "status": "working",
+      "status": "blocked",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "operator: decide [sign-off] publish the pinned actions and tools to main, outside the grant that covered pull request #10"
+      ],
+      "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T23:18:53Z: Landed 009bebf locally. Not run on GitHub. ubuntu-latest still floats.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:16:48Z",
+      "last_worked": "2026-12-29T23:18:53Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -659,21 +660,21 @@
     {
       "symbol": "W30",
       "title": "Remove the retired Universal Analytics tag",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T23:14:01Z: G0 before publishing. Operator 2026-12-29 'And, yeah' to publishing the tag removal. Expected: PR run passes, main deploy passes its checks, the public home page has no UA- string.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:14:01Z: G0 before publishing. Operator 2026-12-29 'And, yeah' to publishing the tag removal. Expected: PR run passes, main deploy passes its checks, the public home page has no UA- string. | 2026-12-29T23:18:52Z: Pull request #10 rebase-merged (main d675a87); run 52635135224 passed; the public home page has no UA- or googletagmanager string. no commit: the proof is the run.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:14:01Z",
+      "last_worked": "2026-12-29T23:18:52Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T231852Z",
       "manifest": [
         "mkdocs.yml"
       ],
