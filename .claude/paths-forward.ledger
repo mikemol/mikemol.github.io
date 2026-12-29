@@ -86,3 +86,5 @@
 2026-12-29T22:50:11Z  status W21  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T22:50:20Z  status W21  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T23:03:15Z  status W21  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:03:59Z  interrupt W22  minted    -         "Harden the blog and its GitHub integration on ecosystem principles: CI/CD, supply chain, observability"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-29T23:04:08Z  status W22  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

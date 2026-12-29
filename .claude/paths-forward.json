@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 21,
+  "counter": 22,
   "waypoints": [
     {
       "symbol": "W1",
@@ -490,6 +490,25 @@
         "tests/test_check_site.py"
       ],
       "size_class": "small"
+    },
+    {
+      "symbol": "W22",
+      "title": "Harden the blog and its GitHub integration on ecosystem principles: CI/CD, supply chain, observability",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "github"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "With the host's choice of fleet mechanisms, or the defaults stated to it, atomize into child cards.",
+      "evidence": "2026-12-29T23:04:08Z: Audit read 2026-12-29: main unprotected, no rulesets; default workflow token write and may approve PRs; secret scanning and push protection disabled; PR builds get contents:write; actions pinned by major tag; graphviz, base image, uv and Python patch float; Pages deploy via gh-pages branch and a third-party action; nothing monitors the public site; mkdocs.yml ships a retired Universal Analytics tag; no commit gate; MkDocs 1.x flagged unmaintained. Sent to the host with questions the same day.",
+      "issued_at": "2026-12-29T23:03:59Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-29T23:04:08Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],
