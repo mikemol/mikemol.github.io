@@ -472,7 +472,7 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -482,8 +482,14 @@
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T22:05:05Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "scripts/check_site.py",
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [],
