@@ -234,21 +234,21 @@
     {
       "symbol": "W10",
       "title": "Fail the CI build when the diagrams would be drawn by any renderer but the pinned image",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:39:59Z: Committed (see git log: 'Fail CI when the pinned renderer is unavailable'): env REQUIRE_PINNED_RENDERER=1 uv run doit list raised 'the pinned renderer ... is not available' on this podman-less host; without it doit list succeeds. The CI run itself is unverified. | 2026-12-29T19:40:02Z: Landed a4b38e7.",
       "issued_at": "2026-12-29T19:39:29Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
-      "last_worked": "2026-12-29T19:39:46Z",
+      "last_worked": "2026-12-29T19:40:02Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T193959Z",
       "manifest": [
         "dodo.py",
         ".github/workflows/deploy.yml"
