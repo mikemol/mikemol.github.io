@@ -499,7 +499,6 @@
       "touches": [],
       "blocked_on": [
         "github",
-        "W24",
         "W26",
         "W27",
         "W28",
@@ -540,21 +539,21 @@
     {
       "symbol": "W24",
       "title": "Least privilege in Actions: read-only PR builds, deploy from main with actions/deploy-pages, no third-party write token",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:53:07Z: Pull request #12: build passed, publish skipped. Rebase-merged (main 61f671f); run 52640289796 passed and /built-from/61f671f….txt returns 200. actions/deploy-pages waits on the Pages build type, a setting. no commit: the proof is the runs.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:47:05Z",
+      "last_worked": "2026-12-29T23:53:07Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T235307Z",
       "manifest": [
         ".github/workflows/deploy.yml",
         ".github/rulesets/main.json",
@@ -800,7 +799,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W24",
         "W26",
         "W27"
       ],
