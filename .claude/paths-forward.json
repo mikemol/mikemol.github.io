@@ -47,7 +47,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 2,
+      "ticks_blocked": 3,
       "completed": null
     },
     {
@@ -151,7 +151,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 7,
+      "ticks_blocked": 8,
       "completed": null
     },
     {
@@ -265,7 +265,7 @@
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
       "last_worked": "2026-12-29T21:47:28Z",
-      "ticks_blocked": 5,
+      "ticks_blocked": 6,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -472,19 +472,17 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] publish the built-page check to main, which redeploys the site, outside the grant that covered pull request #8"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "On the operator's yes: pull request, merge on green, then have the reviewer supersede R5.",
-      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change. | 2026-12-29T22:18:52Z: Extended after review tick 7: claim links, swallowed paragraphs and headings refused; 6 tests pass; 41 pages 0 defects. Not run on GitHub.",
+      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change. | 2026-12-29T22:18:52Z: Extended after review tick 7: claim links, swallowed paragraphs and headings refused; 6 tests pass; 41 pages 0 defects. Not run on GitHub. | 2026-12-29T22:47:28Z: G0 for tick 8: idle, no card ready; expected nothing to change. | 2026-12-29T22:48:15Z: Limit: the check does not catch a section heading that is missing altogether.",
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": "2026-12-29T22:18:52Z",
+      "last_worked": "2026-12-29T22:50:11Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -772,9 +770,97 @@
         }
       ],
       "id": "mikemol.github.io:R7"
+    },
+    {
+      "title": "Tick 8 (idle) and the W21 extension: warm pass returned nothing new (fixpoint, exhausted from inside, not verified)",
+      "card": "mikemol.github.io:W21",
+      "precommit": "G0 (W21 evidence, 2026-12-29T22:47:28Z, before tick-open): idle, no card ready; expected nothing to change.",
+      "frozen_timeline": "22:18:15 R7 added; 22:18:16 W21 set working; 22:18:19 to 22:18:39 tests and check_site.py extended, types-markdown added; commit db66c8e; 22:18:47 W21 blocked on the publish ask; 22:18:58 operator told the check changed and asked again. 22:47:28 tick-open (ready 0; 2 nudges due); 22:47:33 tick-close idle, both declined on the ledger.",
+      "delta": "None new. Tick 8 met G0. db66c8e refuses the claim link and the swallowed paragraph and headings that R7 named, with a test for each, and states that a missing section heading is not caught. Already recorded and still open: R7's first finding asks W21's evidence to say so and it does not yet; R1, R4 and the later recurring records sit at the instruction layer. Not run on GitHub.",
+      "sustain": "The operator was told that the check asked about had changed, and what it still would not catch, before being asked again. W21 was set working before the extension and returned to blocked after it. Nothing was pushed without an answer. Both nudges were declined with reasons.",
+      "recurring": false,
+      "one_off": false,
+      "handoff": {
+        "instrument": "a fresh cold review of the frozen retro records and artifacts, then the pull-request run of db66c8e once the operator answers",
+        "channel": "a read-only reviewer with no prior context; GitHub Actions",
+        "operator": "self"
+      },
+      "findings": [],
+      "id": "mikemol.github.io:R8"
+    },
+    {
+      "title": "Cold review 1: publish on merge, pinned build tools, what check_site.py catches, authority for pushes and merges",
+      "card": "mikemol.github.io:W21",
+      "trigger": "A fixpoint declared at tick 8 sent the frozen records, the files and the remote's state to a reader with no prior context.",
+      "root": "A property is stated for a whole class (the build tools are pinned; a heading marker shown as text is refused) after checking the members that had already failed, with no step that lists every member of the class and reads each one.",
+      "contributing": "oxipng was pinned after a review named it, and the other inputs in the same workflow and Containerfile were not listed beside it. check_site.py's tests are built from the reported defects, so no test feeds it a sound page that has code in a table cell.",
+      "precommit": "Claims as frozen: (1) merging to main publishes the site; (2) the build tools are pinned; (3) scripts/check_site.py catches and misses what card W21, its docstring and retro R8 say; (4) each push and merge to the remote was within what the operator authorised.",
+      "frozen_timeline": "Read at HEAD f4ae4dd, origin/main 43abc4b: Pages API source gh-pages; push run 52618804732 success; deploy.yml, Containerfile.render, mise.toml, pyproject.toml, check_site.py and its test; transcript operator turns 19:22:45 '(a), for now.', 19:58:55 use https, 21:16:27 'merge it', 21:17:12 'yeah', 21:32:47 'Yes.'; push, merge and Pages API tool calls 19:23:03 to 21:35:08; no push after 21:35:08 found.",
+      "delta": "(1) CONSISTENT as of this read: Pages serves gh-pages and deploy.yml publishes there on a push to main. The publish check runs after Deploy, so it reports a site that is not served and does not prevent a publish. (2) UNWARRANTED: uv.lock with --locked pins the Python packages and mise.toml pins oxipng 10.2.1; graphviz is installed unversioned by apt on docker.io/ubuntu:26.04 taken by tag, the image tag 14.1.2 is a name that no step compares with dot -V, mise.toml says python 3.14 with no patch, setup-uv names no uv version, the four actions are named by major tag, and the runner is ubuntu-latest. (3) UNWARRANTED as worded: the docstring says a heading marker shown as text is refused, and the code refuses only text starting '## '. handle_data returns early inside code, so a table row with text in its first cell and only code in the others is refused as swallowed, and a swallowed line that is all code is not. W21's recorded limit (a missing section heading) is accurate and is not the only one. Read from the code, not run. The CI behaviour of the step is UNVERIFIED: it has not run on GitHub. (4) CONSISTENT: branch pushes followed '(a)' and the https instruction, the merge of pull request 5 and the Pages change followed 'merge it' and 'yeah', pull request 8 followed 'Yes.', and W21 is unpushed awaiting an answer.",
+      "sustain": "Each merge and the Pages change had an operator turn naming it, and the merges were pinned with --match-head-commit. Before merging, the operator was told the held-back draft stays visible in the public history. The check was changed to refuse the reported link defect as rendered, with a test, and the operator was told it had changed before being asked again. The publish check reads the public site.",
+      "enforcement_layer": "instructions",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "check_site.defects run on a page with a code-only table cell and on a page showing '### ' as text; a CI run log read for the dot -V line of the renderer image",
+        "channel": "tests/test_check_site.py and the pull-request run once the operator answers the W21 ask",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W21",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "A test in tests/test_check_site.py feeds defects a sound table whose non-first cells hold only code and gets no defect; it is seen failing against db66c8e's check_site.py and passing after the fix."
+        },
+        {
+          "finding_card": "mikemol.github.io:W21",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "Either check_site.py refuses '# ' and '### ' markers shown as article text, with a test, or its docstring and W21's evidence say only '## ' is refused, and W21's evidence also names that links to another page's fragment are not checked."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "A card lists every build input of deploy.yml and Containerfile.render (runner, actions, uv, python, base image, graphviz, fonts, oxipng, Python packages) with pinned or floating beside each; the image build fails when dot -V is not 14.1.2, seen failing on a wrong expected value and passing on the right one, or the image tag and comments stop naming a version."
+        },
+        {
+          "certify_change": "'The build tools are pinned' holds only for the uv.lock packages and oxipng. Containerfile.render line 56 installs graphviz with no version and line 20 takes the base image by tag; its 'RUN dot -V' prints the version and compares it with nothing."
+        },
+        {
+          "certify_change": "Merging to main publishes, as of this read: gh api repos/mikemol/mikemol.github.io/pages gives source branch gh-pages. Statements made before 2026-12-29T21:17:15Z that it did were untrue, as R5 records."
+        }
+      ],
+      "id": "mikemol.github.io:R9"
+    },
+    {
+      "title": "Tick 8 (idle) and the W21 extension, restated with trigger and root; supersedes R8, whose fixpoint the cold review followed with new findings",
+      "card": "mikemol.github.io:W21",
+      "supersedes": "mikemol.github.io:R8",
+      "trigger": "R8, a record of a pass that found nothing new, was written without trigger, root or enforcement layer.",
+      "root": "The pinned writer's add-retro accepts a record with no layer and no trigger or root, while nemik's reader requires trigger and root, so the gap shows only after a write-once add.",
+      "precommit": "G0 (W21 evidence, 2026-12-29T22:47:28Z, before tick-open): idle, no card ready; expected nothing to change.",
+      "frozen_timeline": "22:18:15 R7 added; 22:18:16 W21 set working; 22:18:19 to 22:18:39 tests and check_site.py extended, types-markdown added; commit db66c8e; 22:18:47 W21 blocked on the publish ask; 22:18:58 operator told the check changed and asked again. 22:47:28 tick-open (ready 0; 2 nudges due); 22:47:33 tick-close idle, both declined on the ledger.",
+      "delta": "Tick 8 met G0. R8 found nothing new from inside; the cold review that followed returned new findings on the check's coverage wording, its refusal of a sound row, and floating build inputs.",
+      "sustain": "The fixpoint was labelled exhausted from inside, not verified, and was sent to a cold reviewer, which found what the warm passes had not.",
+      "enforcement_layer": "instructions",
+      "recurring": false,
+      "one_off": false,
+      "handoff": {
+        "instrument": "nemik-check --warnings --repo mikemol.github.io, read for the R8 row after this record is added",
+        "channel": "the repo's nemik check",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "certify_change": "R8's empty finding list is not a fixpoint that stands: the cold review returned findings outside the warm set (verdicts UNWARRANTED on 'build tools are pinned' and on check_site.py's coverage as worded). Those are recorded in the cold retro and are now subtracted from later warm passes."
+        }
+      ],
+      "id": "mikemol.github.io:R10"
     }
   ],
-  "retro_counter": 7,
+  "retro_counter": 10,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",

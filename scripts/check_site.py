@@ -5,14 +5,20 @@ uv run python scripts/check_site.py site
 Inside each page's article: a line swallowed into a table as a row, a heading
 marker shown as text, a claim link left as `@key`, and an in-page link whose id
 is not on the page.
+
+Not caught: a section heading missing altogether, and a link to an id on
+another page.
 """
 
 from __future__ import annotations
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import override
+
+HEADING_MARKER = re.compile(r"#{1,6} ")
 
 
 class Page(HTMLParser):
@@ -65,11 +71,12 @@ class Page(HTMLParser):
     @override
     def handle_data(self, data: str) -> None:
         text = data.strip()
-        if not self._article or self._code or not text:
+        if not self._article or not text:
             return
+        # Code is content: a cell holding only code is not an empty cell.
         if self._cell:
             self._cells[-1] += text
-        if text.startswith("## "):
+        if not self._code and HEADING_MARKER.match(text):
             self.found.append(f"heading shown as text: {text[:60]!r}")
 
     def _end_row(self) -> None:
