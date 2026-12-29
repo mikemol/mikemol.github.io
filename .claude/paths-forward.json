@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "project_root": "/home/mikemol/github/mikemol.github.io",
+  "counter": 8,
+  "waypoints": [
+    {
+      "symbol": "W1",
+      "title": "Restore the fail-closed guard hooks from a sha-pinned mikemol-hooks dependency, and drop the symlinked struct hook",
+      "status": "working",
+      "enables": [
+        "skills:W56"
+      ],
+      "touches": [
+        "file:pyproject.toml!w",
+        "file:uv.lock!w"
+      ],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "2026-12-29T19:15:58Z: G0: actuator uv add --dev of mikemol-hooks at mtools 9d0e534 (luthen's live pin); sensor: a chained call and a textual read of an .md file; expected: both refused. Observed 2026-12-29: no-chaining refused 'ls inbox && ls docs' ('this command COMPOSES'); structural-query refused 'wc -l inbox/2026-11-20-skills-struct-guard.md' ('this asks about a STRUCTURED artifact textually'). Before the install the guards resolved to nothing: '--init && ls && nemik-inbound' ran unrefused. The letter names skills:W18; nemik-inbound shows the wait as skills:W56.",
+      "issued_at": "2026-12-29T19:15:45Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-11-20-skills-struct-guard.md",
+      "last_worked": "2026-12-29T19:15:58Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".claude/settings.json",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W2",
+      "title": "Adopt the paths-forward queue through the pinned writer and bring the blog back online (github:W533)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:46Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-12-29-github-onboarding.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W3",
+      "title": "Make the Pages deploy build what the local build builds (uv.lock, pinned renderer), witnessed by a green run that does not publish",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:47Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-12-29-github-onboarding.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W4",
+      "title": "Find what wrote .claude/settings.json, which is one hard link shared with the resumes repo",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:47Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-12-29-github-onboarding.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W5",
+      "title": "Publish: get the operator's word on which unpushed commits go out, and whether the WIP draft is held back",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:48Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-12-29-github-onboarding.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W6",
+      "title": "First new post: the agent fleet field report, once github:W532 resolves its verification gaps",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-12-29-github-onboarding.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W7",
+      "title": "Answer the summit enrolment letter: run the summit capability query and file what applies",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-08-13-summit-invitation.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    },
+    {
+      "symbol": "W8",
+      "title": "Pin or check the paperkit sibling read in scripts/build_posts.py (mtools:W1019)",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:15:50Z",
+      "minted_during": "interrupt",
+      "caused_by": "inbox/2026-10-15-mtools-sibling-pin-check.md",
+      "last_worked": null,
+      "ticks_blocked": 0
+    }
+  ],
+  "residue": [],
+  "leases": [
+    {
+      "tag": "file:pyproject.toml!w",
+      "holder": "(unlocked)",
+      "waypoint": "W1",
+      "base_sha": "61717ea9faaaa94894e727412838d6d2d2efd972",
+      "taken_at": "2026-12-29T19:15:58Z",
+      "renewed_at": "2026-12-29T19:15:58Z",
+      "expires_at": "2026-12-29T19:45:58Z"
+    },
+    {
+      "tag": "file:uv.lock!w",
+      "holder": "(unlocked)",
+      "waypoint": "W1",
+      "base_sha": "61717ea9faaaa94894e727412838d6d2d2efd972",
+      "taken_at": "2026-12-29T19:15:58Z",
+      "renewed_at": "2026-12-29T19:15:58Z",
+      "expires_at": "2026-12-29T19:45:58Z"
+    }
+  ]
+}

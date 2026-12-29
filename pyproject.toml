@@ -1,7 +1,7 @@
 [project]
 name = "mikemol-github-io"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = [
     "doit>=0.37.0",
     "mkdocs>=1.6.1",
@@ -10,3 +10,11 @@ dependencies = [
     "mkdocs-simple-hooks>=0.1.5",
     "pymdown-extensions>=11.0.1",
 ]
+
+[dependency-groups]
+dev = [
+    "mikemol-hooks",
+]
+
+[tool.uv.sources]
+mikemol-hooks = { git = "https://github.com/mikemol/mtools.git", subdirectory = "hooks", rev = "9d0e534326cc411a3a149b45fb4b657ffd2054fc" }
