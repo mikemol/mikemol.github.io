@@ -1,19 +1,26 @@
-# dodo.py
+"""The doit tasks that generate the site's posts, diagram renders and blog index."""
+
+from __future__ import annotations
+
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
 import tomllib
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 # Define the base directory for all documentation
 DOCS_DIR = pathlib.Path("docs")
 POSTS_DIR = pathlib.Path("posts")
 
 
-# ⚑ THE RENDERER IS PINNED TO AN IMAGE THIS REPO BUILDS (Containerfile.render).
-# A .dot does not determine its own picture — graphviz 2.38 and 14.1.2 lay the same
-# source out with zero shared geometry — so the renderer is a source input, and
+# THE RENDERER IS PINNED TO AN IMAGE THIS REPO BUILDS (Containerfile.render).
+# A .dot does not determine its own picture: graphviz 2.38 and 14.1.2 lay the same
+# source out with zero shared geometry, so the renderer is a source input, and
 # leaving it to the host split this corpus into 29 files from 2014 and 10 from now.
 # The host ALSO cannot render 12 of them at all: Ubuntu ships graphviz without
 # libgvplugin-neato-layout, so circo/fdp/neato/osage/patchwork/twopi fail outright.
@@ -21,43 +28,58 @@ POSTS_DIR = pathlib.Path("posts")
 RENDER_IMAGE = "localhost/mikemol-render:14.1.2"
 
 
-def _render_prefix():
-    """The argv prefix that runs `dot` inside the pinned image, or [] to use the host.
+def _render_prefix() -> list[str]:
+    """Return the argv prefix that runs `dot` inside the pinned image.
 
-    Falls back to the host binary when podman or the image is unavailable, so a
-    checkout without a built image still renders the `dot`-layout diagrams instead
-    of failing — the same lesson as the PNG optimizer: an unavailable tool must
-    degrade, not block.
+    Falls back to the host binary (an empty prefix) when podman or the image is
+    unavailable, so a checkout without a built image still renders the
+    `dot`-layout diagrams instead of failing: an unavailable tool must degrade,
+    not block.
     """
     if not shutil.which("podman"):
         return []
     try:
-        r = subprocess.run(["podman", "image", "exists", RENDER_IMAGE], timeout=30)
+        r = subprocess.run(
+            ["podman", "image", "exists", RENDER_IMAGE], check=False, timeout=30
+        )
         if r.returncode != 0:
             return []
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return []
-    return ["podman", "run", "--rm", "-v", f"{pathlib.Path.cwd()}:/work:z",
-            "-w", "/work", RENDER_IMAGE]
+    return [
+        "podman",
+        "run",
+        "--rm",
+        "-v",
+        f"{pathlib.Path.cwd()}:/work:z",
+        "-w",
+        "/work",
+        RENDER_IMAGE,
+    ]
 
 
 _RENDER = _render_prefix()
 
 
-def _find_oxipng():
-    """Absolute path to oxipng, or None — mise owns it (see mise.toml).
+def _find_oxipng() -> str | None:
+    """Return the absolute path to oxipng, or None; mise owns it (see mise.toml).
 
     Resolved once, by path rather than by shell lookup, because doit's actions run
     under /bin/sh without mise's shims on PATH. `mise which` is the authority; a
     bare PATH hit is accepted as a fallback for a checkout that manages it another
-    way. Returning None is a supported state: the render still happens, unoptimized.
+    way. None is a supported state: the render still happens, unoptimized.
     """
     try:
-        r = subprocess.run(["mise", "which", "oxipng"], capture_output=True,
-                           text=True, timeout=15)
+        r = subprocess.run(
+            ["mise", "which", "oxipng"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         pass
     return shutil.which("oxipng")
 
@@ -65,35 +87,39 @@ def _find_oxipng():
 _OXIPNG = _find_oxipng()
 
 
-def _post_projects():
-    """[(project_dir, published_path)] for every posts/*/paper.toml.
+def _post_projects() -> list[tuple[pathlib.Path, pathlib.Path]]:
+    """List (project_dir, published_path) for every posts/*/paper.toml.
 
-    ⚑ THE DESTINATION IS READ FROM THE PROJECT, NOT HARDCODED. `[blog].out` is the
+    THE DESTINATION IS READ FROM THE PROJECT, NOT HARDCODED. `[blog].dest` is the
     same field scripts/build_posts.py:build_one reads; duplicating the path here
     would be a second roster that drifts from the one the seam actually writes.
     """
     out = []
     for cfg_path in sorted(POSTS_DIR.glob("*/paper.toml")):
         try:
-            cfg = tomllib.loads(cfg_path.read_text())
-        except (OSError, tomllib.TOMLDecodeError):
+            cfg = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
+        except OSError, tomllib.TOMLDecodeError:
             continue
-        dest = cfg.get("blog", {}).get("out")
+        dest = cfg.get("blog", {}).get("dest")
         if dest:
             out.append((cfg_path.parent, pathlib.Path(dest)))
     return out
 
 
-def task_posts():
+def task_posts() -> Iterator[dict[str, object]]:
     """Project and gate each posts/*/ paperkit project, then publish it under docs/.
 
-    ⚑ WITHOUT THIS TASK THE SEAM NEVER RAN ON A REAL BUILD. mkdocs calls
-    hooks.py:on_pre_build -> doit, and nothing here invoked build_posts.py, so a
-    published post was only ever as current as the last manual run.
+    WITHOUT THIS TASK THE SEAM NEVER RAN ON A REAL BUILD. mkdocs calls
+    hooks.py:on_pre_build -> doit, and nothing else invokes build_posts.py.
+
+    Yields:
+        One doit subtask per post project.
+
     """
     for project, dest in _post_projects():
         deps = [
-            p for p in sorted(project.rglob("*"))
+            p
+            for p in sorted(project.rglob("*"))
             if p.is_file() and p.name != ".delta-cache.json"
         ]
         yield {
@@ -107,47 +133,57 @@ def task_posts():
         }
 
 
-def task_check_posts():
-    """Fail if a published post is stale against its project — the drift gate.
+def task_check_posts() -> dict[str, object]:
+    """Fail if a published post is stale against its project: the drift gate.
 
-    The seam owns this check (`build_posts.py --check`, exit 1 when stale); it just
-    had no caller. Run it explicitly: `doit check_posts`.
+    The seam owns this check (`build_posts.py --check`, exit 1 when stale). Run it
+    explicitly: `doit check_posts`.
+
+    Returns:
+        The doit task.
+
     """
     return {
         "actions": [[sys.executable, "scripts/build_posts.py", "--check"]],
-        "uptodate": [False],       # a gate answers every time it is asked
+        "uptodate": [False],  # a gate answers every time it is asked
         "verbosity": 2,
     }
 
-def task_assets():
+
+def task_assets() -> Iterator[dict[str, object]]:
+    """Regenerate SVG and PNG assets from their source .dot files.
+
+    Yields:
+        One doit subtask per .dot file; it runs only when that file changed.
+
     """
-    Regenerate SVG and PNG assets from their source .dot files.
-    This task will only run if a .dot file has been modified.
-    """
-    dot_files = sorted(DOCS_DIR.glob("**/*.dot"))
-    for dot_file in dot_files:
+    for dot_file in sorted(DOCS_DIR.glob("**/*.dot")):
         svg_file = dot_file.with_suffix(".svg")
         png_file = dot_file.with_suffix(".png")
 
         actions = [
-            _RENDER + ["dot", "-Tsvg", "-o", str(svg_file), str(dot_file)],
-            _RENDER + ["dot", "-Tpng", "-o", str(png_file), str(dot_file)],
+            [*_RENDER, "dot", "-Tsvg", "-o", str(svg_file), str(dot_file)],
+            [*_RENDER, "dot", "-Tpng", "-o", str(png_file), str(dot_file)],
         ]
-        # ⚑ OPTIMIZATION IS CONDITIONAL, AND ITS ABSENCE MUST NOT BLOCK A RENDER.
-        # This step was `pngquant … && pngcrush …` with neither tool installed, so
-        # every asset task died at exit 127 on the FIRST .dot alphabetically and no
-        # diagram in the tree could be re-rendered at all — a colour fix in five
-        # sources sat unrendered because an optional size step was mandatory. The
-        # evidence it had not run in years is in the tree: the committed PNGs are
-        # truecolor, not the 8-bit palette pngquant would have produced.
+        # OPTIMIZATION IS CONDITIONAL, AND ITS ABSENCE MUST NOT BLOCK A RENDER.
+        # A mandatory optimizer that was not installed once stopped every asset
+        # task at the first .dot, so no diagram could be re-rendered at all.
         #
-        # oxipng replaces pngcrush (lossless recompression) and is pinned in
-        # mise.toml so it travels with the checkout. pngquant is NOT replaced: it is
-        # lossy quantization, oxipng has no equivalent mode, and correctness of the
-        # rendered colour outranks file size — this repo publishes a colorblind-safe
-        # palette, and quantizing it is the one transform that could perturb it.
+        # oxipng is lossless and pinned in mise.toml. pngquant is NOT replaced: it
+        # is lossy quantization, and correctness of the rendered colour outranks
+        # file size in a repo that publishes a colorblind-safe palette.
         if _OXIPNG:
-            actions.append([_OXIPNG, "-o", "4", "--strip", "safe", "-q", str(png_file)])
+            actions.append(
+                [
+                    _OXIPNG,
+                    "-o",
+                    "4",
+                    "--strip",
+                    "safe",
+                    "-q",
+                    str(png_file),
+                ]
+            )
 
         yield {
             "name": str(dot_file.relative_to(DOCS_DIR)),
@@ -157,51 +193,43 @@ def task_assets():
             "clean": True,
         }
 
-def task_index():
-    """
-    Auto-generate the main blog index page with a reverse-chronological
-    list of all posts.
+
+def task_index() -> dict[str, object]:
+    """Generate the blog index: every post, newest first.
+
+    Returns:
+        The doit task.
+
     """
     blog_dir = DOCS_DIR / "blog"
     index_page = blog_dir / "index.md"
 
-    # ⚑ THE GLOB RUNS AT ACTION TIME, NOT AT IMPORT TIME. It used to be evaluated
-    # when doit imported this file — which on a clean checkout is BEFORE task_posts
-    # has published anything, so a generated post was missing from the list and the
-    # index was rewritten without it. `task_dep` alone does not fix that: it orders
-    # the tasks but cannot un-capture a list already built at import.
-    def _published_posts():
+    # THE GLOB RUNS AT ACTION TIME, NOT AT IMPORT TIME. Evaluated at import, on a
+    # clean checkout it runs before task_posts has published anything, and a
+    # generated post is missing from the list. `task_dep` alone does not fix that.
+    def _published_posts() -> list[pathlib.Path]:
         return sorted(p for p in blog_dir.glob("**/index.md") if p.parent != blog_dir)
 
-    def generate_index():
-        """The actual Python function that builds the index content."""
+    def generate_index() -> None:
         posts = []
         for post_file in _published_posts():
             # Extract date and slug from the path: blog/YYYY/MM/DD/slug/index.md
             match = re.search(r"(\d{4})/(\d{2})/(\d{2})/([^/]+)", str(post_file))
             if match:
                 year, month, day, slug = match.groups()
-                # Create a title from the slug
-                title = slug.replace("-", " ").replace("_", " ").title()
-                # Define the relative path for the link
-                relative_path = post_file.relative_to(blog_dir)
-                
-                posts.append({
-                    "year": year,
-                    "date": f"{year}-{month}-{day}",
-                    "title": title,
-                    "path": str(relative_path),
-                })
+                posts.append(
+                    {
+                        "year": year,
+                        "date": f"{year}-{month}-{day}",
+                        "title": slug.replace("-", " ").replace("_", " ").title(),
+                        "path": str(post_file.relative_to(blog_dir)),
+                    }
+                )
 
-        # Sort posts by date in descending order.
-        #
-        # ⚑ SLUG IS THE TIE-BREAK, SO SAME-DATE POSTS DO NOT REORDER RUN TO RUN.
-        # Keying on date alone left same-day posts (2018-01-05, 2022-08-31) in
-        # whatever order the directory walk produced, so the generated index churned
-        # against its own committed copy depending on the filesystem.
+        # SLUG IS THE TIE-BREAK, SO SAME-DATE POSTS DO NOT REORDER RUN TO RUN.
+        # Keying on date alone left same-day posts in directory-walk order.
         posts.sort(key=lambda p: (p["date"], p["path"]), reverse=True)
 
-        # Generate the Markdown content
         content = ["# Blog\n\n", "A collection of posts...\n\n"]
         current_year = None
         for post in posts:
@@ -209,14 +237,14 @@ def task_index():
                 current_year = post["year"]
                 content.append(f"### {current_year}\n")
             content.append(f"* [{post['title']}]({post['path']})\n")
-        
-        index_page.write_text("".join(content))
 
+        index_page.write_text("".join(content), encoding="utf-8")
+
+    published = {d for _, d in _post_projects()}
     return {
         # Legacy hand-authored posts are a static dependency; the generated ones are
         # covered by task_dep on `posts`, whose targets are the files this globs.
-        "file_dep": [p for p in _published_posts()
-                     if p not in {d for _, d in _post_projects()}],
+        "file_dep": [p for p in _published_posts() if p not in published],
         "task_dep": ["posts"],
         "targets": [index_page],
         "actions": [generate_index],
