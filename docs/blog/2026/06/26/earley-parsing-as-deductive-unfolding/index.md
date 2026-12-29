@@ -19,8 +19,8 @@ categories:
 
 ## The Three Inference Rules
 
-<a id="predict"></a>prediction opens a sub-goal — to seek a nonterminal is to admit every one of its rules as something that might be proven here; <a id="scan"></a>scanning discharges a terminal against the evidence, consuming an input symbol that matches what a rule awaits; and <a id="complete"></a>completion is Modus Ponens, a fully proven [sub-goal](@predict) advancing every goal that was waiting upon it (grounded above in [predict](#predict)).
+<a id="predict"></a>prediction opens a sub-goal — to seek a nonterminal is to admit every one of its rules as something that might be proven here; <a id="scan"></a>scanning discharges a terminal against the evidence, consuming an input symbol that matches what a rule awaits; and <a id="complete"></a>completion is Modus Ponens, a fully proven [sub-goal](#predict) advancing every goal that was waiting upon it (grounded above in [predict](#predict)).
 
 ## Fixed Point, Acceptance, and Left Recursion
 
-<a id="closure"></a>each column is driven to a fixed point, deducing new items until no rule can add another, and <a id="accept"></a>the string is a [theorem](@thesis) of the grammar exactly when the final column holds a [completed](@complete) start rule spanning the whole input (grounded above in [thesis](#thesis), [complete](#complete)); and so <a id="left-rec"></a>because the deduction is a [fixed point](@closure) and never a [backtracking search](@thesis), even a left-recursive rule terminates (grounded above in [thesis](#thesis), [closure](#closure)).
+<a id="closure"></a>each column is driven to a fixed point, deducing new items until no rule can add another, and <a id="accept"></a>the string is a [theorem](#thesis) of the grammar exactly when the final column holds a [completed](#complete) start rule spanning the whole input (grounded above in [thesis](#thesis), [complete](#complete)); and so <a id="left-rec"></a>because the deduction is a [fixed point](#closure) and never a [backtracking search](#thesis), even a left-recursive rule terminates (grounded above in [thesis](#thesis), [closure](#closure)).

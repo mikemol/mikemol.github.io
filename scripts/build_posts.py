@@ -53,12 +53,32 @@ def web_body(project: Path) -> str:
     projector's `--target web` mode: it owns the claim-DAG topology, so it places
     the links. paper.md stays the pandoc-cited, gated artifact.
 
+    A claim may link to another claim as `[words](@key)`. The engine copies that
+    through unchanged, and a browser reads it as a file that does not exist, so it
+    becomes the same in-page anchor the engine's own cross-references use.
+
     Returns:
         The Markdown body.
 
     """
     args = ["-m", "paperkit.project", "--target", "web", "-o", "-", "."]
-    return _capture(args, project, "web projection")
+    body = _capture(args, project, "web projection").replace("](@", "](#")
+    _refuse_dangling_anchors(body, project)
+    return body
+
+
+def _refuse_dangling_anchors(body: str, project: Path) -> None:
+    """Refuse an in-page link whose anchor is not in the body.
+
+    Raises:
+        RuntimeError: a link would go nowhere.
+
+    """
+    for link in body.split("](#")[1:]:
+        key = link.partition(")")[0]
+        if f'id="{key}"' not in body:
+            message = f"{project.name}: a link points at no anchor: #{key}"
+            raise RuntimeError(message)
 
 
 def compose_tables(body: str, project: Path, tables: dict[str, str]) -> str:
