@@ -13,11 +13,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read only, except for the one job that publishes: a pull request runs code
+# that has not been reviewed, and it gets no way to write.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -60,8 +62,27 @@ jobs:
           mkdir site/built-from
           touch "site/built-from/$GITHUB_SHA.txt"
 
+      - name: Keep the built site for the publish job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: site
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: site
+
       - name: Deploy
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -71,7 +92,6 @@ jobs:
       # branch while every run stayed green. The file exists only once the public
       # site serves this commit's build.
       - name: Check the public site serves this build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: >-
           curl --fail --silent --show-error --output /dev/null
           --retry 40 --retry-delay 15 --retry-all-errors
