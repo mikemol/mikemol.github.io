@@ -38,7 +38,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W12",
         "W6"
       ],
       "blocked_kind": "agent",
@@ -48,7 +47,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 2,
+      "ticks_blocked": 0,
       "completed": null
     },
     {
@@ -152,7 +151,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 4,
+      "ticks_blocked": 5,
       "completed": null
     },
     {
@@ -266,7 +265,7 @@
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
       "last_worked": "2026-12-29T19:52:53Z",
-      "ticks_blocked": 2,
+      "ticks_blocked": 3,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -276,21 +275,19 @@
     {
       "symbol": "W12",
       "title": "Merge pull request #5 into main, which deploys the site, then check the live pages",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] merge pull request #5 into main, which publishes the public site, outside the (a) grant of pushing a branch and opening the pull request"
-      ],
-      "blocked_kind": "human",
-      "next_bounded_step": "On the operator's yes: merge pull request #5, watch the Pages deploy, and check the live pages.",
-      "evidence": "2026-12-29T20:17:28Z: G0 for tick 3: idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state. | 2026-12-29T20:47:30Z: G0 for tick 4: idle, no card ready; expected PR 5 still open and unmerged.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T20:17:28Z: G0 for tick 3: idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state. | 2026-12-29T20:47:30Z: G0 for tick 4: idle, no card ready; expected PR 5 still open and unmerged. | 2026-12-29T21:17:38Z: G0 for tick 5: advance W12. Operator 2026-12-29: 'merge it', then 'yeah' to switching Pages to gh-pages and rebase-merging. Sensor: the deploy run on main and the live pages. Expected: run succeeds, / and both posts return 200, /earley/ returns 404. | 2026-12-29T21:21:00Z: Pages source switched from main to gh-pages; pull request #5 rebase-merged (main 9a7fa76); deploy run 52615761406 succeeded. https://mikemol.github.io/ and both posts return 200, /earley/ and /drafts/earley.html 404, a crawl found no broken links. no commit: the proof is the deployed site.",
       "issued_at": "2026-12-29T20:00:40Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T20:47:30Z",
-      "ticks_blocked": 2,
-      "completed": null
+      "last_worked": "2026-12-29T21:21:00Z",
+      "ticks_blocked": 0,
+      "completed": "20261229T212100Z"
     },
     {
       "symbol": "W13",
@@ -341,21 +338,23 @@
     {
       "symbol": "W15",
       "title": "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W12"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "After the merge, read the Dependabot list on main and see which alerts survive the removal of requirements.txt.",
       "evidence": "",
       "issued_at": "2026-12-29T20:48:34Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R4",
-      "last_worked": "2026-12-29T20:49:00Z",
+      "last_worked": "2026-12-29T21:21:05Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "manifest": [
+        "uv.lock"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W16",
@@ -432,7 +431,12 @@
   "leases": [],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
-  "lock": null,
+  "lock": {
+    "holder": "mikemol-io-session",
+    "taken_at": "2026-12-29T21:17:39Z",
+    "pid": 3773113,
+    "start": 68778737
+  },
   "retros": [
     {
       "title": "Tick 1: pinned paperkit for the post seam (W8), deploy workflow (W3), summit letter (W7)",

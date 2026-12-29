@@ -57,3 +57,7 @@
 2026-12-29T21:09:45Z  interrupt W18  minted    -         "Hold the Earley/UDEN draft back from the site: move it out of docs/"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-29T21:09:46Z  status W18  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T21:10:00Z  status W18  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:17:38Z  status W12  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:21:00Z  status W12  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:21:00Z  status W15  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T21:21:05Z  status W15  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
