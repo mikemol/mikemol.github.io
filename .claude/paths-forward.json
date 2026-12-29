@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 12,
+  "counter": 13,
   "waypoints": [
     {
       "symbol": "W1",
@@ -48,7 +48,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null
     },
     {
@@ -152,7 +152,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 2,
+      "ticks_blocked": 3,
       "completed": null
     },
     {
@@ -266,7 +266,7 @@
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
       "last_worked": "2026-12-29T19:52:53Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -284,13 +284,36 @@
       ],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T20:17:28Z: G0 for tick 3: idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state.",
       "issued_at": "2026-12-29T20:00:40Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 0,
+      "last_worked": "2026-12-29T20:17:28Z",
+      "ticks_blocked": 1,
       "completed": null
+    },
+    {
+      "symbol": "W13",
+      "title": "Install the repo's pinned oxipng in CI so published PNGs are optimized as local ones are, before the merge",
+      "status": "working",
+      "enables": [
+        "W12"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T20:20:57Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R1",
+      "last_worked": "2026-12-29T20:20:57Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [],
@@ -377,15 +400,59 @@
         }
       ],
       "id": "mikemol.github.io:R2"
+    },
+    {
+      "title": "Tick 3 (idle) and the publish work before it: pull request #5, W3 and W5 closed, W12 minted",
+      "card": "mikemol.github.io:W12",
+      "precommit": "G0 (W12 evidence, 2026-12-29T20:17:27Z, before tick-open): idle, no card ready; nothing expected. Sensor: tick-open's ready list and the pull request's state.",
+      "frozen_timeline": "19:23:03 push over SSH refused; 19:23:20 W5 blocked on the operator running the same push. 19:39:36 the ask reworded, same SSH remote. 19:59:00 push over HTTPS with gh's credential helper, after the operator said to use it; 19:59:13 pull request #5; 19:59:18 W5 done. 20:00:36 W3 done on run 52602018831; 20:00:37 W12 minted and blocked. 20:17:28 tick-open (ready 0; 2 nudges due; tick hook printed R1's violation, wall 55.1s, cpu 53.86s). 20:18:31 tick-close idle, nudges declined with reasons.",
+      "delta": "Tick 3 met G0: ready 0, and pull request #5 is open and mergeable at b167210 with its run 52602303759 successful. Outside the tick: W5 was blocked on the operator for a credential while a gh HTTPS login was available to the session, and the command asked of the operator used the same refused SSH remote. W3 closed although R1's first finding also asked for oxipng in CI or a record that CI PNGs differ, and W3's evidence has neither.",
+      "trigger": "The push to the SSH remote was refused with publickey and ssh-add listed no identities.",
+      "root": "Recording 'no machine-held source' on a card needs no listing of the credential paths tried, so one refused path was enough to turn the step into an operator ask.",
+      "contributing": "origin is an SSH URL. A card can be marked done without its causing retro's finding witness being read against the evidence.",
+      "sustain": "A quiet tick still wrote G0 and it was met. Both nudges were declined with reasons on the ledger. The push went to a branch and main was not pushed. The merge, which deploys, was carded as its own operator ask (W12) and not inferred from the grant of a pull request. W3 closed on a run whose pinned renderer requirement could have failed it.",
+      "enforcement_layer": "instructions",
+      "recurring": false,
+      "one_off": false,
+      "handoff": {
+        "instrument": "the live site's diagrams and the deploy run log, read after the merge",
+        "channel": "the GitHub Actions run on main and the published pages, once the operator answers W12",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "A standing rule printed at tick-open says: before a card is blocked on the operator for a credential, try each credential path the session holds (ssh agent, gh auth) within the grant, and name each path and its result in the card's evidence."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "R1 finding 1's second half is carried by an open card, since W3 is done and is not reopened: either the deploy workflow installs oxipng and a run log shows it ran, or the card's evidence records that CI-rendered PNGs are unoptimized and differ from a local build."
+        },
+        {
+          "finding_card": "mikemol.github.io:W11",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "The stored tick hook is cleared or justified on W11: it cost wall 55.1s, cpu 53.86s at tick 3's open, repeats a nemik-check the SessionStart and UserPromptSubmit hooks already run, and refuses nothing."
+        },
+        {
+          "certify_change": "R2's one_off true is not supported by a reason: no installed measure stops a G0 expectation being chosen before its measure is checked, so no one_off_reason can honestly be given. nemik's Info row on R2 is accurate and stays; the pinned writer's RETRO_FIELDS has no one_off_reason, so no record from this repo can carry one."
+        }
+      ],
+      "id": "mikemol.github.io:R3"
     }
   ],
-  "retro_counter": 2,
+  "retro_counter": 3,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
     "Each nudge tick-open lists is sent, or declined with a reason on the ledger.",
     "Never push to main without the operator's word; a push to main deploys the public site.",
-    "Quote a reviewer's G1 from the transcript and ledger, never from memory."
+    "Quote a reviewer's G1 from the transcript and ledger, never from memory.",
+    "Before blocking on the operator for a credential, try each credential path the session holds, within the grant, and record each result."
   ],
   "tick_hooks": [
     "/home/mikemol/.local/share/luthen-tools/live/nemik/bin/nemik-check --warnings --repo mikemol.github.io"

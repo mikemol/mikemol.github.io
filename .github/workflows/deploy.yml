@@ -26,6 +26,13 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
 
+      # mise.toml names oxipng; dodo.py finds it with `mise which` and optimizes
+      # each PNG with it, as a local build does.
+      - name: Install oxipng
+        uses: jdx/mise-action@v3
+        with:
+          install_args: oxipng
+
       - name: Install dependencies
         run: uv sync --locked --no-dev
 
