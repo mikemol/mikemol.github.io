@@ -338,17 +338,19 @@
     {
       "symbol": "W15",
       "title": "Triage the dependency alerts GitHub reports on main (19 on 2026-12-29)",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
-      "next_bounded_step": "After the merge, read the Dependabot list on main and see which alerts survive the removal of requirements.txt.",
+      "blocked_on": [
+        "operator: decide [sign-off] publish the certifi and urllib3 update to main, which redeploys the site, outside the grant that covered pull request #5"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "On the operator's yes: push to a branch, open a pull request, merge on green, then confirm the alert list is empty.",
       "evidence": "",
       "issued_at": "2026-12-29T20:48:34Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R4",
-      "last_worked": "2026-12-29T21:21:05Z",
+      "last_worked": "2026-12-29T21:21:22Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -431,12 +433,7 @@
   "leases": [],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
-  "lock": {
-    "holder": "mikemol-io-session",
-    "taken_at": "2026-12-29T21:17:39Z",
-    "pid": 3773113,
-    "start": 68778737
-  },
+  "lock": null,
   "retros": [
     {
       "title": "Tick 1: pinned paperkit for the post seam (W8), deploy workflow (W3), summit letter (W7)",
