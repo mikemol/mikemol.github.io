@@ -33,3 +33,11 @@
 2026-12-29T19:48:13Z  status W11  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T19:48:15Z  tick  W11  advanced  unblock   "tick hook stores nemik rows at tick-open; R1 supersession goes to the reviewer. Nudges declined: github:W532 is the host's own blocked card, and the operator already has the W5 command; onboarding branch still absent on GitHub"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T19:50:16Z  status W11  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:59:19Z  status W3   blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T19:59:19Z  status W5   blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:00:39Z  status W3   ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:00:40Z  interrupt W12  minted    -         "Merge pull request #5 into main, which deploys the site, then check the live pages"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=inbox/2026-12-29-github-onboarding.md
+2026-12-29T20:00:41Z  status W12  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:18:31Z  tick  --   idle      none      "idle: 0 ready; PR 5 open and mergeable. Nudges declined: mtools:W4938 is claimed with a promised notice, and the merge ask is already in front of the operator"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T20:20:57Z  interrupt W13  minted    -         "Install the repo's pinned oxipng in CI so published PNGs are optimized as local ones are, before the merge"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:R1
+2026-12-29T20:20:57Z  status W13  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
