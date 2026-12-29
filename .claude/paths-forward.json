@@ -472,17 +472,19 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
+      "blocked_on": [
+        "operator: decide [sign-off] publish the built-page check to main, which redeploys the site, outside the grant that covered pull request #8"
+      ],
       "blocked_kind": "human",
       "next_bounded_step": "On the operator's yes: pull request, merge on green, then have the reviewer supersede R5.",
-      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change.",
+      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change. | 2026-12-29T22:18:52Z: Extended after review tick 7: claim links, swallowed paragraphs and headings refused; 6 tests pass; 41 pages 0 defects. Not run on GitHub.",
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": "2026-12-29T22:18:28Z",
+      "last_worked": "2026-12-29T22:18:52Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
