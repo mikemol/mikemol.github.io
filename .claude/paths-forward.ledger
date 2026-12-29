@@ -88,3 +88,16 @@
 2026-12-29T23:03:15Z  status W21  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T23:03:59Z  interrupt W22  minted    -         "Harden the blog and its GitHub integration on ecosystem principles: CI/CD, supply chain, observability"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-29T23:04:08Z  status W22  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:05:34Z  interrupt W23  minted    -         "Consult the resumes session for an operator profile to guide how the blog is built, structured and maintained (github:W537)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W537
+2026-12-29T23:05:39Z  status W23  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:05:46Z  interrupt W24  minted    -         "Least privilege in Actions: read-only PR builds, deploy from main with actions/deploy-pages, no third-party write token"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W25  minted    -         "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W26  minted    -         "Run the pinned privacy audit over source and built site as a gate rung, with its policy named"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W27  minted    -         "Give the blog a local commit gate: mkdocs build --strict, link check, privacy audit, house Python checks"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W28  minted    -         "Ask luthen-observability for an outside probe of the public site with content check and freshness alert"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W29  minted    -         "Declare the wanted GitHub settings in a repo file for the operator to apply"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W30  minted    -         "Remove the retired Universal Analytics tag"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W31  minted    -         "Operator choice: whether the blog has any analytics"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:46Z  interrupt W32  minted    -         "Design: stay on MkDocs 1.x or move to a maintained successor"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W22
+2026-12-29T23:05:59Z  status W31  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:06:00Z  status W30  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
