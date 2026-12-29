@@ -97,19 +97,17 @@
     {
       "symbol": "W5",
       "title": "Publish: get the operator's word on which unpushed commits go out, and whether the WIP draft is held back",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide how the unpushed commits of main go out: (a) recommended: push them to a branch and open a pull request, which builds without deploying, then merge to main on green; (b) push straight to main, which deploys at once; (c) either, but leave out the WIP draft commit 13b2cc9. Any push makes this repo's queue file public"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "2026-12-29T19:16:50Z: origin/main..main on 2026-12-29, newest first: d96c7d7, 61717ea, 73acce4, 3a5a0a7, 65b4e5b, b9b1057, 9b83985, 931f5b5, 13b2cc9, 23149f2, 6db92ae. Last push f9e8a20, 2025-09-13. Ran git log origin/main..main; nothing was pushed.",
+      "evidence": "2026-12-29T19:16:50Z: origin/main..main on 2026-12-29, newest first: d96c7d7, 61717ea, 73acce4, 3a5a0a7, 65b4e5b, b9b1057, 9b83985, 931f5b5, 13b2cc9, 23149f2, 6db92ae. Last push f9e8a20, 2025-09-13. Ran git log origin/main..main; nothing was pushed. | 2026-12-29T19:23:07Z: Operator ruling in this session, 2026-12-29: '(a), for now.' (a) = push the unpushed commits to a branch and open a pull request, which builds without deploying; merge on green. The draft 13b2cc9 was not held back. Merging to main is not yet asked for.",
       "issued_at": "2026-12-29T19:15:48Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:21:00Z",
+      "last_worked": "2026-12-29T19:23:07Z",
       "ticks_blocked": 0,
       "completed": null
     },
