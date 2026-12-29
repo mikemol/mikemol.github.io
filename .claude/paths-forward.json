@@ -384,21 +384,21 @@
     {
       "symbol": "W17",
       "title": "Fix the Earley post's in-page links, which publish as (@key) and 404; refuse a link with no anchor at build time",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W12"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T21:06:57Z: Landed 770cbb9. A crawl of the local preview from / found no broken links (only /robots.txt absent); the post's links are now #anchors that exist.",
       "issued_at": "2026-12-29T21:06:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-29T21:06:27Z",
+      "last_worked": "2026-12-29T21:06:57Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T210657Z",
       "manifest": [
         "scripts/build_posts.py",
         "docs/blog/2026/06/26/earley-parsing-as-deductive-unfolding/index.md"
