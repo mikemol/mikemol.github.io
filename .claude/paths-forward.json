@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 9,
+  "counter": 11,
   "waypoints": [
     {
       "symbol": "W1",
@@ -101,7 +101,7 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: act [credential] run: git -C ~/github/mikemol.github.io push origin HEAD:refs/heads/onboarding"
+        "operator: act [credential] env -C /home/mikemol/github/mikemol.github.io /usr/bin/git push origin HEAD:refs/heads/onboarding ; expected: a new branch onboarding and a pull request link; done when the branch exists on GitHub"
       ],
       "blocked_kind": "human",
       "next_bounded_step": "",
@@ -109,9 +109,37 @@
       "issued_at": "2026-12-29T19:15:48Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:23:21Z",
+      "last_worked": "2026-12-29T19:39:45Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "warrants": [
+        {
+          "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "mtools": "urn:mtools:warrant#"
+          },
+          "@id": "urn:nemik:mikemol.github.io/W5",
+          "prov:wasDerivedFrom": {
+            "@id": "urn:claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81#e8cdc97c-8157-43c4-a6e0-b145441b6d02",
+            "@type": "prov:Entity",
+            "prov:generatedAtTime": {
+              "@value": "2026-12-29T19:22:45.774Z",
+              "@type": "xsd:dateTime"
+            },
+            "prov:wasAttributedTo": {
+              "@id": "urn:nemik:operator",
+              "@type": "prov:Agent"
+            },
+            "prov:wasGeneratedBy": {
+              "@id": "urn:nemik:utterance/e8cdc97c-8157-43c4-a6e0-b145441b6d02",
+              "@type": "prov:Activity"
+            },
+            "mtools:line": 1172,
+            "mtools:reader": "mikemol-transcriptstruct claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81 --verify e8cdc97c-8157-43c4-a6e0-b145441b6d02 --claim operator"
+          }
+        }
+      ]
     },
     {
       "symbol": "W6",
@@ -202,6 +230,50 @@
         ".gitignore"
       ],
       "size_class": "small"
+    },
+    {
+      "symbol": "W10",
+      "title": "Fail the CI build when the diagrams would be drawn by any renderer but the pinned image",
+      "status": "working",
+      "enables": [
+        "W3"
+      ],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:39:29Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R1",
+      "last_worked": "2026-12-29T19:39:46Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "dodo.py",
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W11",
+      "title": "Clear retro R1's enforcement-layer violation: its recurring finding needs a hook or gate, or a superseding retro declaring it one-off",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Next tick: send the persistent reviewer R1's violation and add its superseding retro.",
+      "evidence": "",
+      "issued_at": "2026-12-29T19:39:57Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R1",
+      "last_worked": "2026-12-29T19:39:57Z",
+      "ticks_blocked": 0,
+      "manifest": [
+        ".claude/paths-forward.json"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [],
@@ -254,5 +326,12 @@
       "id": "mikemol.github.io:R1"
     }
   ],
-  "retro_counter": 1
+  "retro_counter": 1,
+  "standing": [
+    "Mark a card working before its first edit, not at commit time.",
+    "Sync nemik-rank weights before choosing the round's cards.",
+    "Each nudge tick-open lists is sent, or declined with a reason on the ledger.",
+    "Never push to main without the operator's word; a push to main deploys the public site.",
+    "Quote a reviewer's G1 from the transcript and ledger, never from memory."
+  ]
 }

@@ -33,6 +33,8 @@ jobs:
         run: podman build -t localhost/mikemol-render:14.1.2 -f Containerfile.render .
 
       - name: Build MkDocs site
+        env:
+          REQUIRE_PINNED_RENDERER: "1"
         run: uv run --no-dev mkdocs build
 
       - name: Deploy

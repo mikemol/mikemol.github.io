@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import shutil
@@ -34,8 +35,18 @@ def _render_prefix() -> list[str]:
     Falls back to the host binary (an empty prefix) when podman or the image is
     unavailable, so a checkout without a built image still renders the
     `dot`-layout diagrams instead of failing: an unavailable tool must degrade,
-    not block.
+    not block. CI sets REQUIRE_PINNED_RENDERER, where a silent fallback would
+    publish pictures the pinned renderer never drew.
     """
+    prefix = _pinned_prefix()
+    if not prefix and os.environ.get("REQUIRE_PINNED_RENDERER"):
+        message = f"the pinned renderer {RENDER_IMAGE} is not available"
+        raise RuntimeError(message)
+    return prefix
+
+
+def _pinned_prefix() -> list[str]:
+    """Return the podman argv prefix, or [] when the pinned image cannot run."""
     if not shutil.which("podman"):
         return []
     try:
