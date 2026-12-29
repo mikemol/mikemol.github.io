@@ -55,22 +55,20 @@
     {
       "symbol": "W3",
       "title": "Make the Pages deploy build what the local build builds (uv.lock, pinned renderer), witnessed by a green run that does not publish",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [
         "file:.github/workflows/deploy.yml!w"
       ],
-      "blocked_on": [
-        "W8"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Rewrite .github/workflows/deploy.yml: uv sync --locked --no-dev, and a branch or pull_request trigger that builds without publishing. The mkdocs pre-build hook runs doit, which needs graphviz and runs scripts/build_posts.py against a paperkit sibling clone that CI does not have, so decide how CI gets paperkit (W8).",
-      "evidence": "2026-12-29T19:16:52Z: Read 2026-12-29: deploy.yml installs requirements.txt (absent), floats python 3.x, publishes to gh-pages from main; hooks.py runs doit in on_pre_build; build_posts.py reads PAPERKIT_ENGINE, else a paperkit sibling.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "After W5: push the commits to a non-main branch and open a pull request; the witness is that pull request's green run.",
+      "evidence": "2026-12-29T19:16:52Z: Read 2026-12-29: deploy.yml installs requirements.txt (absent), floats python 3.x, publishes to gh-pages from main; hooks.py runs doit in on_pre_build; build_posts.py reads PAPERKIT_ENGINE, else a paperkit sibling. | 2026-12-29T19:20:57Z: Checked 2026-12-29 in a clean local clone: uv sync --locked --no-dev, then mkdocs build succeeds with a no-op stand-in for dot: both posts gate and the site builds. NOT checked: the podman renderer build and the real diagram render (this host has no podman and no graphviz), and no run on GitHub.",
       "issued_at": "2026-12-29T19:15:47Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:16:53Z",
-      "ticks_blocked": 1,
+      "last_worked": "2026-12-29T19:20:57Z",
+      "ticks_blocked": 0,
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -151,7 +149,7 @@
     {
       "symbol": "W8",
       "title": "Pin or check the paperkit sibling read in scripts/build_posts.py (mtools:W1019)",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W3",
         "mtools:W1019"
@@ -161,12 +159,12 @@
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Pin paperkit: take it as a sha-pinned dependency in pyproject.toml (nemik does) or check the sibling with mikemol-sibling-pin in scripts/build_posts.py, so CI and local build read the same recorded commit.",
-      "evidence": "2026-12-29T19:17:53Z: G0 for tick 1: advance W8 (and W7 if it fits). Actuator: make the paperkit engine a recorded input of scripts/build_posts.py. Sensor: build_posts.py --check run through the repo venv. Expected: the published post reads up to date from a sha-recorded paperkit, with PAPERKIT_ENGINE unset.",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:17:53Z: G0 for tick 1: advance W8 (and W7 if it fits). Actuator: make the paperkit engine a recorded input of scripts/build_posts.py. Sensor: build_posts.py --check run through the repo venv. Expected: the published post reads up to date from a sha-recorded paperkit, with PAPERKIT_ENGINE unset. | 2026-12-29T19:20:15Z: Landed c9578e6 (local). uv run python scripts/build_posts.py --check: both posts gate PASS and 'up to date' from paperkit b587710 in uv.lock. Before: the sibling read failed with ModuleNotFoundError mikemol.atomicwrite.",
       "issued_at": "2026-12-29T19:15:50Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-10-15-mtools-sibling-pin-check.md",
-      "last_worked": "2026-12-29T19:20:02Z",
+      "last_worked": "2026-12-29T19:20:15Z",
       "ticks_blocked": 0,
       "manifest": [
         "scripts/build_posts.py",
@@ -177,7 +175,7 @@
         "posts/univalent-earley/paper.toml"
       ],
       "size_class": "medium",
-      "completed": null
+      "completed": "20261229T192015Z"
     },
     {
       "symbol": "W9",
@@ -206,13 +204,13 @@
   "residue": [],
   "leases": [
     {
-      "tag": "file:scripts/build_posts.py!w",
+      "tag": "file:.github/workflows/deploy.yml!w",
       "holder": "mikemol-io-session",
-      "waypoint": "W8",
-      "base_sha": "314f604f051726ad0dda289dd68e194596a0c6e6",
-      "taken_at": "2026-12-29T19:20:02Z",
-      "renewed_at": "2026-12-29T19:20:02Z",
-      "expires_at": "2026-12-29T19:50:02Z"
+      "waypoint": "W3",
+      "base_sha": "c9578e6c4cf3d7f4ffe697030e7f5a20a3fc621c",
+      "taken_at": "2026-12-29T19:20:16Z",
+      "renewed_at": "2026-12-29T19:20:16Z",
+      "expires_at": "2026-12-29T19:50:16Z"
     }
   ],
   "job_id": "06d67ac4",
