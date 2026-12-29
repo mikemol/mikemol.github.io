@@ -104,8 +104,26 @@ def compose_tables(body: str, project: Path, tables: dict[str, str]) -> str:
             "",
             1,
         )
-        body = head + marker + "\n" + table.strip() + "\n" + rest.lstrip("\n")
+        # A blank line must follow the table: without one, Markdown reads the next
+        # heading or paragraph as another row.
+        body = head + marker + "\n" + table.strip() + "\n\n" + rest.lstrip("\n")
+    _refuse_unended_tables(body, project)
     return body
+
+
+def _refuse_unended_tables(body: str, project: Path) -> None:
+    """Refuse a table whose next line is neither a row nor blank.
+
+    Raises:
+        RuntimeError: a line would be swallowed into the table above it.
+
+    """
+    above = ""
+    for line in body.splitlines():
+        if above.startswith("|") and line.strip() and not line.startswith("|"):
+            message = f"{project.name}: a table swallows the line {line[:60]!r}"
+            raise RuntimeError(message)
+        above = line
 
 
 def _rubric(project: Path) -> list[tuple[str, str]]:
