@@ -397,6 +397,7 @@ dependencies = [
 dev = [
     { name = "mikemol-hooks" },
     { name = "mikemol-pathsforward" },
+    { name = "types-markdown" },
 ]
 
 [package.metadata]
@@ -414,6 +415,7 @@ requires-dist = [
 dev = [
     { name = "mikemol-hooks", git = "https://github.com/mikemol/mtools.git?subdirectory=hooks&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc" },
     { name = "mikemol-pathsforward", git = "https://github.com/mikemol/mtools.git?subdirectory=pathsforward&rev=9d0e534326cc411a3a149b45fb4b657ffd2054fc" },
+    { name = "types-markdown", specifier = ">=3.11.5.20261229" },
 ]
 
 [[package]]
@@ -758,6 +760,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
+]
+
+[[package]]
+name = "types-markdown"
+version = "3.11.5.20261229"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/46/e932f610be61456defa6cb0414ecad31690ac55f7cedcea3f74088ac0452/types_markdown-3.11.5.20261229.tar.gz", hash = "sha256:5ae0a2f507435218011cff61d6ca18145ecd635bee8890eef6c2c1ed52dbdfc9", size = 21974, upload-time = "2026-12-29T08:54:53.257Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/29/38/627552f510323fc5034210ccbde18259af53898282f2852f69b85b521509/types_markdown-3.11.5.20261229-py3-none-any.whl", hash = "sha256:acf4a3fea137aa8d0b13a9dd4cc571508facf8386137795aee2f006bcaa0927c", size = 26978, upload-time = "2026-12-29T08:54:52.528Z" },
 ]
 
 [[package]]
