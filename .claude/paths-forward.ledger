@@ -85,3 +85,4 @@
 2026-12-29T22:47:35Z  tick  --   idle      none      "idle: 0 ready. Nudges declined: github:W532 is the host's own blocked card, and the operator already has the publish question for W21"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T22:50:11Z  status W21  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T22:50:20Z  status W21  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:03:15Z  status W21  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
