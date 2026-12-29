@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 33,
+  "counter": 34,
   "waypoints": [
     {
       "symbol": "W1",
@@ -733,6 +733,51 @@
       "last_worked": "2026-12-29T23:06:38Z",
       "ticks_blocked": 0,
       "completed": null
+    },
+    {
+      "symbol": "W34",
+      "title": "Make the watchdog the only loop driver, waking on unblocked work, as agreed with the github host",
+      "status": "done",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:08:36Z: Cron 06d67ac4 deleted 2026-12-29 on the operator's line (transcript line 4162) as the host read it; the watchdog is the driver. It wakes on silence or a new round, not on an unblock: unblocks arrive as peer messages or witnesses. no commit: the change is session state.",
+      "issued_at": "2026-12-29T23:08:07Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-29T23:08:36Z",
+      "ticks_blocked": 0,
+      "warrants": [
+        {
+          "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "mtools": "urn:mtools:warrant#"
+          },
+          "@id": "urn:nemik:mikemol.github.io/W34",
+          "prov:wasDerivedFrom": {
+            "@id": "urn:claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81#057ec876-bfa1-4f13-91ce-602c972eb548",
+            "@type": "prov:Entity",
+            "prov:generatedAtTime": {
+              "@value": "2026-12-29T23:03:04.005Z",
+              "@type": "xsd:dateTime"
+            },
+            "prov:wasAttributedTo": {
+              "@id": "urn:nemik:operator",
+              "@type": "prov:Agent"
+            },
+            "prov:wasGeneratedBy": {
+              "@id": "urn:nemik:utterance/057ec876-bfa1-4f13-91ce-602c972eb548",
+              "@type": "prov:Activity"
+            },
+            "mtools:line": 4162,
+            "mtools:reader": "mikemol-transcriptstruct claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81 --verify 057ec876-bfa1-4f13-91ce-602c972eb548 --claim operator --line 4162"
+          }
+        }
+      ],
+      "completed": "20261229T230836Z"
     }
   ],
   "residue": [],
