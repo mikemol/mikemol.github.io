@@ -642,7 +642,7 @@
     {
       "symbol": "W29",
       "title": "Declare the wanted GitHub settings in a repo file for the operator to apply",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W22"
       ],
@@ -654,8 +654,14 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T23:35:18Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/settings.md",
+        ".github/rulesets/main.json"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W30",
