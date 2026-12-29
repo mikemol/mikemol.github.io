@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 18,
+  "counter": 20,
   "waypoints": [
     {
       "symbol": "W1",
@@ -427,6 +427,49 @@
         "docs/earley.md"
       ],
       "size_class": "small"
+    },
+    {
+      "symbol": "W19",
+      "title": "After Deploy, fail the run unless the public site serves that run's commit",
+      "status": "working",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T21:23:47Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R5",
+      "last_worked": "2026-12-29T21:23:49Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W20",
+      "title": "Test that both build_posts guards raise, and run the tests in CI",
+      "status": "working",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T21:23:48Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R5",
+      "last_worked": "2026-12-29T21:23:50Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tests/test_build_posts.py",
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     }
   ],
   "residue": [],
@@ -596,9 +639,52 @@
         }
       ],
       "id": "mikemol.github.io:R4"
+    },
+    {
+      "title": "Tick 5 and the work before it: the operator's preview reports (W16, W17, W18), Pages serving the wrong branch, merge and deploy (W12), dependency update (W15)",
+      "card": "mikemol.github.io:W12",
+      "precommit": "G0 (W12 evidence, 2026-12-29T21:17:37Z): advance W12; operator 'merge it', then 'yeah' to switching Pages to gh-pages and rebase-merging; sensor: the deploy run on main and the live pages; expected: run succeeds, / and both posts return 200, /earley/ returns 404. Written after the Pages switch (21:17:15) and the rebase-merge (21:17:20) had run, so it is a precommit for the deploy result and page checks only.",
+      "frozen_timeline": "21:01:40 preview served, merge asked. 21:04:44 operator: palette tables swallow a heading. 21:06:09 operator: links 404. 21:08:37 operator does not follow the draft; 21:09:35 'hold it back'. 21:16:27 'merge it'. 21:16:30 gh pr merge --merge issued, refused (merge commits not allowed); 21:16:31 first read of the Pages source. 21:16:53 live site reported 404. 21:17:12 operator 'yeah'. 21:17:15 Pages source set to gh-pages; 21:17:20 rebase-merge; 21:17:37 G0. Deploy run 52615761406 succeeded; pages 200 and 404 as expected; link crawl clean. 21:21 W15 local commit and tick-close.",
+      "delta": "The deploy and page readings matched G0: the site is live from gh-pages (read again for this review). Before that, every statement that merging or pushing main publishes the site was untrue: Pages served the source files on main and nothing read the workflow's gh-pages output. That claim was in card titles, a standing rule, the operator asks and this reviewer's own earlier retros, which accepted it unread. The first merge command went out ahead of the Pages read and was stopped by a repository setting, not by a check. Two visible rendering defects passed the staleness check, which compares the generator's output with itself, and were found by the operator. W17 is titled as refusing a dangling link and no run made that refusal fire.",
+      "trigger": "The operator said to merge, and the Pages source was read for the first time beside the merge command.",
+      "root": "Claims about what an outside system or a reader's browser will do are carried in cards and asks with no step that reads that system: the deploy's checks end at the build, and the post checks end at the generator's own output.",
+      "contributing": "A pull-request run skips Deploy by design, so the green run that closed W3 could not exercise publication. The reviewer of ticks 1 to 4 checked the workflow and never where the site was served from.",
+      "sustain": "Each operator report became a card marked working before its first edit. The table guard was seen refusing with the fix reverted, and the oxipng refusal was observed for W14. The draft was explained plainly and held back on the operator's word. After reading Pages, the session stopped, said the merge would not bring the blog up, and asked before changing the setting. The live site was checked after the deploy, and the dependency publish was asked for separately with the unrun mkdocs build disclosed.",
+      "enforcement_layer": "instructions",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "a post-deploy step that fetches the public URL and fails unless it serves this run's commit",
+        "channel": "the deploy job of the next run on main",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "deploy.yml has a step after Deploy that fetches https://mikemol.github.io/ and fails unless the served build carries the run's commit; it is seen failing against a stale or wrong value and passing on a real deploy. This is a gate for the publish claim, after which this retro can be superseded at the gate layer for that claim."
+        },
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "A test makes _refuse_dangling_anchors raise on a body with an anchorless link and _refuse_unended_tables raise on a swallowed line, and runs in the deploy workflow; W17 is done and is not reopened."
+        },
+        {
+          "finding_card": "mikemol.github.io:W15",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "The dependency pull request's run shows mkdocs build succeeding with the updated certifi and urllib3 before the merge, and after the deploy the palette post's two tables and headings are read from the live page."
+        },
+        {
+          "certify_change": "R1 records that tick 1's G0 sensor, build_posts --check, was met. The same check passed on the palette page with its heading and paragraph swallowed into a table, so it shows the committed file matches the generator and nothing about how the page renders."
+        }
+      ],
+      "id": "mikemol.github.io:R5"
     }
   ],
-  "retro_counter": 4,
+  "retro_counter": 5,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
