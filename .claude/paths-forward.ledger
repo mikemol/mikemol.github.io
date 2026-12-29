@@ -106,3 +106,5 @@
 2026-12-29T23:06:31Z  interrupt W33  minted    -         "No home path in the public repository: the queue's project_root is committed with one (github:W538)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W538
 2026-12-29T23:06:38Z  status W33  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T23:08:03Z  status W21  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:08:07Z  interrupt W34  minted    -         "Make the watchdog the only loop driver, waking on unblocked work, as agreed with the github host"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-29T23:08:36Z  status W34  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
