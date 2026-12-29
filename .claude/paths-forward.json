@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 20,
+  "counter": 21,
   "waypoints": [
     {
       "symbol": "W1",
@@ -47,7 +47,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null
     },
     {
@@ -151,7 +151,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 5,
+      "ticks_blocked": 6,
       "completed": null
     },
     {
@@ -260,12 +260,12 @@
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "Ask mtools for a PreToolUse mode that refuses an edit with no working card; wire it, show one refusal and one allow, then have the reviewer supersede R1.",
-      "evidence": "2026-12-29T19:47:30Z: G0 for tick 2: advance W11. Actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1. Sensor: nemik-check --warnings --repo mikemol.github.io. Expected: the R1 Violation row is gone once the superseding retro is added. | 2026-12-29T19:50:16Z: Reviewer tick 2: no installed hook refuses this (mikemol-hook-work-claims is advisory); the G0 expectation that a superseding retro would clear R1 now is withdrawn. | 2026-12-29T19:52:53Z: mtools-47 confirmed 2026-12-29: no existing mode refuses this; mtools:W4938 adds one, not started. It will send the arming command when it lands.",
+      "evidence": "2026-12-29T19:47:30Z: G0 for tick 2: advance W11. Actuator: store a tick hook that prints this repo's nemik rows at tick-open, then ask the persistent reviewer for a retro superseding R1. Sensor: nemik-check --warnings --repo mikemol.github.io. Expected: the R1 Violation row is gone once the superseding retro is added. | 2026-12-29T19:50:16Z: Reviewer tick 2: no installed hook refuses this (mikemol-hook-work-claims is advisory); the G0 expectation that a superseding retro would clear R1 now is withdrawn. | 2026-12-29T19:52:53Z: mtools-47 confirmed 2026-12-29: no existing mode refuses this; mtools:W4938 adds one, not started. It will send the arming command when it lands. | 2026-12-29T21:47:28Z: G0 for tick 6: idle, no card ready. One record change expected: R5 can now be superseded at the gate layer, since the publish check was seen failing (curl exit 22) and passing (run 52618804732). Sensor: nemik-check's R5 row.",
       "issued_at": "2026-12-29T19:39:57Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
-      "last_worked": "2026-12-29T19:52:53Z",
-      "ticks_blocked": 3,
+      "last_worked": "2026-12-29T21:47:28Z",
+      "ticks_blocked": 4,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -468,6 +468,22 @@
         ".github/workflows/deploy.yml"
       ],
       "size_class": "small"
+    },
+    {
+      "symbol": "W21",
+      "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-29T21:48:38Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:R6",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [],
@@ -680,9 +696,43 @@
         }
       ],
       "id": "mikemol.github.io:R5"
+    },
+    {
+      "title": "Tick 6 (idle) and the second publish: is R5 covered at the gate layer (W19, W20, W15)",
+      "card": "mikemol.github.io:W19",
+      "precommit": "G0 (W11 evidence, 2026-12-29T21:47:28Z, before tick-open): idle, no card ready; one record change expected: R5 superseded at the gate layer, the publish check having been seen failing (curl exit 22) and passing (run 52618804732); sensor: nemik-check's R5 row.",
+      "frozen_timeline": "21:23:42 guard tests written; 21:23:46 publish check added and a local curl for an undeployed commit exited 22. 21:32:52 G0 on W15; 21:32:54 push; pull request #8; 21:35:08 rebase-merge. Run 52618804732: 2 guard tests ran OK; the publish check read 404 (curl 22) from 21:36:23 while Pages still served the older build, then passed. 21:37:29 and 21:37:38 status codes read; 21:37:39 W15 done, W19 and W20 done. 21:47:28 G0, tick-open (ready 0); 21:47:32 tick-close idle.",
+      "delta": "R5 is not superseded, against G0. Its publication half is covered: the check runs after Deploy on every push to main, and in run 52618804732 it was read both failing (404, retried) and passing, in CI as well as locally; no run has ended red on it. Its root also names post checks that end at the generator's own output. W20 tests the two guards and both still read the generator's Markdown; nothing reads the built HTML. One superseding row at layer gate would cover that half without a gate. Separately, W15 was marked done although R5 finding 3 asked for the palette tables and headings to be read on the live page and only status codes had been read.",
+      "trigger": "R5's first finding said the record could be superseded after the publish check, and G0 applied that to the whole record.",
+      "root": "A card or record is closed against the part of its witness that has a command already run, with no step that reads the witness and the root clause by clause.",
+      "contributing": "R5 holds two classes under one root, publication and rendering, so a measure for one reads as progress on the record.",
+      "sustain": "The publish check reads what a visitor reads and was exercised in CI on its first deploy. The guard tests ran in CI. W19 and W20 stayed blocked until a deploy had exercised them, and W19's evidence states where the failing side had been seen. G0 was written on W15 before the push. The dependency alerts were read from GitHub after the merge and were 0 by W15's evidence.",
+      "enforcement_layer": "instructions",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "a CI step over the built site that fails on a rubric heading that is not an h2 or an in-page link whose id is absent",
+        "channel": "the pull-request run, once with a defect introduced and once without",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W2",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "A CI step between mkdocs build and Deploy reads site/ HTML for each post and fails when a rubric section is not an h2 or an href fragment has no matching id; it is seen failing on an introduced defect and passing without it. Then R5 is superseded at layer gate, carrying its findings, with this step and the publish check named."
+        },
+        {
+          "certify_change": "R5 finding 3's live-page reading was not made before W15 was marked done. Made for this review from the public palette page: two h2 section headings, two tables that each open and close, and the closing paragraph outside the tables. The reading now holds; the closure did not rest on it."
+        },
+        {
+          "certify_change": "W19's evidence says the failing side was seen locally only. The log of run 52618804732 shows the same check reading curl 22 (404) in CI before it passed."
+        }
+      ],
+      "id": "mikemol.github.io:R6"
     }
   ],
-  "retro_counter": 5,
+  "retro_counter": 6,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
