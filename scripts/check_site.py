@@ -2,8 +2,9 @@
 
 uv run python scripts/check_site.py site
 
-Inside each page's article: Markdown that reached the reader as text (a heading
-marker or a link), and an in-page link whose id is not on the page.
+Inside each page's article: a line swallowed into a table as a row, a heading
+marker shown as text, a claim link left as `@key`, and an in-page link whose id
+is not on the page.
 """
 
 from __future__ import annotations
@@ -22,7 +23,9 @@ class Page(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.links: list[str] = []
-        self.stray: list[str] = []
+        self.found: list[str] = []
+        self._cells: list[str] = []
+        self._cell = False
         self._article = 0
         self._code = 0
 
@@ -36,10 +39,17 @@ class Page(HTMLParser):
             self._article += 1
         elif tag in {"code", "pre"}:
             self._code += 1
+        elif tag == "tr":
+            self._cells = []
+        elif tag == "td":
+            self._cells.append("")
+            self._cell = True
         elif tag == "a" and self._article:
             href = values.get("href") or ""
             if href.startswith("#") and len(href) > 1:
                 self.links.append(href[1:])
+            elif href.startswith("@"):
+                self.found.append(f"claim link left unrewritten: {href}")
 
     @override
     def handle_endtag(self, tag: str) -> None:
@@ -47,14 +57,27 @@ class Page(HTMLParser):
             self._article -= 1
         elif tag in {"code", "pre"}:
             self._code -= 1
+        elif tag == "td":
+            self._cell = False
+        elif tag == "tr":
+            self._end_row()
 
     @override
     def handle_data(self, data: str) -> None:
-        if not self._article or self._code:
-            return
         text = data.strip()
-        if text.startswith("## ") or "](@" in text or "](#" in text:
-            self.stray.append(text[:60])
+        if not self._article or self._code or not text:
+            return
+        if self._cell:
+            self._cells[-1] += text
+        if text.startswith("## "):
+            self.found.append(f"heading shown as text: {text[:60]!r}")
+
+    def _end_row(self) -> None:
+        # A line swallowed by a table fills the first cell and leaves the rest empty.
+        cells = self._cells
+        self._cells = []
+        if self._article and len(cells) > 1 and cells[0] and not any(cells[1:]):
+            self.found.append(f"line swallowed into a table: {cells[0][:60]!r}")
 
 
 def defects(html: str) -> list[str]:
@@ -66,9 +89,8 @@ def defects(html: str) -> list[str]:
     """
     page = Page()
     page.feed(html)
-    found = [f"Markdown shown as text: {text!r}" for text in page.stray]
-    found += [f"link to no id: #{key}" for key in page.links if key not in page.ids]
-    return found
+    dangling = [f"link to no id: #{key}" for key in page.links if key not in page.ids]
+    return page.found + dangling
 
 
 def main(argv: list[str]) -> int:

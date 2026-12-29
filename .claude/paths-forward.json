@@ -47,7 +47,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T20:00:41Z",
-      "ticks_blocked": 1,
+      "ticks_blocked": 2,
       "completed": null
     },
     {
@@ -151,7 +151,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 6,
+      "ticks_blocked": 7,
       "completed": null
     },
     {
@@ -265,7 +265,7 @@
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R1",
       "last_worked": "2026-12-29T21:47:28Z",
-      "ticks_blocked": 4,
+      "ticks_blocked": 5,
       "manifest": [
         ".claude/paths-forward.json"
       ],
@@ -472,24 +472,22 @@
     {
       "symbol": "W21",
       "title": "Check the built HTML before Deploy (headings are headings, in-page links have ids), see it fail and pass, then supersede retro R5",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] publish the built-page check to main, which redeploys the site, outside the grant that covered pull request #8"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "On the operator's yes: pull request, merge on green, then have the reviewer supersede R5.",
-      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub.",
+      "evidence": "2026-12-29T22:05:20Z: Landed edbdd2b locally: 0 defects on 41 built pages; exit 1 on a page with a swallowed heading and a dangling link. Not run on GitHub. | 2026-12-29T22:17:31Z: G0 for tick 7: idle, no card ready; expected nothing to change.",
       "issued_at": "2026-12-29T21:48:38Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:R6",
-      "last_worked": "2026-12-29T22:05:20Z",
+      "last_worked": "2026-12-29T22:18:28Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         "scripts/check_site.py",
-        ".github/workflows/deploy.yml"
+        "tests/test_check_site.py"
       ],
       "size_class": "small"
     }
@@ -738,9 +736,43 @@
         }
       ],
       "id": "mikemol.github.io:R6"
+    },
+    {
+      "title": "Tick 7 (idle) and W21: the built-page check against the defects it was written for",
+      "card": "mikemol.github.io:W21",
+      "precommit": "G0 (W21 evidence, 2026-12-29T22:17:31Z, before tick-open): idle, no card ready; expected nothing to change.",
+      "frozen_timeline": "22:04:59 W21 marked working; 22:05:04 scripts/check_site.py written; 22:05:05 run on a built site (41 pages, 0 defects); 22:05:11 run on a broken page, exit 1; 22:05:12 workflow step; 22:05:13 commit edbdd2b; 22:05:19 W21 blocked on the publish ask. 22:17:30 tick-open (ready 0); 22:17:36 tick-close idle.",
+      "delta": "Tick 7 met G0: nothing changed and W21 still waits on the operator. In edbdd2b, scripts/check_site.py does not refuse the link defect the operator reported. A claim link [words](@key) left unrewritten renders as an anchor with href=\"@key\"; the check collects only hrefs starting with '#', and its '](@' test reads visible text, where a rendered link leaves none. Read from the code; no run of that case was made. R6's finding also asked that a rubric section that is not an h2 fail: the check looks only for text beginning '## ', so a missing section, a swallowed paragraph or a swallowed '###' heading passes.",
+      "trigger": "The broken page used to see the check fail carried a swallowed heading and a dangling '#' link, not the '@' link that was published.",
+      "root": "A new check is seen failing on inputs composed after the check, with no step that replays the recorded defect through the same path the reader's page takes.",
+      "contributing": "The fixture page was a scratch file and is not kept as a test, unlike the two Markdown guards.",
+      "sustain": "W21 was marked working before its first edit. The check reads built HTML, which closes the gap between generator output and page that R6 named, and it was run both passing on 41 pages and failing before commit. The workflow edit was not pushed: the publish was asked separately, outside the earlier grant. The card states it has not run on GitHub.",
+      "enforcement_layer": "instructions",
+      "recurring": true,
+      "one_off": false,
+      "handoff": {
+        "instrument": "tests that pass each recorded defect, rendered through the site's Markdown converter, to check_site.defects",
+        "channel": "the unit test step already in the deploy workflow",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W21",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-05",
+          "finding_witness": "Before publishing, a test in tests/ renders '[x](@key)' and a heading straight after a table row through the Markdown converter and check_site.defects reports each, with both seen passing on the repaired source; the check also refuses a rubric section that is absent as an h2 on its post's page, or W21's evidence says it does not."
+        },
+        {
+          "finding_card": "mikemol.github.io:W21",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-12",
+          "finding_witness": "R5 is superseded at layer gate only after the finding above holds and a run on main shows the step; the superseding record names which defects the gate refuses."
+        }
+      ],
+      "id": "mikemol.github.io:R7"
     }
   ],
-  "retro_counter": 6,
+  "retro_counter": 7,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
