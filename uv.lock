@@ -389,6 +389,7 @@ dependencies = [
     { name = "mkdocs-material" },
     { name = "mkdocs-redirects" },
     { name = "mkdocs-simple-hooks" },
+    { name = "paperkit" },
     { name = "pymdown-extensions" },
 ]
 
@@ -405,6 +406,7 @@ requires-dist = [
     { name = "mkdocs-material", specifier = ">=9.7.7" },
     { name = "mkdocs-redirects", specifier = ">=1.2.3" },
     { name = "mkdocs-simple-hooks", specifier = ">=0.1.5" },
+    { name = "paperkit", git = "https://github.com/mikemol/paperkit.git?rev=b5877102af3b48005fde814416bff5b8f06ba5cd" },
     { name = "pymdown-extensions", specifier = ">=11.0.1" },
 ]
 
@@ -590,6 +592,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/ec/46/68dde5b6bc00c1296
 wheels = [
     { url = "https://files.pythonhosted.org/packages/90/96/04b8e52da071d28f5e21a805b19cb9390aa17a47462ac87f5e2696b9566d/paginate-0.5.7-py2.py3-none-any.whl", hash = "sha256:b885e2af73abcf01d9559fd5216b57ef722f8c42affbb63942377668e35c7591", size = 13746, upload-time = "2024-08-25T14:17:22.55Z" },
 ]
+
+[[package]]
+name = "paperkit"
+version = "0.1.0"
+source = { git = "https://github.com/mikemol/paperkit.git?rev=b5877102af3b48005fde814416bff5b8f06ba5cd#b5877102af3b48005fde814416bff5b8f06ba5cd" }
 
 [[package]]
 name = "pathspec"

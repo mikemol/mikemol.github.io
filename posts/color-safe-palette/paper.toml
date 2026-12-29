@@ -45,4 +45,4 @@ hex = "hex"
 date = "2018-02-11"
 slug = "color-safe-palette"
 categories = ["technique", "colorblind"]
-out = "docs/blog/2018/02/11/color-safe-palette/index.md"
+dest = "docs/blog/2018/02/11/color-safe-palette/index.md"

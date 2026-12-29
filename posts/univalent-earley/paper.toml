@@ -18,4 +18,4 @@ cmd = "python3 checks/earley.py {target}"
 date = "2026-06-26"
 slug = "earley-parsing-as-deductive-unfolding"
 categories = ["parsing", "logic"]
-out = "docs/blog/2026/06/26/earley-parsing-as-deductive-unfolding/index.md"
+dest = "docs/blog/2026/06/26/earley-parsing-as-deductive-unfolding/index.md"

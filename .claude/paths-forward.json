@@ -49,7 +49,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:54Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null
     },
     {
@@ -70,7 +70,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:53Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -80,21 +80,19 @@
     {
       "symbol": "W4",
       "title": "Find what wrote .claude/settings.json, which is one hard link shared with the resumes repo",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "luthen-observability"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Read luthen-observability's answer on what wrote the settings file and whether the hard link with resumes is intended; card what it names.",
-      "evidence": "2026-12-29T19:16:49Z: Observed 2026-12-29: find -samefile under the home directory gives exactly two links, this repo's and resumes' .claude/settings.json. Asked luthen-observability by message the same day. Committed as it stood in d96c7d7 at the host's direction (github:W533). | 2026-12-29T19:17:26Z: Link broken 2026-12-29 at the host's direction by copy and rename, bytes unchanged: stat reads 1 link for this repo (new inode 131430705) and 1 for resumes (239787); git status is clean for the settings file in both. Undo is one ln. Nothing else under the home directory shared the inode.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:16:49Z: Observed 2026-12-29: find -samefile under the home directory gives exactly two links, this repo's and resumes' .claude/settings.json. Asked luthen-observability by message the same day. Committed as it stood in d96c7d7 at the host's direction (github:W533). | 2026-12-29T19:17:26Z: Link broken 2026-12-29 at the host's direction by copy and rename, bytes unchanged: stat reads 1 link for this repo (new inode 131430705) and 1 for resumes (239787); git status is clean for the settings file in both. Undo is one ln. Nothing else under the home directory shared the inode. | 2026-12-29T19:18:48Z: Answered: resumes commit caf9a4b (2026-10-04T19:15:47-04:00, its W440, session venv and hooks) changed the settings file at the shared file's mtime, so a resumes session wrote it and the hard link carried it here. luthen-observability says its apply does not write either file (its W4833). The link is broken; who first made it is not known and nothing now depends on it.",
       "issued_at": "2026-12-29T19:15:47Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:17:26Z",
+      "last_worked": "2026-12-29T19:18:48Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261229T191848Z"
     },
     {
       "symbol": "W5",
@@ -112,7 +110,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:50Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null
     },
     {
@@ -131,7 +129,7 @@
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
       "last_worked": "2026-12-29T19:16:51Z",
-      "ticks_blocked": 0,
+      "ticks_blocked": 1,
       "completed": null
     },
     {
@@ -153,7 +151,7 @@
     {
       "symbol": "W8",
       "title": "Pin or check the paperkit sibling read in scripts/build_posts.py (mtools:W1019)",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W3",
         "mtools:W1019"
@@ -164,35 +162,39 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "Pin paperkit: take it as a sha-pinned dependency in pyproject.toml (nemik does) or check the sibling with mikemol-sibling-pin in scripts/build_posts.py, so CI and local build read the same recorded commit.",
-      "evidence": "",
+      "evidence": "2026-12-29T19:17:53Z: G0 for tick 1: advance W8 (and W7 if it fits). Actuator: make the paperkit engine a recorded input of scripts/build_posts.py. Sensor: build_posts.py --check run through the repo venv. Expected: the published post reads up to date from a sha-recorded paperkit, with PAPERKIT_ENGINE unset.",
       "issued_at": "2026-12-29T19:15:50Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-10-15-mtools-sibling-pin-check.md",
-      "last_worked": "2026-12-29T19:16:52Z",
+      "last_worked": "2026-12-29T19:20:02Z",
       "ticks_blocked": 0,
       "manifest": [
         "scripts/build_posts.py",
         "pyproject.toml",
-        "uv.lock"
+        "uv.lock",
+        "dodo.py",
+        "posts/color-safe-palette/paper.toml",
+        "posts/univalent-earley/paper.toml"
       ],
-      "size_class": "medium"
+      "size_class": "medium",
+      "completed": null
     },
     {
       "symbol": "W9",
       "title": "Run the queue's writer and reader from this repo's own sha-pinned mikemol-pathsforward (nemik adoption warning)",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:17:45Z: Landed 314f604 (local): mikemol-pathsforward 0.1.0 at mtools 9d0e534 in pyproject.toml and uv.lock; .venv/bin/mikemol-paths-forward wrote this entry.",
       "issued_at": "2026-12-29T19:17:27Z",
       "minted_during": "interrupt",
       "caused_by": "nemik",
-      "last_worked": "2026-12-29T19:17:33Z",
+      "last_worked": "2026-12-29T19:17:45Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261229T191745Z",
       "manifest": [
         "pyproject.toml",
         "uv.lock",
@@ -202,5 +204,23 @@
     }
   ],
   "residue": [],
-  "leases": []
+  "leases": [
+    {
+      "tag": "file:scripts/build_posts.py!w",
+      "holder": "mikemol-io-session",
+      "waypoint": "W8",
+      "base_sha": "314f604f051726ad0dda289dd68e194596a0c6e6",
+      "taken_at": "2026-12-29T19:20:02Z",
+      "renewed_at": "2026-12-29T19:20:02Z",
+      "expires_at": "2026-12-29T19:50:02Z"
+    }
+  ],
+  "job_id": "06d67ac4",
+  "heartbeat": "2026-12-29T19:17:52Z",
+  "lock": {
+    "holder": "mikemol-io-session",
+    "taken_at": "2026-12-29T19:17:53Z",
+    "pid": 3773113,
+    "start": 68778737
+  }
 }
