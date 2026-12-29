@@ -559,21 +559,19 @@
     {
       "symbol": "W25",
       "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] publish the pinned actions and tools to main, outside the grant that covered pull request #10"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "2026-12-29T23:18:53Z: Landed 009bebf locally. Not run on GitHub. ubuntu-latest still floats.",
+      "evidence": "2026-12-29T23:18:53Z: Landed 009bebf locally. Not run on GitHub. ubuntu-latest still floats. | 2026-12-29T23:41:43Z: G0 before publishing under the standing yes (W35). Expected: PR run passes with the pinned actions, uv, Python and base image; main deploy passes its checks; home page 200.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:18:53Z",
+      "last_worked": "2026-12-29T23:41:43Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -803,13 +801,41 @@
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "",
-      "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking.",
+      "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking. | 2026-12-29T23:41:42Z: Operator 2026-12-29 (line 5091): the default answer to publishing needs to be able to be yes. Taken as standing: privacy audit 0 deny, pull request, merge only on a green run, confirm the deploy's checks. Still asked: new prose, settings, destructive steps, a red or bypassed check. What remains on this card is making the gates enforce it rather than the session.",
       "issued_at": "2026-12-29T23:14:00Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-29T23:14:01Z",
+      "last_worked": "2026-12-29T23:41:42Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "warrants": [
+        {
+          "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "mtools": "urn:mtools:warrant#"
+          },
+          "@id": "urn:nemik:mikemol.github.io/W35",
+          "prov:wasDerivedFrom": {
+            "@id": "urn:claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81#37a3a974-e988-4b7b-9645-cff41703d31b",
+            "@type": "prov:Entity",
+            "prov:generatedAtTime": {
+              "@value": "2026-12-29T23:40:44.871Z",
+              "@type": "xsd:dateTime"
+            },
+            "prov:wasAttributedTo": {
+              "@id": "urn:nemik:operator",
+              "@type": "prov:Agent"
+            },
+            "prov:wasGeneratedBy": {
+              "@id": "urn:nemik:utterance/37a3a974-e988-4b7b-9645-cff41703d31b",
+              "@type": "prov:Activity"
+            },
+            "mtools:line": 5091,
+            "mtools:reader": "mikemol-transcriptstruct claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81 --verify 37a3a974-e988-4b7b-9645-cff41703d31b --claim operator --line 5091"
+          }
+        }
+      ]
     }
   ],
   "residue": [],
