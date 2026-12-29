@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 34,
+  "counter": 35,
   "waypoints": [
     {
       "symbol": "W1",
@@ -506,7 +506,6 @@
         "W28",
         "W29",
         "W30",
-        "W31",
         "W32"
       ],
       "blocked_kind": "agent",
@@ -654,21 +653,19 @@
     {
       "symbol": "W30",
       "title": "Remove the retired Universal Analytics tag",
-      "status": "blocked",
+      "status": "working",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] publish the analytics-tag removal to main, which redeploys the site"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-29T23:14:01Z: G0 before publishing. Operator 2026-12-29 'And, yeah' to publishing the tag removal. Expected: PR run passes, main deploy passes its checks, the public home page has no UA- string.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:06:03Z",
+      "last_worked": "2026-12-29T23:14:01Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -679,23 +676,21 @@
     {
       "symbol": "W31",
       "title": "Operator choice: whether the blog has any analytics",
-      "status": "blocked",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] whether the blog has any analytics at all (host and session recommend none)"
-      ],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:14:00Z: Operator 2026-12-29: 'Short of that, the answer kinda would have to be \"none\".' Decided: no analytics, revisitable if the operator asks about options. no commit: a ruling.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:05:59Z",
+      "last_worked": "2026-12-29T23:14:00Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261229T231400Z"
     },
     {
       "symbol": "W32",
@@ -778,6 +773,28 @@
         }
       ],
       "completed": "20261229T230836Z"
+    },
+    {
+      "symbol": "W35",
+      "title": "Autopublish: make publishing safe enough that a green gate publishes without asking, then ask the operator to grant it",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "W24",
+        "W25",
+        "W26",
+        "W27"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking.",
+      "issued_at": "2026-12-29T23:14:00Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-29T23:14:01Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],

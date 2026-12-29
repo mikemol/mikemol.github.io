@@ -108,3 +108,7 @@
 2026-12-29T23:08:03Z  status W21  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-29T23:08:07Z  interrupt W34  minted    -         "Make the watchdog the only loop driver, waking on unblocked work, as agreed with the github host"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-29T23:08:36Z  status W34  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:14:00Z  status W31  blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:14:00Z  interrupt W35  minted    -         "Autopublish: make publishing safe enough that a green gate publishes without asking, then ask the operator to grant it"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-29T23:14:01Z  status W35  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-29T23:14:01Z  status W30  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
