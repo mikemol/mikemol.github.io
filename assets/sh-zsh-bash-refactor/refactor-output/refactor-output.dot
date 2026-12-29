@@ -167,7 +167,7 @@ digraph {
     edge [color="orange"]
     sh_ni -> sh_ni_env -> sh_ni_running
     
-    edge [color="#35b4e9"]
+    edge [color="#56B4E9"]
     sh_ln -> sh_ln_home_profile -> sh_ln_running
 
     edge [color="#009e73"]
@@ -179,7 +179,7 @@ digraph {
     edge [color="orange"]
     zsh_ni -> zsh_ni_etc_zshenv -> zsh_ni_home_zshenv -> zsh_ni_home_zshrc -> zsh_ni_running
 
-    edge [color="#35b4e9"]
+    edge [color="#56B4E9"]
     zsh_ln -> zsh_ln_etc_zshenv -> zsh_ln_home_zshenv -> zsh_ln_home_zprofile -> zsh_ln_home_zlogin -> zsh_ln_running -> zsh_ln_home_zlogout
 
     edge [color="#009e73"]
@@ -192,7 +192,7 @@ digraph {
     bash_nni -> bash_nni_bashrc
     bash_nni_bashrc -> bash_nni_home_bashrc -> bash_nni_running
 
-    edge [color="#35b4e9"]
+    edge [color="#56B4E9"]
     bash_nln -> bash_nln_etc_profile -> bash_nln_home_profile_case:in
     bash_nln_bash_env -> bash_nln_running
     bash_nln_home_bash_login_case:found -> bash_nln_bash_env
@@ -215,7 +215,7 @@ digraph {
     edge [color="orange"]
     bash_rni -> no_path
 
-    edge [color="#35b4e9"]
+    edge [color="#56B4E9"]
     bash_rln -> bash_rln_etc_profile -> bash_rln_home_profile_case:in
     bash_rln_home_profile_case:found -> bash_rln_bash_env
     bash_rln_home_profile_case:not_found -> bash_rln_home_bash_login_case:in
