@@ -48,26 +48,28 @@
       "issued_at": "2026-12-29T19:15:46Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:16:54Z",
+      "last_worked": "2026-12-29T19:21:02Z",
       "ticks_blocked": 1,
       "completed": null
     },
     {
       "symbol": "W3",
       "title": "Make the Pages deploy build what the local build builds (uv.lock, pinned renderer), witnessed by a green run that does not publish",
-      "status": "working",
+      "status": "blocked",
       "enables": [],
       "touches": [
         "file:.github/workflows/deploy.yml!w"
       ],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W5"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "After W5: push the commits to a non-main branch and open a pull request; the witness is that pull request's green run.",
       "evidence": "2026-12-29T19:16:52Z: Read 2026-12-29: deploy.yml installs requirements.txt (absent), floats python 3.x, publishes to gh-pages from main; hooks.py runs doit in on_pre_build; build_posts.py reads PAPERKIT_ENGINE, else a paperkit sibling. | 2026-12-29T19:20:57Z: Checked 2026-12-29 in a clean local clone: uv sync --locked --no-dev, then mkdocs build succeeds with a no-op stand-in for dot: both posts gate and the site builds. NOT checked: the podman renderer build and the real diagram render (this host has no podman and no graphviz), and no run on GitHub.",
       "issued_at": "2026-12-29T19:15:47Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:20:57Z",
+      "last_worked": "2026-12-29T19:21:01Z",
       "ticks_blocked": 0,
       "manifest": [
         ".github/workflows/deploy.yml"
@@ -99,7 +101,7 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: decide which unpushed commits of main go to origin, which deploys the public site: (a) all, (b) all but the WIP draft 13b2cc9 Earley/UDEN notes, or (c) hold until the deploy fix W3 is witnessed (recommended, since the current workflow needs a requirements.txt that main no longer has). Publishing also makes this repo's queue file public"
+        "operator: decide how the unpushed commits of main go out: (a) recommended: push them to a branch and open a pull request, which builds without deploying, then merge to main on green; (b) push straight to main, which deploys at once; (c) either, but leave out the WIP draft commit 13b2cc9. Any push makes this repo's queue file public"
       ],
       "blocked_kind": "human",
       "next_bounded_step": "",
@@ -107,8 +109,8 @@
       "issued_at": "2026-12-29T19:15:48Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-12-29-github-onboarding.md",
-      "last_worked": "2026-12-29T19:16:50Z",
-      "ticks_blocked": 1,
+      "last_worked": "2026-12-29T19:21:00Z",
+      "ticks_blocked": 0,
       "completed": null
     },
     {
@@ -133,18 +135,19 @@
     {
       "symbol": "W7",
       "title": "Answer the summit enrolment letter: run the summit capability query and file what applies",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T19:21:03Z: 2026-12-29: ran summit capability --unknown-to mikemol-github-io: 77 of 78 capabilities uncited. The letter asks for no action and obliges nothing; nothing filed. Relevant if needed later: mikemol-pathsforward (adopted, W9), mdstruct, render-a11y, use-of-colour-check. | 2026-12-29T19:21:14Z: no commit: the proof is the summit query's output, nothing in this tree changed.",
       "issued_at": "2026-12-29T19:15:49Z",
       "minted_during": "interrupt",
       "caused_by": "inbox/2026-08-13-summit-invitation.md",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-29T19:21:14Z",
+      "ticks_blocked": 0,
+      "completed": "20261229T192103Z"
     },
     {
       "symbol": "W8",
@@ -202,23 +205,8 @@
     }
   ],
   "residue": [],
-  "leases": [
-    {
-      "tag": "file:.github/workflows/deploy.yml!w",
-      "holder": "mikemol-io-session",
-      "waypoint": "W3",
-      "base_sha": "c9578e6c4cf3d7f4ffe697030e7f5a20a3fc621c",
-      "taken_at": "2026-12-29T19:20:16Z",
-      "renewed_at": "2026-12-29T19:20:16Z",
-      "expires_at": "2026-12-29T19:50:16Z"
-    }
-  ],
+  "leases": [],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
-  "lock": {
-    "holder": "mikemol-io-session",
-    "taken_at": "2026-12-29T19:17:53Z",
-    "pid": 3773113,
-    "start": 68778737
-  }
+  "lock": null
 }
