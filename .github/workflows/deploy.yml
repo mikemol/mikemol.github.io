@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --no-dev
 
+      - name: Test the build guards
+        run: uv run --no-dev python -m unittest discover -s tests
+
       - name: Build the pinned renderer
         run: podman build -t localhost/mikemol-render:14.1.2 -f Containerfile.render .
 
@@ -44,9 +47,24 @@ jobs:
           REQUIRE_PINNED_RENDERER: "1"
         run: uv run --no-dev mkdocs build
 
+      - name: Mark the build with its commit
+        run: |
+          mkdir site/built-from
+          touch "site/built-from/$GITHUB_SHA.txt"
+
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
+
+      # A deploy that no reader can see is a failure: Pages once served another
+      # branch while every run stayed green. The file exists only once the public
+      # site serves this commit's build.
+      - name: Check the public site serves this build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: >-
+          curl --fail --silent --show-error --output /dev/null
+          --retry 40 --retry-delay 15 --retry-all-errors
+          "https://mikemol.github.io/built-from/$GITHUB_SHA.txt"
