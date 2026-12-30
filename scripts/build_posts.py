@@ -28,7 +28,6 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POSTS = ROOT / "posts"
 
 
 def _capture(args: list[str], project: Path, what: str) -> str:
@@ -213,8 +212,8 @@ def run(args: list[str], cwd: Path) -> int:
     return subprocess.run([sys.executable, *args], check=False, cwd=cwd).returncode
 
 
-def build_one(project: Path, *, check: bool) -> bool:
-    """Project, gate and publish one post.
+def build_one(project: Path, *, check: bool, root: Path = ROOT) -> bool:
+    """Project, gate and publish one post into the site under root.
 
     Returns:
         True when the post was published, is up to date, or has no destination.
@@ -239,7 +238,7 @@ def build_one(project: Path, *, check: bool) -> bool:
     published = front_matter(cfg.get("paper", {}), blog) + compose_tables(
         web_body(project), project, cfg.get("tables", {})
     )
-    dest = ROOT / str(target)
+    dest = root / str(target)
 
     if check:
         current = dest.read_text(encoding="utf-8") if dest.exists() else None
@@ -263,11 +262,13 @@ def main(argv: list[str]) -> int:
 
     """
     check = "--check" in argv
-    projects = sorted(p.parent for p in POSTS.glob("*/paper.toml"))
+    # A copy of this script pinned elsewhere judges the tree it is pointed at.
+    root = Path(argv[argv.index("--root") + 1]).resolve() if "--root" in argv else ROOT
+    projects = sorted(p.parent for p in (root / "posts").glob("*/paper.toml"))
     if not projects:
-        sys.stderr.write("build_posts: no posts/*/paper.toml found\n")
+        sys.stderr.write(f"build_posts: no posts/*/paper.toml under {root}\n")
         return 1
-    ok = all(build_one(p, check=check) for p in projects)
+    ok = all(build_one(p, check=check, root=root) for p in projects)
     sys.stderr.write("build_posts: OK\n" if ok else "build_posts: FAIL\n")
     return 0 if ok else 1
 
