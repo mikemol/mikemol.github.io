@@ -1,8 +1,8 @@
 # Wanted repository settings
 
-These are account settings on a public service, so the repository owner applies
-them; no session does. This file says what they should be. Run from the
-repository root.
+This file declares the settings this repository should have. A session may apply
+what is declared here with `gh` (owner's ruling, 2026-12-30), and nothing that
+is not declared. All three were applied that day. Run from the repository root.
 
 ## `main` is protected
 
