@@ -1678,7 +1678,7 @@
       "issued_at": "2026-12-30T14:23:45Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:07:49Z",
+      "last_worked": "2026-12-30T15:10:51Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -1853,7 +1853,7 @@
       ],
       "touches": [],
       "blocked_on": [
-        "mtools"
+        "mtools:W4973"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "",
@@ -1861,7 +1861,7 @@
       "issued_at": "2026-12-30T14:25:13Z",
       "minted_during": "interrupt",
       "caused_by": "mikemol.github.io:W33",
-      "last_worked": "2026-12-30T14:25:13Z",
+      "last_worked": "2026-12-30T15:10:19Z",
       "ticks_blocked": 0,
       "completed": null
     }
