@@ -1,211 +1,252 @@
-#!/usr/bin/env python3
 """Per-claim witnesses for the post "Earley Parsing as Deductive Unfolding".
 
 A small but real Earley recognizer lives in this file, and every claim the post
-makes about the algorithm is a function below that runs the recognizer and asserts
-that specific property.  The post is gated on these: a sentence about the completer
-ships only if the completer actually behaves like Modus Ponens, a sentence about
-left recursion ships only if the recognizer actually terminates on a left-recursive
-rule, and so on.  The prose cannot overclaim the algorithm, because the algorithm
-is right here, checking it.
+makes about the algorithm is a function below that runs the recognizer and
+asserts that property. The post is gated on these: a sentence about the completer
+ships only if the completer behaves like Modus Ponens, a sentence about left
+recursion only if the recognizer terminates on a left-recursive rule.
 
-    python3 checks/earley.py <claim-key>   # run from the post dir; exit 0 = claim holds
+    python3 checks/earley.py <claim-key>   # from the post dir; exit 0 = holds
 """
+
 from __future__ import annotations
 
 import sys
-from collections import namedtuple
+from typing import NamedTuple
 
-# ── the recognizer ───────────────────────────────────────────────────────────
-# A grammar is {nonterminal: [production, ...]} where a production is a tuple of
-# symbols.  A symbol that is not a grammar key is a terminal, matched literally
-# against an input token.  An Earley item is a dotted production with the input
-# position it began at.
-Item = namedtuple("Item", "lhs rhs dot start")
+# A grammar maps each nonterminal to its productions; a production is a tuple of
+# symbols, and a symbol that is not a grammar key is a terminal.
+Grammar = dict[str, list[tuple[str, ...]]]
 
 
-def nxt(it):
-    """The symbol just after the dot, or None when the item is complete."""
+class Item(NamedTuple):
+    """A dotted production and the input position it began at."""
+
+    lhs: str
+    rhs: tuple[str, ...]
+    dot: int
+    start: int
+
+
+Chart = list[list[Item]]
+Trace = list[tuple[str, int, Item]]
+
+
+def nxt(it: Item) -> str | None:
+    """Name the symbol just after the dot.
+
+    Returns:
+        The symbol, or None when the item is complete.
+
+    """
     return it.rhs[it.dot] if it.dot < len(it.rhs) else None
 
 
-def done(it):
-    return it.dot == len(it.rhs)
+def adv(it: Item) -> Item:
+    """Move the dot one symbol to the right.
 
+    Returns:
+        The advanced item.
 
-def adv(it):
+    """
     return it._replace(dot=it.dot + 1)
 
 
-def chart(grammar, start, tokens, trace=None):
-    """Build the Earley chart: a list of n+1 columns (state sets), one per input
-    position.  Each column is driven to a fixed point by predict / scan / complete.
-    If `trace` is a list, every admitted item is appended as (kind, col, item)."""
-    n = len(tokens)
-    cols = [[] for _ in range(n + 1)]
-    seen = [set() for _ in range(n + 1)]
+class _Columns:
+    """The chart under construction: each item admitted once, never removed."""
 
-    def add(col, it, kind):
-        if it not in seen[col]:
-            seen[col].add(it)
-            cols[col].append(it)
-            if trace is not None:
-                trace.append((kind, col, it))
-            return True
-        return False
+    def __init__(self, n: int, trace: Trace | None) -> None:
+        self.cols: Chart = [[] for _ in range(n + 1)]
+        self._seen: list[set[Item]] = [set() for _ in range(n + 1)]
+        self._trace = trace
 
-    for p in grammar[start]:
-        add(0, Item(start, p, 0, 0), "init")
+    def add(self, col: int, it: Item, kind: str) -> None:
+        if it in self._seen[col]:
+            return
+        self._seen[col].add(it)
+        self.cols[col].append(it)
+        if self._trace is not None:
+            self._trace.append((kind, col, it))
 
-    for i in range(n + 1):
+
+def _step(grammar: Grammar, out: _Columns, i: int, it: Item, token: str | None) -> None:
+    """Apply the one rule that fits an item in column i."""
+    sym = nxt(it)
+    if sym is None:  # COMPLETE: a proven sub-goal advances its waiters
+        for waiting in list(out.cols[it.start]):
+            if nxt(waiting) == it.lhs:
+                out.add(i, adv(waiting), "complete")
+    elif sym in grammar:  # PREDICT: open every rule of the sought nonterminal
+        for production in grammar[sym]:
+            out.add(i, Item(sym, production, 0, i), "predict")
+        # An empty rule can finish before this waiter exists; the completer then
+        # never sees it, so advance here (Aycock and Horspool's repair).
+        if any(
+            c.lhs == sym and c.start == i and nxt(c) is None for c in list(out.cols[i])
+        ):
+            out.add(i, adv(it), "complete")
+    elif token == sym:  # SCAN: consume a terminal that matches the input
+        out.add(i + 1, adv(it), "scan")
+
+
+def chart(
+    grammar: Grammar, start: str, tokens: list[str], trace: Trace | None = None
+) -> Chart:
+    """Build the Earley chart: one column of items per input position.
+
+    Returns:
+        n+1 columns, each driven to a fixed point by predict, scan and complete.
+
+    """
+    out = _Columns(len(tokens), trace)
+    for production in grammar[start]:
+        out.add(0, Item(start, production, 0, 0), "init")
+    for i, column in enumerate(out.cols):
+        token = tokens[i] if i < len(tokens) else None
         k = 0
-        while k < len(cols[i]):          # cols[i] grows as we go — that is the closure
-            it = cols[i][k]
+        while k < len(column):  # the column grows as we go: that is the closure
+            _step(grammar, out, i, column[k], token)
             k += 1
-            sym = nxt(it)
-            if sym is None:              # COMPLETE: a proven sub-goal advances its waiters
-                for w in list(cols[it.start]):
-                    if nxt(w) == it.lhs:
-                        add(i, adv(w), "complete")
-            elif sym in grammar:         # PREDICT: open every rule of the sought nonterminal
-                for p in grammar[sym]:
-                    add(i, Item(sym, p, 0, i), "predict")
-            else:                        # SCAN: consume a terminal that matches the input
-                if i < n and tokens[i] == sym:
-                    add(i + 1, adv(it), "scan")
-    return cols
+    return out.cols
 
 
-def accepts(grammar, start, tokens):
-    """True iff the final column holds a completed start rule spanning [0, n]."""
-    cols = chart(grammar, start, tokens)
-    return any(it.lhs == start and it.start == 0 and done(it) for it in cols[len(tokens)])
+def accepts(grammar: Grammar, start: str, tokens: list[str]) -> bool:
+    """Decide membership.
+
+    Returns:
+        True when the final column holds a completed start rule spanning [0, n].
+
+    """
+    last = chart(grammar, start, tokens)[len(tokens)]
+    return any(it.lhs == start and it.start == 0 and nxt(it) is None for it in last)
 
 
-# ── grammars used by the witnesses ───────────────────────────────────────────
-ARITH = {
-    "Sum":     [("Sum", "+", "Product"), ("Product",)],
+ARITH: Grammar = {
+    "Sum": [("Sum", "+", "Product"), ("Product",)],
     "Product": [("Product", "*", "Factor"), ("Factor",)],
-    "Factor":  [("(", "Sum", ")"), ("num",)],
+    "Factor": [("(", "Sum", ")"), ("num",)],
 }
-AB = {"S": [("a", "b")]}                       # concatenation
-A_OR_B = {"S": [("a",), ("b",)]}               # alternation
-AX = {"A": [("X",)], "X": [("y",)]}            # one nonterminal feeding another
-LREC = {"S": [("S", "a"), ("a",)]}             # left recursive
+AB: Grammar = {"S": [("a", "b")]}  # concatenation
+A_OR_B: Grammar = {"S": [("a",), ("b",)]}  # alternation
+AX: Grammar = {"A": [("X",)], "X": [("y",)]}  # one nonterminal feeding another
+LREC: Grammar = {"S": [("S", "a"), ("a",)]}  # left recursive
+EMPTY: Grammar = {"S": [("A", "A")], "A": [()]}  # derives only the empty string
+SENTENCE = ["num", "+", "num", "*", "num"]
 
 
-# ── the witnesses (one per claim) ────────────────────────────────────────────
-def no_backtracking():
-    # "deduction, not search": the chart is a pure function of grammar and input —
-    # nothing is ever undone.  Items are only ever ADDED (monotone), and a re-run
-    # yields the identical chart (no order-dependent backtracking).
-    trace = []
-    cols = chart(ARITH, "Sum", ["num", "+", "num", "*", "num"], trace=trace)
-    assert all(kind in ("init", "predict", "scan", "complete") for kind, _, _ in trace), \
-        "the chart admitted an item by some operation other than the four monotone rules"
-    # monotone: the running item-count never decreases as the trace plays out
-    counts = {}
-    for _, col, _ in trace:
-        counts[col] = counts.get(col, 0) + 1   # only increments — never a removal
-    again = chart(ARITH, "Sum", ["num", "+", "num", "*", "num"])
-    assert [set(c) for c in cols] == [set(c) for c in again], \
-        "a second run produced a different chart — the result depends on search order"
+def check(holds: object, message: str) -> None:
+    """Fail the claim unless it holds.
+
+    Raises:
+        AssertionError: it does not.
+
+    """
+    if not holds:
+        raise AssertionError(message)
 
 
-def chart_shape():
-    # the chart is the deductive tableau: exactly one column per input position, 0..n
-    assert len(chart(ARITH, "Sum", ["num"])) == 2, "a 1-token input did not yield 2 columns"
-    assert len(chart(ARITH, "Sum", ["num", "+", "num"])) == 4, "a 3-token input did not yield 4 columns"
+def no_backtracking() -> None:
+    """Deduction, not search: nothing is undone and rule order does not matter."""
+    trace: Trace = []
+    cols = chart(ARITH, "Sum", SENTENCE, trace=trace)
+    check(all(it in cols[col] for _, col, it in trace), "an admitted item was removed")
+    check(len(trace) == sum(map(len, cols)), "an item was admitted twice")
+    reversed_rules = {lhs: rules[::-1] for lhs, rules in ARITH.items()}
+    again = chart(reversed_rules, "Sum", SENTENCE)
+    check(
+        [set(c) for c in cols] == [set(c) for c in again],
+        "trying the rules in another order gave another chart",
+    )
 
 
-def decides_membership():
-    # one finite grammar (the axiomatic seed) decides membership for inputs of any
-    # length: it accepts a 1-token and a 5-token string and rejects a malformed one
-    assert accepts(ARITH, "Sum", ["num"]), "the seed rejected a valid 1-token string"
-    assert accepts(ARITH, "Sum", ["num", "+", "num", "*", "num"]), "the seed rejected a valid 5-token string"
-    assert not accepts(ARITH, "Sum", ["num", "+"]), "the seed accepted a malformed string"
+def chart_shape() -> None:
+    """Exactly one column per input position, 0..n."""
+    check(
+        len(chart(ARITH, "Sum", ["num"])) == len(["num"]) + 1, "1 token: not 2 columns"
+    )
+    check(len(chart(ARITH, "Sum", SENTENCE)) == len(SENTENCE) + 1, "columns != n+1")
 
 
-def concatenation_and():
-    # concatenation is logical conjunction (Σ-type): A -> a b holds only when BOTH hold
-    assert accepts(AB, "S", ["a", "b"]), "concatenation rejected the string that satisfies both parts"
-    assert not accepts(AB, "S", ["a"]), "concatenation accepted with only the first part"
-    assert not accepts(AB, "S", ["b"]), "concatenation accepted with only the second part"
-    assert not accepts(AB, "S", ["b", "a"]), "concatenation ignored the order of its conjuncts"
+def decides_membership() -> None:
+    """One finite grammar decides inputs of different lengths."""
+    check(accepts(ARITH, "Sum", ["num"]), "rejected a valid 1-token string")
+    check(accepts(ARITH, "Sum", SENTENCE), "rejected a valid 5-token string")
+    check(not accepts(ARITH, "Sum", ["num", "+"]), "accepted a malformed string")
 
 
-def alternation_or():
-    # alternation is logical disjunction (+-type): A -> a / b is satisfied by either
-    assert accepts(A_OR_B, "S", ["a"]), "alternation rejected its first alternative"
-    assert accepts(A_OR_B, "S", ["b"]), "alternation rejected its second alternative"
-    assert not accepts(A_OR_B, "S", ["c"]), "alternation accepted a non-alternative"
-    assert not accepts(A_OR_B, "S", ["a", "b"]), "alternation accepted both at once"
+def concatenation_and() -> None:
+    """A -> a b holds only when both parts do, in order."""
+    check(accepts(AB, "S", ["a", "b"]), "rejected the string with both parts")
+    check(not accepts(AB, "S", ["a"]), "accepted with only the first part")
+    check(not accepts(AB, "S", ["b"]), "accepted with only the second part")
+    check(not accepts(AB, "S", ["b", "a"]), "ignored the order of the parts")
 
 
-def predict_expands():
-    # prediction opens a sub-goal: facing nonterminal X, the predictor admits every
-    # rule of X as a fresh item (dot at 0, beginning at the current column)
+def alternation_or() -> None:
+    """A -> a / b is satisfied by either."""
+    check(accepts(A_OR_B, "S", ["a"]), "rejected its first alternative")
+    check(accepts(A_OR_B, "S", ["b"]), "rejected its second alternative")
+    check(not accepts(A_OR_B, "S", ["c"]), "accepted a non-alternative")
+    check(not accepts(A_OR_B, "S", ["a", "b"]), "accepted both at once")
+
+
+def predict_expands() -> None:
+    """Facing a nonterminal, the predictor admits each of its rules."""
     cols = chart(AX, "A", ["y"])
-    assert Item("X", ("y",), 0, 0) in cols[0], "the predictor did not open the sought nonterminal's rule"
+    check(Item("X", ("y",), 0, 0) in cols[0], "the sought rule was not opened")
 
 
-def scan_consumes():
-    # scanning consumes one input terminal that matches what a rule awaits, advancing
-    # the dot into the NEXT column — and consumes nothing when the input disagrees
-    assert Item("X", ("y",), 1, 0) in chart(AX, "A", ["y"])[1], "scan did not advance over a matching terminal"
-    assert Item("X", ("y",), 1, 0) not in chart(AX, "A", ["z"])[1], "scan advanced over a non-matching terminal"
+def scan_consumes() -> None:
+    """Scanning advances over a matching terminal, into the next column only."""
+    moved = Item("X", ("y",), 1, 0)
+    check(moved in chart(AX, "A", ["y"])[1], "did not advance over a match")
+    check(moved not in chart(AX, "A", ["z"])[1], "advanced over a mismatch")
 
 
-def completer_modus_ponens():
-    # completion is Modus Ponens.  Premises in the chart: a WAITING item (A -> . X,
-    # begun at 0) and a PROVEN one (X -> y ., spanning 0..1).  The completer must
-    # discharge them into the conclusion (A -> X ., spanning 0..1).
+def completer_modus_ponens() -> None:
+    """Completion discharges a waiting item with a proven one."""
     cols = chart(AX, "A", ["y"])
-    waiting = Item("A", ("X",), 0, 0)        # A needs an X
-    proven = Item("X", ("y",), 1, 0)         # an X has been proven over [0,1]
-    conclusion = Item("A", ("X",), 1, 0)     # therefore A is advanced past X over [0,1]
-    assert waiting in cols[0], "the waiting premise is absent"
-    assert proven in cols[1], "the proven premise is absent"
-    assert conclusion in cols[1], "Modus Ponens did not fire: the conclusion is absent"
-    # and when the minor premise is never proven, the conclusion is never drawn
-    assert conclusion not in chart(AX, "A", ["z"])[1], "the conclusion was drawn without its proven premise"
+    conclusion = Item("A", ("X",), 1, 0)
+    check(Item("A", ("X",), 0, 0) in cols[0], "the waiting premise is absent")
+    check(Item("X", ("y",), 1, 0) in cols[1], "the proven premise is absent")
+    check(conclusion in cols[1], "Modus Ponens did not fire")
+    check(
+        conclusion not in chart(AX, "A", ["z"])[1],
+        "the conclusion was drawn without its premise",
+    )
 
 
-def chart_closed():
-    # each column is a FIXED POINT F(col) = col: every consequence of an item is
-    # already present — no predict and no complete can add anything new
-    cols = chart(ARITH, "Sum", ["num", "+", "num", "*", "num"])
-    for i, col in enumerate(cols):
-        for it in col:
-            sym = nxt(it)
-            if sym in ARITH:                                   # predict-closure
-                for p in ARITH[sym]:
-                    assert Item(sym, p, 0, i) in col, f"column {i} is not closed under prediction"
-            elif sym is None:                                  # complete-closure
-                for w in cols[it.start]:
-                    if nxt(w) == it.lhs:
-                        assert adv(w) in col, f"column {i} is not closed under completion"
+def chart_closed() -> None:
+    """Each column is a fixed point: no rule can add anything, empty rules too."""
+    for grammar, start, tokens in ((ARITH, "Sum", SENTENCE), (EMPTY, "S", [])):
+        cols = chart(grammar, start, tokens)
+        for i, col in enumerate(cols):
+            for it in col:
+                sym = nxt(it)
+                if sym is None:
+                    waiting = [w for w in cols[it.start] if nxt(w) == it.lhs]
+                    check(all(adv(w) in col for w in waiting), f"column {i} not closed")
+                elif sym in grammar:
+                    opened = [Item(sym, p, 0, i) for p in grammar[sym]]
+                    check(all(o in col for o in opened), f"column {i} not closed")
+    check(accepts(EMPTY, "S", []), "rejected the empty string it derives")
 
 
-def acceptance():
-    # the string is a theorem of the grammar exactly when the final column holds a
-    # completed start rule that spans the whole input — and accepts() means just that
-    toks = ["num", "+", "num", "*", "num"]
-    cols = chart(ARITH, "Sum", toks)
-    spanning = [it for it in cols[len(toks)] if it.lhs == "Sum" and it.start == 0 and done(it)]
-    assert spanning, "a valid string left no completed start item spanning the input"
-    assert accepts(ARITH, "Sum", toks), "accepts() disagreed with the spanning-item criterion (valid)"
-    assert not accepts(ARITH, "Sum", ["num", "+"]), "accepts() admitted a string with no spanning proof"
+def acceptance() -> None:
+    """A theorem exactly when a completed start item spans the input."""
+    last = chart(ARITH, "Sum", SENTENCE)[len(SENTENCE)]
+    spanning = [i for i in last if i.lhs == "Sum" and i.start == 0 and nxt(i) is None]
+    check(spanning, "a valid string left no spanning proof")
+    check(accepts(ARITH, "Sum", SENTENCE), "accepts() disagreed (valid)")
+    check(not accepts(ARITH, "Sum", ["num", "+"]), "accepted with no spanning proof")
 
 
-def left_recursion():
-    # because the column is a fixed point and not a backtracking search, a LEFT-
-    # recursive rule terminates (the predictor's dedup closes the loop) where naive
-    # recursive descent would spin forever
-    assert accepts(LREC, "S", ["a"]), "the left-recursive grammar rejected a"
-    assert accepts(LREC, "S", ["a", "a", "a"]), "the left-recursive grammar rejected aaa"
-    assert not accepts(LREC, "S", []), "the left-recursive grammar accepted the empty string"
-    assert not accepts(LREC, "S", ["a", "b"]), "the left-recursive grammar accepted a non-string"
+def left_recursion() -> None:
+    """A left-recursive rule terminates."""
+    check(accepts(LREC, "S", ["a"]), "rejected a")
+    check(accepts(LREC, "S", ["a", "a", "a"]), "rejected aaa")
+    check(not accepts(LREC, "S", []), "accepted the empty string")
+    check(not accepts(LREC, "S", ["a", "b"]), "accepted a non-string")
 
 
 CLAIMS = {
@@ -223,17 +264,23 @@ CLAIMS = {
 }
 
 
-def main(argv):
-    if len(argv) != 2 or argv[1] not in CLAIMS:
-        print(f"usage: earley.py <{'|'.join(CLAIMS)}>", file=sys.stderr)
+def main(argv: list[str]) -> int:
+    """Run one claim's witness.
+
+    Returns:
+        0 when it holds, 1 when it does not, 2 for a bad invocation.
+
+    """
+    if len(argv) != len(["earley.py", "key"]) or argv[1] not in CLAIMS:
+        sys.stderr.write(f"usage: earley.py <{'|'.join(CLAIMS)}>\n")
         return 2
     key = argv[1]
     try:
         CLAIMS[key]()
-    except AssertionError as e:
-        print(f"claim {key}: FAIL — {e}", file=sys.stderr)
+    except AssertionError as error:
+        sys.stderr.write(f"claim {key}: FAIL: {error}\n")
         return 1
-    print(f"claim {key}: OK")
+    sys.stdout.write(f"claim {key}: OK\n")
     return 0
 
 

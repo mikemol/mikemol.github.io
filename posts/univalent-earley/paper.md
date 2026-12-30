@@ -1,6 +1,6 @@
 # Earley Parsing as Deductive Unfolding
 
-*Every claim about the algorithm below is checked by a real Earley recognizer embedded in this post — an unverified sentence does not ship.*
+*Every claim about the algorithm below is checked by [a small Earley recognizer](https://github.com/mikemol/mikemol.github.io/blob/main/posts/univalent-earley/checks/earley.py) kept beside this post — an unverified sentence does not ship.*
 
 ## Parsing as Deductive Unfolding
 
