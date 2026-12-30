@@ -81,6 +81,25 @@ def _refuse_dangling_anchors(body: str, project: Path) -> None:
             raise RuntimeError(message)
 
 
+def _witness(project: Path) -> str:
+    """Name the script a project's claim command runs: `python3 <script> {target}`.
+
+    Returns:
+        The script's path inside the project.
+
+    Raises:
+        RuntimeError: the command does not have that shape.
+
+    """
+    cfg = tomllib.loads((project / "paper.toml").read_text(encoding="utf-8"))
+    cmd = str(cfg.get("checks", {}).get("claim", {}).get("cmd", ""))
+    words = cmd.split()
+    if len(words) > 1 and words[1].endswith(".py"):
+        return words[1]
+    message = f"{project.name}: [checks.claim].cmd names no witness script: {cmd!r}"
+    raise RuntimeError(message)
+
+
 def compose_tables(body: str, project: Path, tables: dict[str, str]) -> str:
     """Insert each emitted table under its rubric section.
 
@@ -111,7 +130,7 @@ def compose_tables(body: str, project: Path, tables: dict[str, str]) -> str:
         if title is None:
             message = f"[tables] names section {key!r}, absent from rubric.tsv"
             raise RuntimeError(message)
-        args = ["checks/palette.py", "--emit-table", mode]
+        args = [_witness(project), "--emit-table", mode]
         table = _capture(args, project, f"emit-table {mode}")
         marker = f"## {title}\n"
         if marker not in body:
@@ -170,7 +189,10 @@ def front_matter(paper: dict[str, str], blog: dict[str, object]) -> str:
         The header, ending in a newline.
 
     """
-    lines = ["---", f'title: "{paper.get("title", "Untitled")}"']
+    # A quote or backslash in a title would end or bend the YAML string.
+    title = str(paper.get("title", "Untitled")).replace("\\", "\\\\")
+    title = title.replace('"', '\\"')
+    lines = ["---", f'title: "{title}"']
     if blog.get("date"):
         lines.append(f"date: {blog['date']}")
     categories = blog.get("categories")

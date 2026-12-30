@@ -1639,19 +1639,19 @@
     {
       "symbol": "W74",
       "title": "deploy.yml has no concurrency group, so an older run can publish over a newer one",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T14:31:05Z: Pull request #19 merged as 869ad4b; publish run 52770008657 passed. No overlapping pair of runs has been observed. no commit: the proof is the run.",
       "issued_at": "2026-12-30T14:23:44Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:25:16Z",
+      "last_worked": "2026-12-30T14:31:05Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T143105Z",
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -1681,19 +1681,19 @@
     {
       "symbol": "W76",
       "title": "The site build is not strict, though the commit hook's comment says it is",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T14:31:06Z: Run 52770008657 built with --strict and passed. A strict failure has not been observed. no commit: the proof is the run.",
       "issued_at": "2026-12-30T14:23:46Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:25:17Z",
+      "last_worked": "2026-12-30T14:31:06Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T143106Z",
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -1719,7 +1719,7 @@
     {
       "symbol": "W78",
       "title": "build_posts runs checks/palette.py for every project that declares tables",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1729,8 +1729,13 @@
       "issued_at": "2026-12-30T14:23:48Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:33:08Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "scripts/build_posts.py"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W79",
