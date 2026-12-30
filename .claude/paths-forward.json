@@ -516,9 +516,7 @@
       "symbol": "W23",
       "title": "Consult the resumes session for an operator profile to guide how the blog is built, structured and maintained (github:W537)",
       "status": "blocked",
-      "enables": [
-        "W22"
-      ],
+      "enables": [],
       "touches": [],
       "blocked_on": [
         "resumes"
@@ -658,15 +656,15 @@
       ],
       "touches": [],
       "blocked_on": [
-        "operator: act [sign-off] apply the three commands in .github/settings.md from the repository root (account settings, outside the grant); done when the three checks at its end show them"
+        "operator: act [sign-off] env -C /home/mikemol/github/mikemol.github.io gh api --method POST repos/mikemol/mikemol.github.io/rulesets --input .github/rulesets/main.json ; then the other two commands in .github/settings.md (account settings, outside the grant). Expected: the ruleset listed, default token read, secret scanning enabled; done when the three checks at the file's end show that"
       ],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T01:15:19Z: Executed probe 2026-12-29: gh api repos/mikemol/mikemol.github.io/rulesets answered [] (none applied). apply loop cannot: these are GitHub account settings, not host state, W29.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-29T23:35:21Z",
+      "last_worked": "2026-12-30T01:15:19Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
