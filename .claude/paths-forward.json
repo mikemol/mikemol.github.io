@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 83,
+  "counter": 84,
   "waypoints": [
     {
       "symbol": "W1",
@@ -1635,7 +1635,7 @@
     {
       "symbol": "W74",
       "title": "deploy.yml has no concurrency group, so an older run can publish over a newer one",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1645,8 +1645,13 @@
       "issued_at": "2026-12-30T14:23:44Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:25:16Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W75",
@@ -1667,7 +1672,7 @@
     {
       "symbol": "W76",
       "title": "The site build is not strict, though the commit hook's comment says it is",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1677,8 +1682,13 @@
       "issued_at": "2026-12-30T14:23:46Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:25:17Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W77",
@@ -1791,6 +1801,27 @@
       "caused_by": "github:W548",
       "last_worked": null,
       "ticks_blocked": 0
+    },
+    {
+      "symbol": "W84",
+      "title": "Ask mtools: a warrant stores a transcript path that spells the home layout in a public queue (W33)",
+      "status": "blocked",
+      "enables": [
+        "W33"
+      ],
+      "touches": [],
+      "blocked_on": [
+        "mtools"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "2026-12-30T14:25:13Z: --warrant requires --transcript PATH and stores a urn built from it. Until a form without the path exists, operator rulings here are cited in evidence by uuid and line only.",
+      "issued_at": "2026-12-30T14:25:13Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:W33",
+      "last_worked": "2026-12-30T14:25:13Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],
@@ -2169,7 +2200,8 @@
     "A change that passes the checks publishes by pull request with auto-merge; new prose, destructive steps and red or bypassed checks wait for the operator.",
     "Quote a reviewer's G1 from the transcript and ledger, never from memory.",
     "Before blocking on the operator for a credential, try each credential path the session holds, within the grant, and record each result.",
-    "Every unpublished draft and draft idea has a card whose title names its topic; the text itself stays out of the public repo until approved."
+    "Every unpublished draft and draft idea has a card whose title names its topic; the text itself stays out of the public repo until approved.",
+    "A draft's results and measurements are draft content: keep them beside the draft in private-drafts/ and cite them by path, never in a card."
   ],
   "tick_hooks": [],
   "advice": []

@@ -18,6 +18,13 @@ on:
 permissions:
   contents: read
 
+# One run per branch or pull request at a time, so an older build cannot publish
+# over a newer one. A run on main is never cancelled midway through publishing:
+# the next one waits for it.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -71,7 +78,7 @@ jobs:
       - name: Build MkDocs site
         env:
           REQUIRE_PINNED_RENDERER: "1"
-        run: uv run --no-dev mkdocs build
+        run: uv run --no-dev mkdocs build --strict
 
       - name: Check the built pages
         run: uv run --no-dev python scripts/check_site.py site
