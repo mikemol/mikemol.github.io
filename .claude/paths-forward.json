@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 88,
+  "counter": 89,
   "waypoints": [
     {
       "symbol": "W1",
@@ -922,19 +922,17 @@
     {
       "symbol": "W39",
       "title": "Draft post: Your Memory Limit Is a Suggestion (swap, cgroups and Kubernetes QoS)",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] approve, change or drop the draft text before it goes public; new prose is outside the standing grant"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "On approval: make it a gated post under posts/, then publish by pull request.",
-      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T15:58:41Z: 2026-12-30: warm review (four passes) and cold review (retro R11) run on the draft; findings applied. The draft awaits the operator's approval.",
+      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T15:58:41Z: 2026-12-30: warm review (four passes) and cold review (retro R11) run on the draft; findings applied. The draft awaits the operator's approval. | 2026-12-30T18:37:53Z: Operator 2026-12-30: 'Your memory limit is a suggestion is good for publishing.'",
       "issued_at": "2026-12-30T13:38:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T15:58:41Z",
+      "last_worked": "2026-12-30T18:37:53Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -1605,7 +1603,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W85",
         "W86"
       ],
       "blocked_kind": "agent",
@@ -1901,21 +1898,21 @@
     {
       "symbol": "W85",
       "title": "Gate guard (a): move the check logic into a pinned package that deploy.yml only calls",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [
         "file:scripts/build_posts.py!w"
       ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "build_posts.py needs a root option so it can run from the pinned copy; then pin it too.",
-      "evidence": "2026-12-30T16:36:35Z: Design change: a second checkout of this repo at a pinned commit replaces a new package (same property: the checker is not the change's own). First slice pins check_site; build_posts --check needs a root option before it can run from the pinned copy. | 2026-12-30T16:42:04Z: First slice landed: PR 28 merged 2026-12-30T16:39:02Z, publish run 52793730710 succeeded; check_site runs from commit 50b0992f275a57103f48531e060e2735b7b50a4f.",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T16:36:35Z: Design change: a second checkout of this repo at a pinned commit replaces a new package (same property: the checker is not the change's own). First slice pins check_site; build_posts --check needs a root option before it can run from the pinned copy. | 2026-12-30T16:42:04Z: First slice landed: PR 28 merged 2026-12-30T16:39:02Z, publish run 52793730710 succeeded; check_site runs from commit 50b0992f275a57103f48531e060e2735b7b50a4f. | 2026-12-30T17:19:39Z: PRs 28 (page check), 29 (--root) and 30 (post check) merged; publish run 52798336055 succeeded. Both checkers run from pinned commit 157d1cf36b6b626033bdcc375055d6386a7dc7ac. The workflow itself stays editable by a pull request until W86.",
       "issued_at": "2026-12-30T15:47:33Z",
       "minted_during": "interrupt",
       "caused_by": "W72",
-      "last_worked": "2026-12-30T16:44:58Z",
+      "last_worked": "2026-12-30T17:19:39Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T171939Z",
       "manifest": [
         "scripts/build_posts.py",
         ".github/workflows/deploy.yml"
@@ -1969,32 +1966,48 @@
     {
       "symbol": "W88",
       "title": "Post idea: rederive a colour-blind-safe categorical palette from colour theory (Voronoi and Delaunay over simulated colour vision) and compare it with Okabe and Ito's",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W44"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "",
       "evidence": "",
       "issued_at": "2026-12-30T16:05:15Z",
       "minted_during": "interrupt",
       "caused_by": "W79",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T17:19:40Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W89",
+      "title": "Build and preview the whole site on this host: find the sanctioned way to build and run the pinned diagram renderer image",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Render with buildctl as a one-shot: a render stage in Containerfile.render over a git archive of HEAD, exported with type=local; docker buildx does the same in CI.",
+      "evidence": "2026-12-30T17:47:08Z: Host 2026-12-30: no podman or docker by design; buildkitd is socket-activated and this user is in group buildkit, so /usr/bin/buildctl is the sanctioned engine. luthen's checks/oci_runner.py is the alternative seam but is not yet a pinned tool. | 2026-12-30T17:47:44Z: Third option, raised from the operator's question on k3s (untested): buildctl builds the renderer into k3s's image store and a k3s pod runs it with the tree as a hostPath mount, the counterpart of CI's podman run. luthen-observability carded its oci_runner seam as W4898; that runner copies the tree and has no bind mount. | 2026-12-30T17:49:13Z: Host 2026-12-30: nemik builds with buildctl on an in-cluster runner and Flux deploys it; that deploy path is for services. A k3s pod for the render is refused (hostPath is excepted only by declaration, a live working tree may not be read, and pods are applied through luthen's tofu, not kubectl). | 2026-12-30T18:06:30Z: 2026-12-30: buildctl built Containerfile.render from a git archive of HEAD on this host; the version checks and all seven layout engines passed. Not yet done: rendering the diagrams in a stage and exporting them, and the matching CI step.",
+      "issued_at": "2026-12-30T17:46:13Z",
+      "minted_during": "interrupt",
+      "caused_by": "W39",
+      "last_worked": "2026-12-30T18:06:30Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "Containerfile.render",
+        "dodo.py",
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "medium"
     }
   ],
   "residue": [],
-  "leases": [
-    {
-      "tag": "file:scripts/build_posts.py!w",
-      "holder": "(unlocked)",
-      "waypoint": "W85",
-      "base_sha": "f7b226da8fcdbb0ac4cdd1bc8c5fc70c3fe70eaf",
-      "taken_at": "2026-12-30T16:44:58Z",
-      "renewed_at": "2026-12-30T16:44:58Z",
-      "expires_at": "2026-12-30T17:14:58Z"
-    }
-  ],
+  "leases": [],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
   "lock": null,
