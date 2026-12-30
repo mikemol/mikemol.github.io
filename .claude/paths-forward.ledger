@@ -127,3 +127,4 @@
 2026-12-30T00:34:29Z  status W27  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T00:34:29Z  status W35  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T00:34:30Z  status W32  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T00:41:18Z  status W35  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
