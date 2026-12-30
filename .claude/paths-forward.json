@@ -530,7 +530,7 @@
     },
     {
       "symbol": "W24",
-      "title": "Least privilege in Actions: read-only PR builds, deploy from main with actions/deploy-pages, no third-party write token",
+      "title": "Least privilege in Actions: read-only PR builds, write access only in the publish job",
       "status": "done",
       "enables": [
         "W22"
@@ -555,7 +555,7 @@
     },
     {
       "symbol": "W25",
-      "title": "Pin the supply chain: actions by commit sha, uv, Python, graphviz and base image by digest, uv sync --frozen",
+      "title": "Pin actions by sha, uv, Python and the base image by digest, and check the graphviz version",
       "status": "done",
       "enables": [
         "W22"
@@ -602,7 +602,7 @@
     },
     {
       "symbol": "W27",
-      "title": "Give the blog a local commit gate: mkdocs build --strict, link check, privacy audit, house Python checks",
+      "title": "A local commit hook running the unit tests and the post staleness check",
       "status": "done",
       "enables": [
         "W22"
@@ -1660,7 +1660,7 @@
     {
       "symbol": "W75",
       "title": "Three things still float: mise, the renderer's fonts, and the dev group installed by uv run",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1670,8 +1670,13 @@
       "issued_at": "2026-12-30T14:23:45Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:30:04Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W76",
@@ -1697,18 +1702,19 @@
     {
       "symbol": "W77",
       "title": "Done cards W24, W25 and W27 have titles claiming what did not land",
-      "status": "ready",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T14:29:38Z: Retitled W24, W25 and W27 to what landed. Not done and not claimed: actions/deploy-pages, uv sync --frozen, a link check. no commit: card titles only.",
       "issued_at": "2026-12-30T14:23:47Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:29:38Z",
+      "ticks_blocked": 0,
+      "completed": "20261230T142938Z"
     },
     {
       "symbol": "W78",
