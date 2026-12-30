@@ -280,3 +280,5 @@
 2026-12-30T19:03:54Z  status W28  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T19:03:59Z  status W28  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T19:20:29Z  status W89  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:21:29Z  status W89  working>ready writer    "working -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:43:03Z  status W89  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

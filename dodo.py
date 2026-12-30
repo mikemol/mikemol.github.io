@@ -174,7 +174,13 @@ def task_assets() -> Iterator[dict[str, object]]:
         One doit subtask per .dot file; it runs only when that file changed.
 
     """
-    for dot_file in sorted(DOCS_DIR.glob("**/*.dot")):
+    # A host with no renderer at all keeps the committed images, so the site still
+    # builds there; Containerfile.render's `diagrams` stage redraws them. CI never
+    # gets this far without its pinned renderer.
+    drawable = bool(_RENDER) or shutil.which("dot") is not None
+    if not drawable:
+        sys.stderr.write("no diagram renderer here: keeping the committed images\n")
+    for dot_file in sorted(DOCS_DIR.glob("**/*.dot")) if drawable else []:
         svg_file = dot_file.with_suffix(".svg")
         png_file = dot_file.with_suffix(".png")
 
