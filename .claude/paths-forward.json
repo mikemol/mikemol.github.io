@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 84,
+  "counter": 88,
   "waypoints": [
     {
       "symbol": "W1",
@@ -930,11 +930,11 @@
       ],
       "blocked_kind": "human",
       "next_bounded_step": "On approval: make it a gated post under posts/, then publish by pull request.",
-      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md]",
+      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T15:58:41Z: 2026-12-30: warm review (four passes) and cold review (retro R11) run on the draft; findings applied. The draft awaits the operator's approval.",
       "issued_at": "2026-12-30T13:38:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T13:42:47Z",
+      "last_worked": "2026-12-30T15:58:41Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -1601,27 +1601,52 @@
     {
       "symbol": "W72",
       "title": "A PR can weaken the required build check it is judged by, then auto-merge itself",
-      "status": "blocked",
+      "status": "ready",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github",
-        "mtools"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Learn from the host and mtools how precommit hooks enforce safety checks, then adopt that here.",
-      "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed. | 2026-12-30T15:44:57Z: Operator 2026-12-30 (uuid 28c4455d-e70e-81c6-af74-aa4bf624e9b1, line 9846): no manual merging of build changes; ask GitHub and mtools sessions how precommit hooks enforce safety checks.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "Once mtools adds its detail, put the options (a) plus (b) to the operator.",
+      "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed. | 2026-12-30T15:44:57Z: Operator 2026-12-30 (uuid 28c4455d-e70e-81c6-af74-aa4bf624e9b1, line 9846): no manual merging of build changes; ask GitHub and mtools sessions how precommit hooks enforce safety checks. | 2026-12-30T15:47:59Z: mtools (its W4975) 2026-12-30: no shipped tool stops a change editing its own pre-commit or CI definition; mtools relies on a pinned lander and a second party. It suggests CODEOWNERS review or a base-branch check; the former needs a human reviewer the operator has declined. A limit to test for any base-branch check: a PR workflow can report a job of the same name through the same Actions app. | 2026-12-30T15:58:13Z: Operator ruling 2026-12-30T15:55:25Z (host line 681185, uuid b90a31a0-c3f9-85db-b404-9534810458e4), 'W72, belt and suspenders': both W85 (judge pinned outside the PR) and W86 (gate-input PRs need a host-review status on the head sha). Mutant rows stay in W87. W86's design goes to the host before any code.",
       "issued_at": "2026-12-30T14:23:42Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:44:57Z",
+      "last_worked": "2026-12-30T15:58:13Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
         ".github/rulesets/main.json",
         ".github/settings.md"
       ],
-      "size_class": "small"
+      "size_class": "small",
+      "warrants": [
+        {
+          "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "mtools": "urn:mtools:warrant#"
+          },
+          "@id": "urn:nemik:mikemol.github.io/W72",
+          "prov:wasDerivedFrom": {
+            "@id": "urn:claude:transcript:-home-mikemol-github/695f3e0a-d36f-4080-9c67-7548978cd99e#b90a31a0-c3f9-85db-b404-9534810458e4",
+            "@type": "prov:Entity",
+            "prov:generatedAtTime": {
+              "@value": "2026-12-30T15:55:25.422Z",
+              "@type": "xsd:dateTime"
+            },
+            "prov:wasAttributedTo": {
+              "@id": "urn:nemik:operator",
+              "@type": "prov:Agent"
+            },
+            "prov:wasGeneratedBy": {
+              "@id": "urn:nemik:utterance/b90a31a0-c3f9-85db-b404-9534810458e4",
+              "@type": "prov:Activity"
+            },
+            "mtools:line": 681185,
+            "mtools:reader": "mikemol-transcriptstruct claude:transcript:-home-mikemol-github/695f3e0a-d36f-4080-9c67-7548978cd99e --verify b90a31a0-c3f9-85db-b404-9534810458e4 --claim W72, belt and suspenders"
+          }
+        }
+      ]
     },
     {
       "symbol": "W73",
@@ -1749,38 +1774,41 @@
     {
       "symbol": "W79",
       "title": "Palette post: reddish purple's G disagrees between tables, and the membership witness is circular",
-      "status": "blocked",
-      "enables": [],
-      "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] which reddish purple green value is right (60 percent or 121 of 255) and approve the post's correction, outside the standing grant"
-      ],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T15:45:39Z: Source read 2026-12-30: the palette figure at jfly.uni-koeln.de/color/image/pallete.jpg gives reddish purple RGB (204,121,167) and also (80,60,70) percent, so the disagreement is the source's and the post copied it. The page states selection rules but no derivation for the numbers; the 2008 preprint it cites is about a different four-colour set. The figure gives bluish green cyan 97, the post 95: a copying error.",
-      "issued_at": "2026-12-30T14:23:49Z",
-      "minted_during": "interrupt",
-      "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:45:39Z",
-      "ticks_blocked": 0,
-      "completed": null
-    },
-    {
-      "symbol": "W80",
-      "title": "Earley post: a witness cannot fail, nullable rules look unhandled, and no recognizer is linked",
       "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "2026-12-30T15:46:13Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): 'Fix W80.'",
+      "evidence": "2026-12-30T15:45:39Z: Source read 2026-12-30: the palette figure at jfly.uni-koeln.de/color/image/pallete.jpg gives reddish purple RGB (204,121,167) and also (80,60,70) percent, so the disagreement is the source's and the post copied it. The page states selection rules but no derivation for the numbers; the 2008 preprint it cites is about a different four-colour set. The figure gives bluish green cyan 97, the post 95: a copying error. | 2026-12-30T16:05:33Z: 2026-12-30: searched further, found no published derivation (not exhaustive). Comparing the source's percentage column with its own 0-255 values: it reads as rounded by hand, each entry within 5 points of exact, except reddish purple green (60 stated, 47.5 computed). Inferred: a slip in that one entry. No rederivation is needed to correct the post. | 2026-12-30T16:06:43Z: Operator 2026-12-30, after being offered fix (a): 'Yes. And ensure the post includes note of the correction.'",
+      "issued_at": "2026-12-30T14:23:49Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W548",
+      "last_worked": "2026-12-30T16:06:43Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "posts/color-safe-palette/checks/palette.py",
+        "posts/color-safe-palette/warrants.bib"
+      ],
+      "size_class": "small"
+    },
+    {
+      "symbol": "W80",
+      "title": "Earley post: a witness cannot fail, nullable rules look unhandled, and no recognizer is linked",
+      "status": "done",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T15:46:13Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): 'Fix W80.' | 2026-12-30T15:58:46Z: Commit eec5c8b, PR 25 merged 2026-12-30T15:48:53Z, deploy run 52784613134 succeeded. The closure witness fails with the empty-rule repair removed ('claim chart-closed: FAIL') and passes with it; the subtitle now links the recognizer.",
       "issued_at": "2026-12-30T14:23:50Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:46:13Z",
+      "last_worked": "2026-12-30T15:58:46Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T155846Z",
       "manifest": [
         "posts/univalent-earley/checks/earley.py",
         "posts/univalent-earley/paper.toml"
@@ -1790,19 +1818,19 @@
     {
       "symbol": "W81",
       "title": "drafts/earley.md is tracked on main, against the rule that unapproved drafts stay out of git",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T15:45:01Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): stop tracking it. The file is kept in private-drafts/; history still holds it.",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T15:45:01Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): stop tracking it. The file is kept in private-drafts/; history still holds it. | 2026-12-30T15:58:48Z: Commit eec5c8b deletes drafts/earley.md (PR 25, merged 2026-12-30T15:48:53Z); the copy is in private-drafts/earley.md, which git ignores.",
       "issued_at": "2026-12-30T14:23:51Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:45:01Z",
+      "last_worked": "2026-12-30T15:58:48Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261230T155848Z"
     },
     {
       "symbol": "W82",
@@ -1866,6 +1894,91 @@
       "last_worked": "2026-12-30T15:10:19Z",
       "ticks_blocked": 0,
       "completed": null
+    },
+    {
+      "symbol": "W85",
+      "title": "Gate guard (a): move the check logic into a pinned package that deploy.yml only calls",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-30T15:47:33Z",
+      "minted_during": "interrupt",
+      "caused_by": "W72",
+      "last_worked": "2026-12-30T15:58:15Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml",
+        "pyproject.toml",
+        "uv.lock",
+        "scripts/check_site.py",
+        "scripts/build_posts.py"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W86",
+      "title": "Gate guard (b): a pinned check that fails a PR touching the gate unless its sha has a host-review status",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "operator: act [credential] create a GitHub App for the review gate (github.com/settings/apps/new; permissions: checks write, contents read, pull requests read; webhook off; install on mikemol.github.io only), after deciding where its private key is held"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "Host reviews the design sent 2026-12-30; then try both forgeries on a throwaway PR before relying on the check.",
+      "evidence": "2026-12-30T16:03:41Z: Ran 2026-12-30 on throwaway PR 26 (closed, branch deleted), sha d1552b0e3dfa55d96b7da5b362b29604b03eee4c: a PR workflow posted host-review=success on its own head (creator github-actions[bot]) despite the read-only default token, and its job named gate-review succeeded under app 15368. Both forgeries pass. A check on the status creator would reject the first, not the second. no machine-held source: no App exists yet (W86). | 2026-12-30T16:05:28Z: 2026-12-30: host proposed custody in luthen's OpenBao with a luthen service posting the check; asked luthen-observability to card it and name the key path. Operator steps once named: create the App (checks write, pull requests read, this repo only), install it, put its key in OpenBao at that path.",
+      "issued_at": "2026-12-30T15:47:33Z",
+      "minted_during": "interrupt",
+      "caused_by": "W72",
+      "last_worked": "2026-12-30T16:05:28Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml",
+        ".github/rulesets/main.json",
+        ".github/settings.md"
+      ],
+      "size_class": "medium"
+    },
+    {
+      "symbol": "W87",
+      "title": "Gate guard (c): mutant rows for check_site, the privacy audit and build_posts --check",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "W72"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "2026-12-30T15:48:03Z: Host 2026-12-30, correcting itself from mtools source: the mutant row list must itself be a ratchet, rows removed only with a cited reason, or a PR deletes a row and its check together. The host recommends W85 plus W86.",
+      "issued_at": "2026-12-30T15:47:34Z",
+      "minted_during": "interrupt",
+      "caused_by": "github:W550",
+      "last_worked": "2026-12-30T15:48:03Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W88",
+      "title": "Post idea: rederive a colour-blind-safe categorical palette from colour theory (Voronoi and Delaunay over simulated colour vision) and compare it with Okabe and Ito's",
+      "status": "ready",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-30T16:05:15Z",
+      "minted_during": "interrupt",
+      "caused_by": "W79",
+      "last_worked": null,
+      "ticks_blocked": 0
     }
   ],
   "residue": [],
@@ -2234,9 +2347,55 @@
         }
       ],
       "id": "mikemol.github.io:R10"
+    },
+    {
+      "title": "Cold review of two held drafts: listings and generalisations checked against their sources",
+      "card": "mikemol.github.io:W44",
+      "trigger": "A cold review was asked for two unpublished drafts, one technical and one narrative, before publication.",
+      "root": "Nothing ties a shown terminal listing to the exact command that produced it, and nothing re-reads a section's general statement against the exceptions another section of the same piece establishes.",
+      "contributing": "Measurements were taken with invocation options and a working directory that differ from the presented commands; the working notes record results but not the command lines.",
+      "precommit": "Read-only pass. Expected: check each number and absolute against source code, manuals, the session record and the clearance record; label opinion separately; change no repository file.",
+      "frozen_timeline": "Read both drafts and the notes; located the measurement commands and outputs in the session record; read the kubelet source copies fetched at the cited tags and the service manager manuals; read the node settings without changing them; read the story source and the clearance; wrote this record.",
+      "delta": "The narrative draft matched its source and clearance. The technical draft has presented commands that would not give the presented output, one command that depends on an unstated working directory, one general statement wider than another part of the same draft allows, and one behaviour stated from configuration without having been observed.",
+      "sustain": "The session record kept the raw commands and outputs, so presented listings could be compared with what was actually run. The structural-query hook sent markdown and Python reads to the read tool.",
+      "enforcement_layer": "instructions",
+      "recurring": false,
+      "one_off": false,
+      "handoff": {
+        "instrument": "rerun each presented command exactly as written from a directory other than the home directory and compare the full output with the listing",
+        "channel": "evidence on mikemol.github.io:W44 before the draft is published",
+        "operator": "self"
+      },
+      "findings": [
+        {
+          "finding_card": "mikemol.github.io:W44",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-13",
+          "finding_witness": "Every terminal listing in the technical draft is the unedited or visibly elided output of the command shown above it, run from a directory other than home; the run is recorded on the card."
+        },
+        {
+          "finding_card": "mikemol.github.io:W44",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-13",
+          "finding_witness": "Each general statement about what happens at a limit names the pod class it holds for, and each behaviour not observed is worded as derived from source; checked by a fresh reviewer against the draft's own tables."
+        },
+        {
+          "finding_card": "mikemol.github.io:W44",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-13",
+          "finding_witness": "The closing commands run as pasted once a unit name is substituted, shown by one recorded run."
+        },
+        {
+          "finding_card": "mikemol.github.io:W44",
+          "finding_owner": "mikemol.github.io",
+          "due": "2027-01-13",
+          "finding_witness": "The rendered page of each draft is inspected for authoring comments before publication, and the result is recorded on the card."
+        }
+      ],
+      "id": "mikemol.github.io:R11"
     }
   ],
-  "retro_counter": 10,
+  "retro_counter": 11,
   "standing": [
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",

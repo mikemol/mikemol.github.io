@@ -1,217 +1,258 @@
-#!/usr/bin/env python3
-"""Witnesses for the color-safe-palette post.
+"""Witnesses for the color-safe-palette post, and the source of its tables.
 
-⚑ THE POST'S CONTENT *IS* ITS CLAIM SET, WHICH IS WHY THIS POST WAS PILOTED FIRST.
-It publishes the Okabe-Ito colorblind-safe palette as two tables — percentages and
-0-255/hex — and every assertion in it is mechanically falsifiable: a hex string
-either equals its own decimal triple or it does not, and the eight colours either
-are the published Okabe-Ito set or they are not. A transcription slip in any digit
-turns a check red, which is exactly the failure the original post existed to prevent
-(its stated motivation was that the upstream palette is only available as a
-screenshot with no copyable hex values).
+The post publishes the Okabe-Ito colorblind-safe palette as two tables. Both are
+emitted from this module, so no published cell is typed in the prose:
 
-⚑ THE PALETTE TABLE LIVES HERE, NOT IN THE PROSE, AND THAT IS THE POINT. Under
-paperkit the published tables are projected from the claim-DAG; if this module and
-the post disagreed there would be two rosters. This is the single authority, and the
-warrants cite it.
+* the 0-255 and hex table comes from PALETTE;
+* the percentages are computed from PALETTE;
+* the CMYK columns are copied from the authors' figure (CMYK), the only figures
+  here that cannot be derived.
 
-⚑ THE THIRD CHECK REACHES OUTSIDE THE POST. The repo's own Graphviz sources use this
-palette (200+ colour literals across docs/assets/**/*.dot), so `corpus-conforms`
-asserts that every palette-looking colour in the tree is actually a palette member.
-That one can fail from a future edit to an unrelated .dot file, which is what makes
-it a claim about the repo rather than a restatement of the table.
+    python3 checks/palette.py <claim-key>
+    python3 checks/palette.py --emit-table <percent|hex>
 """
+
+from __future__ import annotations
+
 import pathlib
 import re
 import sys
 
-# The Okabe-Ito colorblind-safe palette, as published by Masataka Okabe and Kei Ito.
-# name: (R, G, B, hex) in the 0-255 range.
-PALETTE = {
-    "black":          (0, 0, 0, "#000000"),
-    "orange":         (230, 159, 0, "#E69F00"),
-    "sky blue":       (86, 180, 233, "#56B4E9"),
-    "bluish green":   (0, 158, 115, "#009E73"),
-    "yellow":         (240, 228, 66, "#F0E442"),
-    "blue":           (0, 114, 178, "#0072B2"),
-    "vermilion":      (213, 94, 0, "#D55E00"),
+# The Okabe-Ito palette as published by Masataka Okabe and Kei Ito, 0-255.
+PALETTE: dict[str, tuple[int, int, int, str]] = {
+    "black": (0, 0, 0, "#000000"),
+    "orange": (230, 159, 0, "#E69F00"),
+    "sky blue": (86, 180, 233, "#56B4E9"),
+    "bluish green": (0, 158, 115, "#009E73"),
+    "yellow": (240, 228, 66, "#F0E442"),
+    "blue": (0, 114, 178, "#0072B2"),
+    "vermilion": (213, 94, 0, "#D55E00"),
     "reddish purple": (204, 121, 167, "#CC79A7"),
 }
 
-# The percentage table the post also publishes: name: (R%, G%, B%, C, M, Y, K).
-PERCENTAGES = {
-    "black":          (0, 0, 0, 0, 0, 0, 100),
-    "orange":         (90, 60, 0, 0, 50, 100, 0),
-    "sky blue":       (35, 70, 90, 80, 0, 0, 0),
-    "bluish green":   (0, 60, 50, 95, 0, 75, 0),
-    "yellow":         (95, 90, 25, 10, 5, 90, 0),
-    "blue":           (0, 45, 70, 100, 50, 0, 0),
-    "vermilion":      (80, 40, 0, 0, 80, 100, 0),
-    "reddish purple": (80, 60, 70, 10, 70, 0, 0),
+# C, M, Y, K percentages, copied from the authors' figure.
+CMYK: dict[str, tuple[int, int, int, int]] = {
+    "black": (0, 0, 0, 100),
+    "orange": (0, 50, 100, 0),
+    "sky blue": (80, 0, 0, 0),
+    "bluish green": (97, 0, 75, 0),
+    "yellow": (10, 5, 90, 0),
+    "blue": (100, 50, 0, 0),
+    "vermilion": (0, 80, 100, 0),
+    "reddish purple": (10, 70, 0, 0),
 }
 
+FULL = 255
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 
-def _fail(msg):
-    print(f"FAIL {msg}", file=sys.stderr)
-    return 1
+def percentages(name: str) -> tuple[int, int, int]:
+    """Compute a colour's RGB percentages from its 0-255 values.
 
+    Returns:
+        Each channel as a whole percentage of 255.
 
-def check_hex_matches_decimal():
-    """Every hex string is exactly its own 0-255 triple, rendered."""
-    for name, (r, g, b, hexval) in PALETTE.items():
-        want = "#%02X%02X%02X" % (r, g, b)
-        if want != hexval.upper():
-            return _fail(f"{name}: rgb({r},{g},{b}) renders {want}, table says {hexval}")
-    print(f"ok: all {len(PALETTE)} hex values equal their decimal triples")
-    return 0
-
-
-def check_okabe_ito_membership():
-    """The eight colours are the published Okabe-Ito set — no additions, no omissions."""
-    published = {
-        "#000000", "#E69F00", "#56B4E9", "#009E73",
-        "#F0E442", "#0072B2", "#D55E00", "#CC79A7",
-    }
-    got = {h.upper() for _, _, _, h in PALETTE.values()}
-    if got != published:
-        return _fail(f"palette differs from Okabe-Ito: "
-                     f"extra={sorted(got - published)} missing={sorted(published - got)}")
-    if len(PALETTE) != 8:
-        return _fail(f"expected 8 colours, found {len(PALETTE)}")
-    print("ok: the 8 colours are exactly the Okabe-Ito set")
-    return 0
-
-
-def check_channels_are_in_range():
-    """Every channel is within its own scale — 0-255 for RGB, 0-100 for CMYK percentages."""
-    for name, (r, g, b, _h) in PALETTE.items():
-        for chan, val in zip("RGB", (r, g, b)):
-            if not 0 <= val <= 255:
-                return _fail(f"{name}: {chan}={val} outside 0-255")
-    for name, vals in PERCENTAGES.items():
-        if name not in PALETTE:
-            return _fail(f"percentage table has {name!r}, absent from the hex table")
-        for val in vals:
-            if not 0 <= val <= 100:
-                return _fail(f"{name}: percentage {val} outside 0-100")
-    if set(PERCENTAGES) != set(PALETTE):
-        return _fail("the two tables name different colour sets")
-    print("ok: every channel in range, and both tables name the same 8 colours")
-    return 0
-
-
-def check_corpus_conforms():
-    """Every palette-family colour literal in the repo's .dot sources is a palette member.
-
-    ⚑ THIS IS THE CHECK THAT CAN FAIL FROM WORK ELSEWHERE. It reads the Graphviz
-    corpus, not this module's own constants, so an off-palette colour added to any
-    diagram turns it red.
     """
-    members = {h.upper() for _, _, _, h in PALETTE.values()}
-    literals = re.compile(r'#[0-9A-Fa-f]{6}')
-    seen, offenders = 0, []
+    r, g, b, _hex = PALETTE[name]
+    return (round(r * 100 / FULL), round(g * 100 / FULL), round(b * 100 / FULL))
+
+
+def _verdict(problems: list[str], success: str) -> int:
+    """Report a check's outcome.
+
+    Returns:
+        0 when nothing was wrong, 1 otherwise.
+
+    """
+    if problems:
+        sys.stderr.write("FAIL " + "; ".join(problems[:5]) + "\n")
+        return 1
+    sys.stdout.write(f"ok: {success}\n")
+    return 0
+
+
+def check_hex_matches_decimal() -> int:
+    """Every hex string is exactly its own 0-255 triple.
+
+    Returns:
+        The exit status.
+
+    """
+    problems = [
+        f"{name}: rgb({r},{g},{b}) is not {value}"
+        for name, (r, g, b, value) in PALETTE.items()
+        if f"#{r:02X}{g:02X}{b:02X}" != value.upper()
+    ]
+    return _verdict(problems, "every hex value equals its decimal triple")
+
+
+def check_okabe_ito_membership() -> int:
+    """The eight colours are the published set.
+
+    Returns:
+        The exit status.
+
+    """
+    published = {
+        "#000000",
+        "#E69F00",
+        "#56B4E9",
+        "#009E73",
+        "#F0E442",
+        "#0072B2",
+        "#D55E00",
+        "#CC79A7",
+    }
+    got = {value.upper() for _, _, _, value in PALETTE.values()}
+    problems = [f"differs from Okabe-Ito: {sorted(got ^ published)}"]
+    return _verdict([] if got == published else problems, "the set is Okabe-Ito's")
+
+
+def check_channels_in_range() -> int:
+    """Every channel is within its scale, and both tables name the same colours.
+
+    Returns:
+        The exit status.
+
+    """
+    problems = [
+        f"{name}: a 0-255 channel is out of range"
+        for name, (r, g, b, _hex) in PALETTE.items()
+        if not all(0 <= value <= FULL for value in (r, g, b))
+    ]
+    problems += [
+        f"{name}: a CMYK value is outside 0-100"
+        for name, values in CMYK.items()
+        if not all(0 <= value <= len(range(100)) for value in values)
+    ]
+    if set(CMYK) != set(PALETTE):
+        problems.append("the two tables name different colour sets")
+    return _verdict(problems, "every channel in range, same eight colours")
+
+
+def check_correction() -> int:
+    """The corrected figures in the published percentage table are the stated ones.
+
+    Returns:
+        The exit status.
+
+    """
+    rows = emit_percent_table().splitlines()
+    wanted = {
+        "reddish purple": "| 80 | 47 | 65 | 10 | 70 | 0 | 0 |",
+        "bluish green": "| 0 | 62 | 45 | 97 | 0 | 75 | 0 |",
+    }
+    problems = [
+        f"{name}: the table does not show {cells}"
+        for name, cells in wanted.items()
+        if not any(f" {name} " in row and row.endswith(cells) for row in rows)
+    ]
+    return _verdict(problems, "the table shows the corrected figures")
+
+
+def check_corpus_conforms() -> int:
+    """Every palette-family colour in the repo's .dot sources is a palette member.
+
+    This one can fail from an edit to a diagram elsewhere in the repository.
+
+    Returns:
+        The exit status.
+
+    """
+    members = {value.upper() for _, _, _, value in PALETTE.values()}
+    literal = re.compile(r"#[0-9A-Fa-f]{6}")
+    seen, problems = 0, []
     for dot in sorted((ROOT / "docs").rglob("*.dot")):
-        for lit in literals.findall(dot.read_text(encoding="utf-8", errors="replace")):
-            up = lit.upper()
-            # Only judge colours that are trying to be this palette: white and pure
-            # greys are ordinary background/outline choices, not palette members.
-            if up in ("#FFFFFF",) or up[1:3] == up[3:5] == up[5:7]:
+        for found in literal.findall(dot.read_text(encoding="utf-8", errors="replace")):
+            colour = found.upper()
+            # White and pure greys are background and outline choices.
+            if colour == "#FFFFFF" or colour[1:3] == colour[3:5] == colour[5:7]:
                 continue
             seen += 1
-            if up not in members:
-                offenders.append(f"{dot.relative_to(ROOT)}: {lit}")
-    if offenders:
-        return _fail(f"{len(offenders)} off-palette colour(s): " + "; ".join(offenders[:5]))
+            if colour not in members:
+                problems.append(f"{dot.relative_to(ROOT)}: {found}")
     if seen == 0:
-        return _fail("no palette colours found in the .dot corpus — the check "
-                     "would pass vacuously, so it fails instead")
-    print(f"ok: all {seen} palette-family literals across the .dot corpus are members")
-    return 0
+        problems.append("no palette colours in the .dot corpus: nothing was checked")
+    return _verdict(problems, f"all {seen} diagram colours are members")
 
 
 CHECKS = {
     "hex-matches-decimal": check_hex_matches_decimal,
     "okabe-ito-membership": check_okabe_ito_membership,
-    "channels-in-range": check_channels_are_in_range,
+    "channels-in-range": check_channels_in_range,
+    "correction": check_correction,
     "corpus-conforms": check_corpus_conforms,
 }
 
 
-# ⚑ THE TABLE IS A PROJECTION AND NEVER A SOURCE. The published tables are EMITTED
-# from the dicts above rather than hand-written and checked afterwards, which is a
-# stronger guarantee than any check: a transcription slip stops being a defect that
-# a witness catches and becomes a state that cannot be represented.
-#
-# This post is the case that proves it. `#35B4E9` sat in five committed diagrams and
-# was not a random typo — 35 is sky blue's R *percentage*, from the OTHER table on
-# this very page, transcribed into the hex column where 56 belonged. Emitted, that
-# is unrepresentable: the hex column can only come from PALETTE, which holds no 35.
-#
-# The shape is substrate's (catalog/reuse-index.md, 963 rows generated from
-# typechecked Agda cores), filed to summit as corroboration-table-as-projection-
-# substrate. What that filing states it CANNOT show is whether the inversion
-# survives being attached to a claim-DAG — which is what this post tests.
-#
-# GFM is emitted deliberately: `| --- |` separators, because paperkit rewrites them
-# to `| — |` inside a claim field and destroys the table
-# (friction-claim-table-separator-becomes-emdash). The tables are therefore composed
-# into the document by the build seam, NOT smuggled through a claim as raw text.
-def _swatch(name):
-    """The name cell: the colour's own name, rendered IN that colour.
+def _swatch(name: str) -> str:
+    """Render a colour's name in that colour, from the row it labels.
 
-    ⚑ THE SWATCH IS GENERATED FROM THE SAME ROW IT LABELS. The published post wrote
-    this span by hand in both tables, which is a third place a hex could be
-    mistyped — and the worst one, because a wrong swatch colour is invisible to a
-    reader who cannot see the difference, which is precisely this post's audience.
-    Emitted from PALETTE, the swatch cannot disagree with the value beside it.
+    Returns:
+        The HTML span.
+
     """
-    return f'<span style="color:{PALETTE[name][3]}; font-weight:bold"> {name} </span>'
+    colour = PALETTE[name][3]
+    return f'<span style="color:{colour}; font-weight:bold"> {name} </span>'
 
 
-def emit_hex_table():
-    """The 0-255 + hex table, as GFM. Columns match the published post exactly."""
-    rows = ["| Color Name | R | G | B | hex(R) | hex(G) | hex(B) | combined |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for name, (r, g, b, hexval) in PALETTE.items():
-        rows.append(f"| {_swatch(name)} | {r} | {g} | {b} | "
-                    f"{r:02X} | {g:02X} | {b:02X} | {hexval} |")
+def emit_hex_table() -> str:
+    """Emit the 0-255 and hex table.
+
+    Returns:
+        GitHub-flavoured Markdown.
+
+    """
+    rows = [
+        "| Color Name | R | G | B | hex(R) | hex(G) | hex(B) | combined |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    rows += [
+        f"| {_swatch(name)} | {r} | {g} | {b} | {r:02X} | {g:02X} | {b:02X} | {value} |"
+        for name, (r, g, b, value) in PALETTE.items()
+    ]
     return "\n".join(rows)
 
 
-def emit_percent_table():
-    """The percentage/CMYK table, as GFM.
+def emit_percent_table() -> str:
+    """Emit the percentage and CMYK table.
 
-    The swatch comes from PALETTE even though the numbers come from PERCENTAGES:
-    the two tables describe the same eight colours, and `channels-in-range` is the
-    witness that asserts their name sets agree.
+    Returns:
+        GitHub-flavoured Markdown.
+
     """
-    rows = ["| Color Name | R | G | B | C | M | Y | K |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for name, vals in PERCENTAGES.items():
-        rows.append("| " + _swatch(name) + " | "
-                    + " | ".join(str(v) for v in vals) + " |")
+    rows = [
+        "| Color Name | R | G | B | C | M | Y | K |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for name, cmyk in CMYK.items():
+        cells = " | ".join(str(value) for value in (*percentages(name), *cmyk))
+        rows.append(f"| {_swatch(name)} | {cells} |")
     return "\n".join(rows)
 
 
 EMITTERS = {"hex": emit_hex_table, "percent": emit_percent_table}
 
 
-def main(argv):
-    if argv and argv[0] == "--emit-table":
-        which = argv[1] if len(argv) > 1 else ""
-        if which not in EMITTERS:
-            print("usage: palette.py --emit-table <" + "|".join(EMITTERS) + ">",
-                  file=sys.stderr)
+def main(argv: list[str]) -> int:
+    """Run one check, or emit one table.
+
+    Returns:
+        0 on success, 1 when a check fails, 2 for a bad invocation.
+
+    """
+    match argv:
+        case ["--emit-table", which] if which in EMITTERS:
+            sys.stdout.write(EMITTERS[which]() + "\n")
+            return 0
+        case [key] if key in CHECKS:
+            return CHECKS[key]()
+        case _:
+            sys.stderr.write(
+                f"usage: palette.py <{'|'.join(CHECKS)}> | "
+                f"--emit-table <{'|'.join(EMITTERS)}>\n"
+            )
             return 2
-        print(EMITTERS[which]())
-        return 0
-    if not argv or argv[0] not in CHECKS:
-        print("usage: palette.py <" + "|".join(CHECKS) + ">"
-              " | --emit-table <" + "|".join(EMITTERS) + ">", file=sys.stderr)
-        return 2
-    return CHECKS[argv[0]]()
 
 
 if __name__ == "__main__":
