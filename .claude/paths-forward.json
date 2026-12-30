@@ -588,7 +588,7 @@
     {
       "symbol": "W26",
       "title": "Run the pinned privacy audit over source and built site as a gate rung, with its policy named",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W22"
       ],
@@ -600,8 +600,13 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T00:09:56Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W27",
