@@ -43,6 +43,25 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --no-dev
 
+      # The judge and its rules are fetched at a version and a commit and checked
+      # by hash: a secret found in the source or in the built site stops the
+      # publish. The installed audit ships no rules of its own (mtools:W1212).
+      - name: Fetch the privacy audit's judge and rules
+        run: |
+          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/opa" \
+            https://github.com/open-policy-agent/opa/releases/download/v1.20.2/opa_linux_amd64_static
+          curl --fail --silent --show-error -o "$RUNNER_TEMP/publish_privacy.rego" \
+            https://raw.githubusercontent.com/mikemol/mtools/9d0e534326cc411a3a149b45fb4b657ffd2054fc/hooks/policy/publish_privacy.rego
+          echo "69da5179ee403d10fa11bab6cfb4ffb0d23dba5f9b682fa977db772a1da5670f  $RUNNER_TEMP/opa" | sha256sum --check
+          echo "3e3f1c880da7fb06cbc652e9c433284f7f134b73a3f13281dcbb4a68458f8ec6  $RUNNER_TEMP/publish_privacy.rego" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/opa"
+
+      - name: Audit the source for what must not be published
+        env:
+          OPA_BIN: ${{ runner.temp }}/opa
+          MIKEMOL_PRIVACY_POLICY: ${{ runner.temp }}/publish_privacy.rego
+        run: uv run --locked mikemol-privacy-audit . .
+
       - name: Test the build guards
         run: uv run --no-dev python -m unittest discover -s tests
 
@@ -56,6 +75,18 @@ jobs:
 
       - name: Check the built pages
         run: uv run --no-dev python scripts/check_site.py site
+
+      # The audit reads what git tracks, so the built site is staged in a
+      # throwaway repository that is removed before the upload.
+      - name: Audit the built site
+        env:
+          OPA_BIN: ${{ runner.temp }}/opa
+          MIKEMOL_PRIVACY_POLICY: ${{ runner.temp }}/publish_privacy.rego
+        run: |
+          git -C site init --quiet
+          git -C site add --all
+          uv run --locked mikemol-privacy-audit site .
+          rm -rf site/.git
 
       - name: Mark the build with its commit
         run: |
