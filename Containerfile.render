@@ -60,9 +60,11 @@ RUN apt-get update -qq \
       fonts-liberation \
  && rm -rf /var/lib/apt/lists/*
 
-# Print the versions the diagrams depend on, so a pin can be taken from a real
-# build's log: fonts change label sizes, and so layouts.
-RUN dpkg-query --show graphviz libgvplugin-neato-layout8 gsfonts fonts-liberation
+# Fonts change label sizes, and so layouts. Their versions are compared rather
+# than requested: a newer one stops the build, and moving it is a reviewed
+# change to these lines.
+RUN dpkg-query --show gsfonts | grep -F "2:20200910-8build1" \
+ && dpkg-query --show fonts-liberation | grep -F "1:2.1.5-3build1"
 
 # Fail the BUILD, not the first render, if the plugin set is incomplete: `dot -c`
 # registers plugins and the engines must all resolve.
