@@ -151,3 +151,60 @@
 2026-12-30T14:15:34Z  status W42  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:18:26Z  interrupt W43  minted    -         "Gather post ideas from resumes, drawn from what the operator gave it, and card each disclosure-safe one"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-30T14:18:28Z  status W43  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:21:55Z  interrupt W44  minted    -         "Choose which post idea to draft next (ideas keyed S1-S14 and A1-A14 to the two slates in resumes)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-30T14:21:56Z  interrupt W45  minted    -         "Draft idea S1: Over time a trie, at an instant a stack"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:21:56Z  interrupt W46  minted    -         "Draft idea S2: Stop surviving the crash and move the boundary"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:21:57Z  interrupt W47  minted    -         "Draft idea S3: Idle spares corrupt the number you size from"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:21:58Z  interrupt W48  minted    -         "Draft idea S4: The lab was the less controlled environment"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:21:59Z  interrupt W49  minted    -         "Draft idea S5: Make the artifact carry what the review checks"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:00Z  interrupt W50  minted    -         "Draft idea S6: Turn a release blocker into a queued bug"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:01Z  interrupt W51  minted    -         "Draft idea S7: The estimate failed, not the port"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:02Z  interrupt W52  minted    -         "Draft idea S8: A lesson is learned when it travels unprompted"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:03Z  interrupt W53  minted    -         "Draft idea S9: A check looser than its sentence"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:04Z  interrupt W54  minted    -         "Draft idea S10: A generated document that cannot drift"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:05Z  interrupt W55  minted    -         "Draft idea S11: Three readings of one mechanism"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:06Z  interrupt W56  minted    -         "Draft idea S12: The hook that would publish an unchecked commit"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:06Z  interrupt W57  minted    -         "Draft idea S13: Release the tension, then take the transverse"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:07Z  interrupt W58  minted    -         "Draft idea S14: A chalk line on a bridge"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W62
+2026-12-30T14:22:08Z  interrupt W59  minted    -         "Draft idea A1: The Reshape That Starved Itself"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:09Z  interrupt W60  minted    -         "Draft idea A2: Your Cluster Has a Change Budget and No Meter"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:10Z  interrupt W61  minted    -         "Draft idea A3: A Green Gate Does Not Say How It Got Green"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:11Z  interrupt W62  minted    -         "Draft idea A4: The Probe Is Inside the Thing It Is Probing"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:12Z  interrupt W63  minted    -         "Draft idea A5: I Made It Cheap Instead of Mandatory"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:13Z  interrupt W64  minted    -         "Draft idea A6: Deliberate Destruction Is Not Chaos Engineering"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:14Z  interrupt W65  minted    -         "Draft idea A8: Loss of the Record vs Loss of the Premises"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:15Z  interrupt W66  minted    -         "Draft idea A9: I Extended Someone Else's Trace Model and It Outlived Its Backend"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:16Z  interrupt W67  minted    -         "Draft idea A10: Eight Years From One Unreadable Diagram"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:18Z  interrupt W68  minted    -         "Draft idea A11: An Empty WHERE Clause Is a Legal Query"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:19Z  interrupt W69  minted    -         "Draft idea A12: The Term You Almost Used"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:20Z  interrupt W70  minted    -         "Draft idea A13: Nobody Owned the Seam"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:22Z  interrupt W71  minted    -         "Draft idea A14: Most of My Fixes Were Deletions"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
+2026-12-30T14:22:36Z  status W45  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W46  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W47  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W48  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W49  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W50  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W51  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W52  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W53  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W54  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W55  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W56  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W57  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W58  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W59  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W60  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W61  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W62  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W63  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W64  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W65  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W66  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W67  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W68  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W69  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W70  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:36Z  status W71  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:37Z  status W44  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:22:39Z  status W43  blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
