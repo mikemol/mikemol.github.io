@@ -1601,18 +1601,26 @@
     {
       "symbol": "W72",
       "title": "A PR can weaken the required build check it is judged by, then auto-merge itself",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "operator: decide [sign-off] how to guard the build against itself: a required manual merge for changes under .github and scripts, a second repository holding the check, or accept the risk as sole author"
+      ],
+      "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed.",
       "issued_at": "2026-12-30T14:23:42Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:59:39Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".github/rulesets/main.json",
+        ".github/settings.md"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W73",
@@ -1813,7 +1821,7 @@
     {
       "symbol": "W83",
       "title": "Site tests render without the site's extensions, and front matter does not escape quotes",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1823,8 +1831,13 @@
       "issued_at": "2026-12-30T14:23:53Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T15:00:01Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "tests/test_check_site.py"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W84",
