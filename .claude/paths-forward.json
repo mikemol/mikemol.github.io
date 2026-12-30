@@ -930,11 +930,11 @@
       ],
       "blocked_kind": "human",
       "next_bounded_step": "On approval: make it a gated post under posts/, then publish by pull request.",
-      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). Re-run 2026-12-30 on Linux 7.2.7: cap 8 MiB succeeded with max 578, oom_kill 0; MemorySwapMax=0 gave oom-kill. Kubelet branch read at v1.38.0. The k3s probe from the notes was not re-run and is not quoted.",
+      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). Re-run 2026-12-30 on Linux 7.2.7: cap 8 MiB succeeded with max 578, oom_kill 0; MemorySwapMax=0 gave oom-kill. Kubelet branch read at v1.38.0. The k3s probe from the notes was not re-run and is not quoted. | 2026-12-30T13:42:47Z: k3s v1.36.3+k3s1 probes re-run 2026-12-30 (LimitedSwap node): Guaranteed memory.swap.max 0, Burstable 34168832, both oom.group 1; breach pod OOMKilled 137 and its parent never reported. Kubelet v1.36.3 ConfigureNoSwap writes 0, read. Throwaway namespace deleted.",
       "issued_at": "2026-12-30T13:38:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T13:39:22Z",
+      "last_worked": "2026-12-30T13:42:47Z",
       "ticks_blocked": 0,
       "completed": null
     }
