@@ -1,8 +1,9 @@
 # Wanted repository settings
 
-This file declares the settings this repository should have. A session may apply
-what is declared here with `gh` (owner's ruling, 2026-12-30), and nothing that
-is not declared. All three were applied that day. Run from the repository root.
+This file declares the settings this repository should have. A session applies
+the GitHub settings that publishing needs itself, with `gh`, rather than asking
+the owner to (owner's rulings, 2026-12-30), and declares each one here. All
+were applied that day. Run from the repository root.
 
 ## `main` is protected
 
@@ -21,8 +22,16 @@ check green. No approving review is required: there is one maintainer.
 
     gh api --method PATCH repos/mikemol/mikemol.github.io -f "security_and_analysis[secret_scanning][status]=enabled" -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"
 
+## A green pull request merges itself
+
+The ruleset's required check still guards it, so nothing merges red. Arm it on
+each pull request: `gh pr merge <n> --auto --rebase --match-head-commit <sha>`.
+
+    gh api --method PATCH repos/mikemol/mikemol.github.io -F allow_auto_merge=true
+
 ## Check afterwards
 
     gh api repos/mikemol/mikemol.github.io/rulesets
     gh api repos/mikemol/mikemol.github.io/actions/permissions/workflow
     gh api repos/mikemol/mikemol.github.io --jq .security_and_analysis
+    gh api repos/mikemol/mikemol.github.io --jq .allow_auto_merge
