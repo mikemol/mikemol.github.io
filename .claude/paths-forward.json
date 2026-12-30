@@ -941,21 +941,19 @@
     {
       "symbol": "W40",
       "title": "Get the host's review of the blog under the review protocol, and card what it finds",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "github:W548"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T14:08:58Z: Operator 2026-12-30, transcript line 7930, uuid 4abaca86-8465-8dd0-a1a9-a5554f38516a. Request sent to the host the same day.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T14:08:58Z: Operator 2026-12-30, transcript line 7930, uuid 4abaca86-8465-8dd0-a1a9-a5554f38516a. Request sent to the host the same day. | 2026-12-30T14:26:30Z: github:W548 returned REVISE: served site sound, findings carded as W72-W83, two redacted, one folded into W33. All were claim-against-source checks. no commit: the proof is the host's report.",
       "issued_at": "2026-12-30T14:08:51Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T14:10:06Z",
+      "last_worked": "2026-12-30T14:26:30Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T142630Z",
       "warrants": [
         {
           "@context": {
@@ -992,15 +990,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "github:W548"
+        "operator: decide [sign-off] whether to draft this idea now, noting the first review exercised only one of its three baselines, since new prose is outside the standing grant"
       ],
-      "blocked_kind": "agent",
+      "blocked_kind": "human",
       "next_bounded_step": "When the review's findings arrive, note how each was labelled by baseline, then offer the idea to the operator. The text is in private-drafts/.",
       "evidence": "",
       "issued_at": "2026-12-30T14:13:05Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:13:05Z",
+      "last_worked": "2026-12-30T14:26:31Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -1341,15 +1339,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W44"
+        "operator: decide [sign-off] approve the draft text and say whether posts may name the employer, since new prose is outside the standing grant"
       ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "",
+      "blocked_kind": "human",
+      "next_bounded_step": "Draft in private-drafts/. On approval, verify the clearance in the resumes transcript, then publish.",
+      "evidence": "2026-12-30T14:26:48Z: resumes relayed on 2026-12-30 that the operator cleared this story for the blog with one wording change. Not yet verified in that transcript. Draft held in private-drafts/. | 2026-12-30T14:28:01Z: Clearance verified in the resumes transcript: line 1623, uuid f4893dc9-151f-4d69-bd05-722a44176c3a, 2026-12-30T14:25:05Z, typed by the operator, for the story. The draft's text and employer naming are still open.",
       "issued_at": "2026-12-30T14:22:07Z",
       "minted_during": "interrupt",
       "caused_by": "resumes:W62",
-      "last_worked": "2026-12-30T14:22:36Z",
+      "last_worked": "2026-12-30T14:28:01Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -1619,7 +1617,7 @@
     {
       "symbol": "W73",
       "title": "build_posts --check cannot see a stale post, since it regenerates what it compares against",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1629,8 +1627,14 @@
       "issued_at": "2026-12-30T14:23:43Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T14:28:15Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "scripts/build_posts.py",
+        ".github/workflows/deploy.yml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W74",

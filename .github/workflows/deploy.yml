@@ -72,6 +72,11 @@ jobs:
       - name: Test the build guards
         run: uv run --no-dev python -m unittest discover -s tests
 
+      # Before the build regenerates anything: what is committed is what the
+      # projects produce.
+      - name: Check the committed posts are current
+        run: uv run --no-dev python scripts/build_posts.py --check
+
       - name: Build the pinned renderer
         run: podman build -t localhost/mikemol-render:14.1.2 -f Containerfile.render .
 

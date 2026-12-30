@@ -205,7 +205,9 @@ def build_one(project: Path, *, check: bool) -> bool:
         sys.stderr.write(f"  skip {project.name}: no [blog].dest destination\n")
         return True
 
-    if run(["-m", "paperkit.project", "."], project) != 0:
+    # A check writes nothing: projecting first would repair a stale paper.md and
+    # then find it current. The gate compares paper.md with the projection.
+    if not check and run(["-m", "paperkit.project", "."], project) != 0:
         sys.stderr.write(f"  FAIL {project.name}: projection failed\n")
         return False
     if run(["-m", "paperkit.gate", "."], project) != 0:
