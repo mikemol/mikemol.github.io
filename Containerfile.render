@@ -18,9 +18,9 @@
 # the host carries, so adopting this image does not regress the 10 files already
 # rendered at 14.1.2 and does not force a version choice nobody asked for.
 # The digest is what is pinned; the tag beside it is for the reader.
-FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS base
 
-# graphviz                     the renderer
+# graphviz                    the renderer
 # libgvplugin-neato-layout8    circo/fdp/neato/osage/patchwork/twopi — NOT a
 #                              dependency of `graphviz`, and its absence is the
 #                              whole reason 12 diagrams could not be rebuilt
@@ -77,4 +77,18 @@ RUN dot -V 2>&1 | grep -F "graphviz version 14.1.2 " \
     done \
  && echo "all layout engines resolve"
 
+# A host with BuildKit and no podman renders here instead, and takes only the
+# images: build --opt target=diagrams with --output type=local. The last stage
+# below stays the default, so `podman build` is unchanged.
+FROM base AS draw
+COPY docs /src
+RUN find /src -name '*.dot' -exec sh -ec \
+      'for f; do dot -Tsvg -o "${f%.dot}.svg" "$f"; dot -Tpng -o "${f%.dot}.png" "$f"; done' \
+      sh {} + \
+ && find /src -type f ! -name '*.svg' ! -name '*.png' -delete
+
+FROM scratch AS diagrams
+COPY --from=draw /src /
+
+FROM base
 WORKDIR /work

@@ -498,8 +498,7 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "github",
-        "W28"
+        "github"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "With the host's choice of fleet mechanisms, or the defaults stated to it, atomize into child cards.",
@@ -626,23 +625,21 @@
     {
       "symbol": "W28",
       "title": "Ask luthen-observability for an outside probe of the public site with content check and freshness alert",
-      "status": "blocked",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [
-        "luthen-observability:W4880"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T06:11:57Z: PROBE CONTRACT (for luthen-observability:W4880, checked 2026-12-30). (1) page URL: https://mikemol.github.io/blog/2018/02/11/color-safe-palette/ answered 200; heading ids percentages-rgb-cmyk and 0-255-range-hex-and-combined-hex. (2) base URL: https://mikemol.github.io ; built file https://mikemol.github.io/built-from/<40-hex sha of main>.txt, empty, 200 only for the build being served; the sha is main's head on github.com/mikemol/mikemol.github.io.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T06:11:57Z: PROBE CONTRACT (for luthen-observability:W4880, checked 2026-12-30). (1) page URL: https://mikemol.github.io/blog/2018/02/11/color-safe-palette/ answered 200; heading ids percentages-rgb-cmyk and 0-255-range-hex-and-combined-hex. (2) base URL: https://mikemol.github.io ; built file https://mikemol.github.io/built-from/<40-hex sha of main>.txt, empty, 200 only for the build being served; the sha is main's head on github.com/mikemol/mikemol.github.io. | 2026-12-30T19:03:59Z: The ask was made and luthen-observability:W4880 is recorded done in their queue (pruned 2026-12-30). This repo has not independently read the probe's series. | 2026-12-30T19:04:01Z: no commit: the deliverable was a request to another repo, and the proof is their card's state.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T07:11:17Z",
+      "last_worked": "2026-12-30T19:04:01Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261230T190359Z"
     },
     {
       "symbol": "W29",
@@ -922,19 +919,19 @@
     {
       "symbol": "W39",
       "title": "Draft post: Your Memory Limit Is a Suggestion (swap, cgroups and Kubernetes QoS)",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "On approval: make it a gated post under posts/, then publish by pull request.",
-      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T15:58:41Z: 2026-12-30: warm review (four passes) and cold review (retro R11) run on the draft; findings applied. The draft awaits the operator's approval. | 2026-12-30T18:37:53Z: Operator 2026-12-30: 'Your memory limit is a suggestion is good for publishing.'",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). [measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T13:42:47Z: [cluster measurements moved to private-drafts/your-memory-limit-is-a-suggestion.notes.md] | 2026-12-30T15:58:41Z: 2026-12-30: warm review (four passes) and cold review (retro R11) run on the draft; findings applied. The draft awaits the operator's approval. | 2026-12-30T18:37:53Z: Operator 2026-12-30: 'Your memory limit is a suggestion is good for publishing.' | 2026-12-30T18:41:45Z: PR 31 merged 2026-12-30T18:39:26Z, publish run 52815131102 succeeded; the post is at https://mikemol.github.io/blog/2026/12/30/your-memory-limit-is-a-suggestion/",
       "issued_at": "2026-12-30T13:38:27Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T18:37:53Z",
+      "last_worked": "2026-12-30T18:41:45Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261230T184145Z"
     },
     {
       "symbol": "W40",
@@ -1985,7 +1982,7 @@
     {
       "symbol": "W89",
       "title": "Build and preview the whole site on this host: find the sanctioned way to build and run the pinned diagram renderer image",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1995,13 +1992,11 @@
       "issued_at": "2026-12-30T17:46:13Z",
       "minted_during": "interrupt",
       "caused_by": "W39",
-      "last_worked": "2026-12-30T18:06:30Z",
+      "last_worked": "2026-12-30T19:20:29Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
-        "Containerfile.render",
-        "dodo.py",
-        ".github/workflows/deploy.yml"
+        "Containerfile.render"
       ],
       "size_class": "medium"
     }
