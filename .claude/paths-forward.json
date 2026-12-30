@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 41,
+  "counter": 42,
   "waypoints": [
     {
       "symbol": "W1",
@@ -921,7 +921,7 @@
     },
     {
       "symbol": "W39",
-      "title": "Draft the first new post, on container memory limits and swap, for the operator's approval",
+      "title": "Draft post: Your Memory Limit Is a Suggestion (swap, cgroups and Kubernetes QoS)",
       "status": "blocked",
       "enables": [],
       "touches": [],
@@ -987,7 +987,7 @@
     },
     {
       "symbol": "W41",
-      "title": "Post idea held for the operator, first evidence being the findings of github:W548",
+      "title": "Draft idea: peer reviewer, editor and beta reader are one review with different baselines",
       "status": "blocked",
       "enables": [],
       "touches": [],
@@ -1001,6 +1001,25 @@
       "minted_during": "interrupt",
       "caused_by": "github:W548",
       "last_worked": "2026-12-30T14:13:05Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W42",
+      "title": "Draft held back: the Earley/UDEN note, A Univalent Framework for Logical Theogenesis (drafts/earley.md)",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "operator: decide [sign-off] rework, keep held or drop this draft, since rewording and publishing it are outside the standing grant"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "",
+      "evidence": "2026-12-30T14:15:34Z: Held back by the operator on 2026-12-29 (W18). Operator 2026-12-30: unpublished drafts should each be cards, and topics showing through the public queue are welcome.",
+      "issued_at": "2026-12-30T14:15:32Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-30T14:15:34Z",
       "ticks_blocked": 0,
       "completed": null
     }
@@ -1378,9 +1397,10 @@
     "Mark a card working before its first edit, not at commit time.",
     "Sync nemik-rank weights before choosing the round's cards.",
     "Each nudge tick-open lists is sent, or declined with a reason on the ledger.",
-    "Never push to main without the operator's word; a push to main deploys the public site.",
+    "A change that passes the checks publishes by pull request with auto-merge; new prose, destructive steps and red or bypassed checks wait for the operator.",
     "Quote a reviewer's G1 from the transcript and ledger, never from memory.",
-    "Before blocking on the operator for a credential, try each credential path the session holds, within the grant, and record each result."
+    "Before blocking on the operator for a credential, try each credential path the session holds, within the grant, and record each result.",
+    "Every unpublished draft and draft idea has a card whose title names its topic; the text itself stays out of the public repo until approved."
   ],
   "tick_hooks": []
 }

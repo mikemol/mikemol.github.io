@@ -147,3 +147,5 @@
 2026-12-30T14:08:58Z  status W40  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:13:05Z  interrupt W41  minted    -         "Post idea held for the operator, first evidence being the findings of github:W548"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
 2026-12-30T14:13:05Z  status W41  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:15:32Z  interrupt W42  minted    -         "Draft held back: the Earley/UDEN note, A Univalent Framework for Logical Theogenesis (drafts/earley.md)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-30T14:15:34Z  status W42  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
