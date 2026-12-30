@@ -139,3 +139,7 @@
 2026-12-30T13:36:42Z  interrupt W38  minted    -         "Agree the blog's editorial direction with the operator: reader, voice, cadence, first post"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=resumes:W57
 2026-12-30T13:36:43Z  status W38  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T13:36:44Z  status W23  blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T13:38:18Z  status W38  blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T13:38:27Z  interrupt W39  minted    -         "Draft the first new post, on container memory limits and swap, for the operator's approval"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-30T13:38:28Z  status W39  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T13:39:22Z  status W39  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
