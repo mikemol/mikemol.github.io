@@ -376,7 +376,9 @@
 
 <h1 id="a-color-safe-palette">A Color-Safe Palette<a class="headerlink" href="#a-color-safe-palette" title="Permanent link">&para;</a></h1>
 <h2 id="why-this-page-exists">Why this page exists<a class="headerlink" href="#why-this-page-exists" title="Permanent link">&para;</a></h2>
-<p><a id="motivation-screenshot-only"></a>So, while I've been using <a href="http://jfly.iam.u-tokyo.ac.jp/color/#pallet">this colorblind palette</a> by Masataka Okabe and Kei Ito, the palette is presented only as a screenshot; I can't copy/paste values. Worse, it doesn't come with hex values, which are what I'm most likely to need; <a id="motivation-two-tables"></a>So here's that same palette presented as a pair of tables, one with decimal values for channel percentages, and one with decimal (0-255 range), hex and combined-hex values; <a id="motivation-eight-colours"></a>Both tables describe the same eight colours — black, orange, sky blue, bluish green, yellow, blue, vermilion and reddish purple — and each name below is printed in the colour it names.</p>
+<p><a id="motivation-screenshot-only"></a>So, while I've been using <a href="https://jfly.uni-koeln.de/color/#pallet">this colorblind palette</a> by Masataka Okabe and Kei Ito, the palette is presented only as a screenshot; I can't copy/paste values. Worse, it doesn't come with hex values, which are what I'm most likely to need; <a id="motivation-two-tables"></a>So here's that same palette presented as a pair of tables, one with decimal values for channel percentages, and one with decimal (0-255 range), hex and combined-hex values; <a id="motivation-eight-colours"></a>Both tables describe the same eight colours — black, orange, sky blue, bluish green, yellow, blue, vermilion and reddish purple — and each name below is printed in the colour it names.</p>
+<h2 id="correction">Correction<a class="headerlink" href="#correction" title="Permanent link">&para;</a></h2>
+<p><a id="correction-percentages"></a>Corrected 2026-12-30. The RGB percentages below are now computed from the 0–255 values. Earlier versions of this page copied them from the authors' figure, whose percentages are rounded and, for reddish purple's green, give 60 where its own 0–255 value of 121 is 47. This page also had cyan for bluish green as 95; the figure says 97; <a id="correction-link"></a>the link above now points to the authors' page at its current address.</p>
 <h2 id="percentages-rgb-cmyk">Percentages RGB, CMYK<a class="headerlink" href="#percentages-rgb-cmyk" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -405,7 +407,7 @@
 <tr>
 <td><span style="color:#E69F00; font-weight:bold"> orange </span></td>
 <td>90</td>
-<td>60</td>
+<td>62</td>
 <td>0</td>
 <td>0</td>
 <td>50</td>
@@ -414,9 +416,9 @@
 </tr>
 <tr>
 <td><span style="color:#56B4E9; font-weight:bold"> sky blue </span></td>
-<td>35</td>
-<td>70</td>
-<td>90</td>
+<td>34</td>
+<td>71</td>
+<td>91</td>
 <td>80</td>
 <td>0</td>
 <td>0</td>
@@ -425,18 +427,18 @@
 <tr>
 <td><span style="color:#009E73; font-weight:bold"> bluish green </span></td>
 <td>0</td>
-<td>60</td>
-<td>50</td>
-<td>95</td>
+<td>62</td>
+<td>45</td>
+<td>97</td>
 <td>0</td>
 <td>75</td>
 <td>0</td>
 </tr>
 <tr>
 <td><span style="color:#F0E442; font-weight:bold"> yellow </span></td>
-<td>95</td>
-<td>90</td>
-<td>25</td>
+<td>94</td>
+<td>89</td>
+<td>26</td>
 <td>10</td>
 <td>5</td>
 <td>90</td>
@@ -454,8 +456,8 @@
 </tr>
 <tr>
 <td><span style="color:#D55E00; font-weight:bold"> vermilion </span></td>
-<td>80</td>
-<td>40</td>
+<td>84</td>
+<td>37</td>
 <td>0</td>
 <td>0</td>
 <td>80</td>
@@ -465,8 +467,8 @@
 <tr>
 <td><span style="color:#CC79A7; font-weight:bold"> reddish purple </span></td>
 <td>80</td>
-<td>60</td>
-<td>70</td>
+<td>47</td>
+<td>65</td>
 <td>10</td>
 <td>70</td>
 <td>0</td>
@@ -571,7 +573,7 @@
 </tr>
 </tbody>
 </table>
-<p><a id="hex-is-the-decimal"></a>Each combined-hex value is exactly its own decimal triple written in base sixteen, so the two halves of this table cannot disagree: if a digit were mistyped the value would no longer equal the channels beside it; <a id="channels-are-bounded"></a>Every channel is within its range — 0 to 255 in the decimal table, 0 to 100 in the percentage table — which is what makes a slipped digit detectable rather than merely wrong; <a id="corpus-uses-this-palette"></a>This blog's own Graphviz diagrams draw from this palette, and every palette-family colour literal across those sources is checked against the table on this page — a claim about the repository rather than a restatement of the table, and the one that found thirteen mis-transcribed literals when it was first run.</p>
+<p><a id="hex-is-the-decimal"></a>Each combined-hex value is exactly its own decimal triple written in base sixteen, so the two halves of this table cannot disagree: if a digit were mistyped the value would no longer equal the channels beside it; <a id="channels-are-bounded"></a>Every channel is within its range — 0 to 255 in the decimal table, 0 to 100 in the percentage table; <a id="corpus-uses-this-palette"></a>This blog's own Graphviz diagrams draw from this palette, and every palette-family colour literal across those sources is checked against the table on this page — a claim about the repository rather than a restatement of the table, and the one that found thirteen mis-transcribed literals when it was first run.</p>
 
 
 
