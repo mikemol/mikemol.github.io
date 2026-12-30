@@ -1984,25 +1984,37 @@
       "title": "Build and preview the whole site on this host: find the sanctioned way to build and run the pinned diagram renderer image",
       "status": "working",
       "enables": [],
-      "touches": [],
+      "touches": [
+        "file:dodo.py!w"
+      ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "Render with buildctl as a one-shot: a render stage in Containerfile.render over a git archive of HEAD, exported with type=local; docker buildx does the same in CI.",
-      "evidence": "2026-12-30T17:47:08Z: Host 2026-12-30: no podman or docker by design; buildkitd is socket-activated and this user is in group buildkit, so /usr/bin/buildctl is the sanctioned engine. luthen's checks/oci_runner.py is the alternative seam but is not yet a pinned tool. | 2026-12-30T17:47:44Z: Third option, raised from the operator's question on k3s (untested): buildctl builds the renderer into k3s's image store and a k3s pod runs it with the tree as a hostPath mount, the counterpart of CI's podman run. luthen-observability carded its oci_runner seam as W4898; that runner copies the tree and has no bind mount. | 2026-12-30T17:49:13Z: Host 2026-12-30: nemik builds with buildctl on an in-cluster runner and Flux deploys it; that deploy path is for services. A k3s pod for the render is refused (hostPath is excepted only by declaration, a live working tree may not be read, and pods are applied through luthen's tofu, not kubectl). | 2026-12-30T18:06:30Z: 2026-12-30: buildctl built Containerfile.render from a git archive of HEAD on this host; the version checks and all seven layout engines passed. Not yet done: rendering the diagrams in a stage and exporting them, and the matching CI step.",
+      "next_bounded_step": "Make dodo.py skip or use the BuildKit diagrams export when podman is absent, so a fresh checkout builds the whole site.",
+      "evidence": "2026-12-30T17:47:08Z: Host 2026-12-30: no podman or docker by design; buildkitd is socket-activated and this user is in group buildkit, so /usr/bin/buildctl is the sanctioned engine. luthen's checks/oci_runner.py is the alternative seam but is not yet a pinned tool. | 2026-12-30T17:47:44Z: Third option, raised from the operator's question on k3s (untested): buildctl builds the renderer into k3s's image store and a k3s pod runs it with the tree as a hostPath mount, the counterpart of CI's podman run. luthen-observability carded its oci_runner seam as W4898; that runner copies the tree and has no bind mount. | 2026-12-30T17:49:13Z: Host 2026-12-30: nemik builds with buildctl on an in-cluster runner and Flux deploys it; that deploy path is for services. A k3s pod for the render is refused (hostPath is excepted only by declaration, a live working tree may not be read, and pods are applied through luthen's tofu, not kubectl). | 2026-12-30T18:06:30Z: 2026-12-30: buildctl built Containerfile.render from a git archive of HEAD on this host; the version checks and all seven layout engines passed. Not yet done: rendering the diagrams in a stage and exporting them, and the matching CI step. | 2026-12-30T19:21:29Z: Commit e7b62d1: a diagrams stage drew 38 SVGs on this host with buildctl.",
       "issued_at": "2026-12-30T17:46:13Z",
       "minted_during": "interrupt",
       "caused_by": "W39",
-      "last_worked": "2026-12-30T19:20:29Z",
+      "last_worked": "2026-12-30T19:43:03Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
-        "Containerfile.render"
+        "dodo.py"
       ],
       "size_class": "medium"
     }
   ],
   "residue": [],
-  "leases": [],
+  "leases": [
+    {
+      "tag": "file:dodo.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W89",
+      "base_sha": "e7b62d18897476b0861634c7eee586d736a043cc",
+      "taken_at": "2026-12-30T19:43:03Z",
+      "renewed_at": "2026-12-30T19:43:03Z",
+      "expires_at": "2026-12-30T20:13:03Z"
+    }
+  ],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
   "lock": null,
