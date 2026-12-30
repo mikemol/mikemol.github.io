@@ -1,0 +1,11 @@
+#!/bin/sh
+# The commit gate: what can be judged on this machine in seconds. The build
+# workflow judges the rest (the strict site build needs the pinned renderer, and
+# the privacy audit needs its judge).
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+uv run --locked python -m unittest discover -s tests
+uv run --locked python scripts/build_posts.py --check

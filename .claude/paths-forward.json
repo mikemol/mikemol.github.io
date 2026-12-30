@@ -610,7 +610,7 @@
     {
       "symbol": "W27",
       "title": "Give the blog a local commit gate: mkdocs build --strict, link check, privacy audit, house Python checks",
-      "status": "ready",
+      "status": "working",
       "enables": [
         "W22"
       ],
@@ -622,8 +622,13 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T00:34:03Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        ".githooks/pre-commit"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W28",
