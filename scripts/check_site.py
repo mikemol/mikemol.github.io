@@ -6,8 +6,10 @@ Inside each page's article: a line swallowed into a table as a row, a heading
 marker shown as text, a claim link left as `@key`, and an in-page link whose id
 is not on the page.
 
-Not caught: a section heading missing altogether, and a link to an id on
-another page.
+Not caught: a section heading missing altogether, a link to an id on another
+page, and a swallowed line in a one-column table or containing a pipe (it then
+fills more than one cell). build_posts refuses both table cases at source for
+the generated posts.
 """
 
 from __future__ import annotations
