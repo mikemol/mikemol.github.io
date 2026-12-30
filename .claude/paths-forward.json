@@ -1903,18 +1903,21 @@
       "title": "Gate guard (a): move the check logic into a pinned package that deploy.yml only calls",
       "status": "working",
       "enables": [],
-      "touches": [],
+      "touches": [
+        "file:scripts/build_posts.py!w"
+      ],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T16:36:35Z: Design change: a second checkout of this repo at a pinned commit replaces a new package (same property: the checker is not the change's own). First slice pins check_site; build_posts --check needs a root option before it can run from the pinned copy.",
+      "next_bounded_step": "build_posts.py needs a root option so it can run from the pinned copy; then pin it too.",
+      "evidence": "2026-12-30T16:36:35Z: Design change: a second checkout of this repo at a pinned commit replaces a new package (same property: the checker is not the change's own). First slice pins check_site; build_posts --check needs a root option before it can run from the pinned copy. | 2026-12-30T16:42:04Z: First slice landed: PR 28 merged 2026-12-30T16:39:02Z, publish run 52793730710 succeeded; check_site runs from commit 50b0992f275a57103f48531e060e2735b7b50a4f.",
       "issued_at": "2026-12-30T15:47:33Z",
       "minted_during": "interrupt",
       "caused_by": "W72",
-      "last_worked": "2026-12-30T16:36:35Z",
+      "last_worked": "2026-12-30T16:44:58Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
+        "scripts/build_posts.py",
         ".github/workflows/deploy.yml"
       ],
       "size_class": "small"
@@ -1981,7 +1984,17 @@
     }
   ],
   "residue": [],
-  "leases": [],
+  "leases": [
+    {
+      "tag": "file:scripts/build_posts.py!w",
+      "holder": "(unlocked)",
+      "waypoint": "W85",
+      "base_sha": "f7b226da8fcdbb0ac4cdd1bc8c5fc70c3fe70eaf",
+      "taken_at": "2026-12-30T16:44:58Z",
+      "renewed_at": "2026-12-30T16:44:58Z",
+      "expires_at": "2026-12-30T17:14:58Z"
+    }
+  ],
   "job_id": "06d67ac4",
   "heartbeat": "2026-12-29T19:17:52Z",
   "lock": null,
