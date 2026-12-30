@@ -1605,15 +1605,16 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: decide [sign-off] how to guard the build against itself: a required manual merge for changes under .github and scripts, a second repository holding the check, or accept the risk as sole author"
+        "github",
+        "mtools"
       ],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed.",
+      "blocked_kind": "agent",
+      "next_bounded_step": "Learn from the host and mtools how precommit hooks enforce safety checks, then adopt that here.",
+      "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed. | 2026-12-30T15:44:57Z: Operator 2026-12-30 (uuid 28c4455d-e70e-81c6-af74-aa4bf624e9b1, line 9846): no manual merging of build changes; ask GitHub and mtools sessions how precommit hooks enforce safety checks.",
       "issued_at": "2026-12-30T14:23:42Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:59:39Z",
+      "last_worked": "2026-12-30T15:44:57Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -1756,49 +1757,50 @@
       ],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T15:45:39Z: Source read 2026-12-30: the palette figure at jfly.uni-koeln.de/color/image/pallete.jpg gives reddish purple RGB (204,121,167) and also (80,60,70) percent, so the disagreement is the source's and the post copied it. The page states selection rules but no derivation for the numbers; the 2008 preprint it cites is about a different four-colour set. The figure gives bluish green cyan 97, the post 95: a copying error.",
       "issued_at": "2026-12-30T14:23:49Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:42:21Z",
+      "last_worked": "2026-12-30T15:45:39Z",
       "ticks_blocked": 0,
       "completed": null
     },
     {
       "symbol": "W80",
       "title": "Earley post: a witness cannot fail, nullable rules look unhandled, and no recognizer is linked",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] approve changes to the Earley post's wording and witnesses, outside the standing grant"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T15:46:13Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): 'Fix W80.'",
       "issued_at": "2026-12-30T14:23:50Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:42:22Z",
+      "last_worked": "2026-12-30T15:46:13Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": null,
+      "manifest": [
+        "posts/univalent-earley/checks/earley.py",
+        "posts/univalent-earley/paper.toml"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W81",
       "title": "drafts/earley.md is tracked on main, against the rule that unapproved drafts stay out of git",
-      "status": "blocked",
+      "status": "working",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "operator: decide [sign-off] whether to untrack drafts/earley.md, which stays in history either way, a removal outside the standing grant"
-      ],
+      "blocked_on": [],
       "blocked_kind": "human",
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T15:45:01Z: Operator 2026-12-30 (uuid 28c4455d, line 9846): stop tracking it. The file is kept in private-drafts/; history still holds it.",
       "issued_at": "2026-12-30T14:23:51Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:42:23Z",
+      "last_worked": "2026-12-30T15:45:01Z",
       "ticks_blocked": 0,
       "completed": null
     },
