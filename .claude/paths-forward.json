@@ -518,15 +518,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "github:W537"
+        "resumes:W57"
       ],
       "blocked_kind": "agent",
-      "next_bounded_step": "When a resumes session shows in ListAgents, ask it for the profile, citing W22 and W23. Internal input only: none of its text goes on the blog without the operator's word.",
+      "next_bounded_step": "Read the profile resumes sends the path of, and turn it into proposals for the operator. Internal input only.",
       "evidence": "",
       "issued_at": "2026-12-29T23:05:34Z",
       "minted_during": "interrupt",
       "caused_by": "github:W537",
-      "last_worked": "2026-12-30T11:07:37Z",
+      "last_worked": "2026-12-30T13:32:26Z",
       "ticks_blocked": 0,
       "completed": null
     },
