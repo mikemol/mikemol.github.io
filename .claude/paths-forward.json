@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 37,
+  "counter": 38,
   "waypoints": [
     {
       "symbol": "W1",
@@ -514,21 +514,19 @@
     {
       "symbol": "W23",
       "title": "Consult the resumes session for an operator profile to guide how the blog is built, structured and maintained (github:W537)",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "resumes:W57"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "Read the profile resumes sends the path of, and turn it into proposals for the operator. Internal input only.",
-      "evidence": "",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T13:36:44Z: resumes:W57 delivered the profile (resumes commit 335f307); read 2026-12-30. It is internal and nothing from it is copied into this public repo. The open preferences are W38. no commit: the file is in the resumes repo.",
       "issued_at": "2026-12-29T23:05:34Z",
       "minted_during": "interrupt",
       "caused_by": "github:W537",
-      "last_worked": "2026-12-30T13:32:26Z",
+      "last_worked": "2026-12-30T13:36:44Z",
       "ticks_blocked": 0,
-      "completed": null
+      "completed": "20261230T133644Z"
     },
     {
       "symbol": "W24",
@@ -903,6 +901,25 @@
         }
       ],
       "completed": "20261230T030322Z"
+    },
+    {
+      "symbol": "W38",
+      "title": "Agree the blog's editorial direction with the operator: reader, voice, cadence, first post",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "operator: decide [sign-off] the blog's reader, voice, cadence and first post; these are the operator's own preferences and no source records them, outside any grant"
+      ],
+      "blocked_kind": "human",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-30T13:36:42Z",
+      "minted_during": "interrupt",
+      "caused_by": "resumes:W57",
+      "last_worked": "2026-12-30T13:36:43Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],
