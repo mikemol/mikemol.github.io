@@ -143,3 +143,5 @@
 2026-12-30T13:38:27Z  interrupt W39  minted    -         "Draft the first new post, on container memory limits and swap, for the operator's approval"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-30T13:38:28Z  status W39  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T13:39:22Z  status W39  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:08:51Z  interrupt W40  minted    -         "Get the host's review of the blog under the review protocol, and card what it finds"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-30T14:08:58Z  status W40  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

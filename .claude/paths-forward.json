@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 39,
+  "counter": 40,
   "waypoints": [
     {
       "symbol": "W1",
@@ -935,6 +935,25 @@
       "minted_during": "interrupt",
       "caused_by": "operator",
       "last_worked": "2026-12-30T13:42:47Z",
+      "ticks_blocked": 0,
+      "completed": null
+    },
+    {
+      "symbol": "W40",
+      "title": "Get the host's review of the blog under the review protocol, and card what it finds",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "github"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "2026-12-30T14:08:58Z: Operator 2026-12-30, transcript line 7930, uuid 4abaca86-8465-8dd0-a1a9-a5554f38516a. Request sent to the host the same day.",
+      "issued_at": "2026-12-30T14:08:51Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-30T14:08:58Z",
       "ticks_blocked": 0,
       "completed": null
     }
