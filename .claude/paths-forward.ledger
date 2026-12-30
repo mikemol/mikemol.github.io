@@ -264,3 +264,6 @@
 2026-12-30T15:59:04Z  status W86  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T16:05:15Z  interrupt W88  minted    -         "Post idea: rederive a colour-blind-safe categorical palette from colour theory (Voronoi and Delaunay over simulated colour vision) and compare it with Okabe and Ito's"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W79
 2026-12-30T16:06:43Z  status W79  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T16:12:25Z  status W79  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T16:12:33Z  status W72  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T16:36:13Z  status W85  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
