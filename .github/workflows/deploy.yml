@@ -75,10 +75,21 @@ jobs:
       - name: Test the build guards
         run: uv run --no-dev python -m unittest discover -s tests
 
+      # The checkers that judge a change are not the change's own: they come from
+      # a pinned commit of this repository, so editing those two scripts moves
+      # nothing here until this pin moves. The job still runs the change's code
+      # (its claim witnesses), so this stops a weakened check, not a hostile one.
+      - name: Fetch the pinned checkers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 157d1cf36b6b626033bdcc375055d6386a7dc7ac
+          path: judge
+          persist-credentials: false
+
       # Before the build regenerates anything: what is committed is what the
       # projects produce.
       - name: Check the committed posts are current
-        run: uv run --no-dev python scripts/build_posts.py --check
+        run: uv run --no-dev python -I judge/scripts/build_posts.py --check --root .
 
       - name: Build the pinned renderer
         run: podman build -t localhost/mikemol-render:14.1.2 -f Containerfile.render .
@@ -87,17 +98,6 @@ jobs:
         env:
           REQUIRE_PINNED_RENDERER: "1"
         run: uv run --no-dev mkdocs build --strict
-
-      # The checker that judges a change is not the change's own: it comes from a
-      # pinned commit of this repository, so editing scripts/check_site.py moves
-      # nothing here until this pin moves. The job still runs the change's code
-      # in earlier steps, so this stops a weakened check, not a hostile build.
-      - name: Fetch the pinned checker
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: 50b0992f275a57103f48531e060e2735b7b50a4f
-          path: judge
-          persist-credentials: false
 
       - name: Check the built pages
         run: uv run --no-dev python -I judge/scripts/check_site.py site
