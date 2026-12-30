@@ -499,8 +499,7 @@
       "touches": [],
       "blocked_on": [
         "github",
-        "W28",
-        "W29"
+        "W28"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "With the host's choice of fleet mechanisms, or the defaults stated to it, atomize into child cards.",
@@ -650,23 +649,21 @@
     {
       "symbol": "W29",
       "title": "Declare the wanted GitHub settings in a repo file for the operator to apply",
-      "status": "blocked",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
-      "blocked_on": [
-        "operator: act [sign-off] env -C /home/mikemol/github/mikemol.github.io gh api --method POST repos/mikemol/mikemol.github.io/rulesets --input .github/rulesets/main.json ; then the other two commands in .github/settings.md (account settings, outside the grant). Expected: the ruleset listed, default token read, secret scanning enabled; done when the three checks at the file's end show that"
-      ],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T01:15:19Z: Executed probe 2026-12-29: gh api repos/mikemol/mikemol.github.io/rulesets answered [] (none applied). apply loop cannot: these are GitHub account settings, not host state, W29.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T01:15:19Z: Executed probe 2026-12-29: gh api repos/mikemol/mikemol.github.io/rulesets answered [] (none applied). apply loop cannot: these are GitHub account settings, not host state, W29. | 2026-12-30T02:41:27Z: Operator ruling, typed in the host session 2026-12-30T02:39:32Z (line 673641, uuid c2948140-bc5a-4079-80d6-9a5348568f2f): 'It shouldn't need me to apply settings; the gh command has all the necessary auth.' Read in the transcript by this session before acting. State before: rulesets [], default token write and may approve, secret scanning and push protection disabled. | 2026-12-30T02:42:02Z: Applied 2026-12-30. Ruleset POST returned id 30856349, enforcement active, rules deletion, non_fast_forward, pull_request, required check build; GET rulesets lists it. Workflow permissions read back {default_workflow_permissions: read, can_approve_pull_request_reviews: false}. security_and_analysis read back secret_scanning enabled, secret_scanning_push_protection enabled. no commit: the proof is the API read-back.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T01:15:19Z",
+      "last_worked": "2026-12-30T02:42:02Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T024202Z",
       "manifest": [
         ".github/settings.md",
         ".github/rulesets/main.json"
@@ -801,21 +798,19 @@
     {
       "symbol": "W35",
       "title": "Autopublish: make publishing safe enough that a green gate publishes without asking, then ask the operator to grant it",
-      "status": "blocked",
+      "status": "done",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W29"
-      ],
-      "blocked_kind": "agent",
-      "next_bounded_step": "",
-      "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking. | 2026-12-29T23:41:42Z: Operator 2026-12-29 (line 5091): the default answer to publishing needs to be able to be yes. Taken as standing: privacy audit 0 deny, pull request, merge only on a green run, confirm the deploy's checks. Still asked: new prose, settings, destructive steps, a red or bypassed check. What remains on this card is making the gates enforce it rather than the session. | 2026-12-30T00:41:18Z: The gates are built (W24-W27) and published: main 61f671f through d379aba. The session still enforces the rule; a direct or red push to main is only stopped once the owner applies W29's ruleset. With it, gh pr merge --auto can publish a green change with no session waiting.",
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking. | 2026-12-29T23:41:42Z: Operator 2026-12-29 (line 5091): the default answer to publishing needs to be able to be yes. Taken as standing: privacy audit 0 deny, pull request, merge only on a green run, confirm the deploy's checks. Still asked: new prose, settings, destructive steps, a red or bypassed check. What remains on this card is making the gates enforce it rather than the session. | 2026-12-30T00:41:18Z: The gates are built (W24-W27) and published: main 61f671f through d379aba. The session still enforces the rule; a direct or red push to main is only stopped once the owner applies W29's ruleset. With it, gh pr merge --auto can publish a green change with no session waiting. | 2026-12-30T02:42:04Z: With W29 applied, GitHub now refuses a push to main that is not a pull request with build green. The standing yes (2026-12-29) stands. GitHub auto-merge is not enabled: it is a setting not declared in .github/, so the session still runs the merge. no commit: the proof is the ruleset.",
       "issued_at": "2026-12-29T23:14:00Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T00:41:18Z",
+      "last_worked": "2026-12-30T02:42:04Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T024204Z",
       "warrants": [
         {
           "@context": {
