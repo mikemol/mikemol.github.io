@@ -149,3 +149,5 @@
 2026-12-30T14:13:05Z  status W41  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:15:32Z  interrupt W42  minted    -         "Draft held back: the Earley/UDEN note, A Univalent Framework for Logical Theogenesis (drafts/earley.md)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-30T14:15:34Z  status W42  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:18:26Z  interrupt W43  minted    -         "Gather post ideas from resumes, drawn from what the operator gave it, and card each disclosure-safe one"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
+2026-12-30T14:18:28Z  status W43  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81

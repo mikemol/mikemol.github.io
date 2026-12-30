@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 42,
+  "counter": 43,
   "waypoints": [
     {
       "symbol": "W1",
@@ -1011,15 +1011,62 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: decide [sign-off] rework, keep held or drop this draft, since rewording and publishing it are outside the standing grant"
+        "substrate"
       ],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T14:15:34Z: Held back by the operator on 2026-12-29 (W18). Operator 2026-12-30: unpublished drafts should each be cards, and topics showing through the public queue are welcome.",
+      "blocked_kind": "agent",
+      "next_bounded_step": "Insufficiently substantiated. Revisit when substrate and the related repos supply what the note claims: name the claim and the repo that backs it.",
+      "evidence": "2026-12-30T14:15:34Z: Held back by the operator on 2026-12-29 (W18). Operator 2026-12-30: unpublished drafts should each be cards, and topics showing through the public queue are welcome. | 2026-12-30T14:18:24Z: Operator 2026-12-30: the Earley/UDEN note stays blocked on work from substrate and other repos; it is 'insufficiently substantiated'.",
       "issued_at": "2026-12-30T14:15:32Z",
       "minted_during": "interrupt",
       "caused_by": "operator",
-      "last_worked": "2026-12-30T14:15:34Z",
+      "last_worked": "2026-12-30T14:18:24Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "warrants": [
+        {
+          "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "mtools": "urn:mtools:warrant#"
+          },
+          "@id": "urn:nemik:mikemol.github.io/W42",
+          "prov:wasDerivedFrom": {
+            "@id": "urn:claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81#7b6a0da1-b43c-80de-8684-bff7a05c9648",
+            "@type": "prov:Entity",
+            "prov:generatedAtTime": {
+              "@value": "2026-12-30T14:18:13.821Z",
+              "@type": "xsd:dateTime"
+            },
+            "prov:wasAttributedTo": {
+              "@id": "urn:nemik:operator",
+              "@type": "prov:Agent"
+            },
+            "prov:wasGeneratedBy": {
+              "@id": "urn:nemik:utterance/7b6a0da1-b43c-80de-8684-bff7a05c9648",
+              "@type": "prov:Activity"
+            },
+            "mtools:line": 8188,
+            "mtools:reader": "mikemol-transcriptstruct claude:transcript:-home-mikemol-github-mikemol-github-io/9acbd3f8-7eea-4e2a-a89c-a53b368acb81 --verify 7b6a0da1-b43c-80de-8684-bff7a05c9648 --claim operator --line 8188"
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "W43",
+      "title": "Gather post ideas from resumes, drawn from what the operator gave it, and card each disclosure-safe one",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "resumes"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-30T14:18:26Z",
+      "minted_during": "interrupt",
+      "caused_by": "operator",
+      "last_worked": "2026-12-30T14:18:28Z",
       "ticks_blocked": 0,
       "completed": null
     }
