@@ -45,6 +45,7 @@ jobs:
       - name: Install oxipng
         uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3
         with:
+          version: "2026.12.21"
           install_args: oxipng
 
       - name: Install dependencies
@@ -67,7 +68,9 @@ jobs:
         env:
           OPA_BIN: ${{ runner.temp }}/opa
           MIKEMOL_PRIVACY_POLICY: ${{ runner.temp }}/publish_privacy.rego
-        run: uv run --locked mikemol-privacy-audit . .
+        # --isolated: the audit's tools get their own environment and never
+        # reach the one the site is built in.
+        run: uv run --isolated --locked --only-group dev mikemol-privacy-audit . .
 
       - name: Test the build guards
         run: uv run --no-dev python -m unittest discover -s tests
@@ -97,7 +100,7 @@ jobs:
         run: |
           git -C site init --quiet
           git -C site add --all
-          uv run --locked mikemol-privacy-audit site .
+          uv run --isolated --locked --only-group dev mikemol-privacy-audit site .
           rm -rf site/.git
 
       - name: Mark the build with its commit
