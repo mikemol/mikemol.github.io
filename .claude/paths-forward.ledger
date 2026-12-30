@@ -223,3 +223,7 @@
 2026-12-30T14:23:51Z  interrupt W81  minted    -         "drafts/earley.md is tracked on main, against the rule that unapproved drafts stay out of git"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
 2026-12-30T14:23:52Z  interrupt W82  minted    -         "check_site misses a swallowed line in a one-column table or one containing a pipe"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
 2026-12-30T14:23:53Z  interrupt W83  minted    -         "Site tests render without the site's extensions, and front matter does not escape quotes"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:25:13Z  interrupt W84  minted    -         "Ask mtools: a warrant stores a transcript path that spells the home layout in a public queue (W33)"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:W33
+2026-12-30T14:25:13Z  status W84  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:25:16Z  status W74  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:25:17Z  status W76  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
