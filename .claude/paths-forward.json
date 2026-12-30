@@ -499,7 +499,6 @@
       "touches": [],
       "blocked_on": [
         "github",
-        "W26",
         "W27",
         "W28",
         "W29",
@@ -588,21 +587,21 @@
     {
       "symbol": "W26",
       "title": "Run the pinned privacy audit over source and built site as a gate rung, with its policy named",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T00:17:03Z: Pull request #13: log shows both audits with deny 0 (174 source, 204 built files). Rebase-merged (main 3d16f38); run 52643788193 passed; /built-from returns 200. The audit's refusing side has not been seen in CI. no commit: the proof is the runs.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T00:09:56Z",
+      "last_worked": "2026-12-30T00:17:03Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T001703Z",
       "manifest": [
         ".github/workflows/deploy.yml"
       ],
@@ -804,7 +803,6 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "W26",
         "W27"
       ],
       "blocked_kind": "agent",
