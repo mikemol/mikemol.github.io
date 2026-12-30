@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 38,
+  "counter": 39,
   "waypoints": [
     {
       "symbol": "W1",
@@ -905,19 +905,36 @@
     {
       "symbol": "W38",
       "title": "Agree the blog's editorial direction with the operator: reader, voice, cadence, first post",
+      "status": "done",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [],
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T13:38:18Z: Operator 2026-12-30: 'Yes' to the proposed reader, structure, voice and cadence defaults and to drafting the first post. no commit: a ruling.",
+      "issued_at": "2026-12-30T13:36:42Z",
+      "minted_during": "interrupt",
+      "caused_by": "resumes:W57",
+      "last_worked": "2026-12-30T13:38:18Z",
+      "ticks_blocked": 0,
+      "completed": "20261230T133818Z"
+    },
+    {
+      "symbol": "W39",
+      "title": "Draft the first new post, on container memory limits and swap, for the operator's approval",
       "status": "blocked",
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: decide [sign-off] the blog's reader, voice, cadence and first post; these are the operator's own preferences and no source records them, outside any grant"
+        "operator: decide [sign-off] approve, change or drop the draft text before it goes public; new prose is outside the standing grant"
       ],
       "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "",
-      "issued_at": "2026-12-30T13:36:42Z",
+      "next_bounded_step": "On approval: make it a gated post under posts/, then publish by pull request.",
+      "evidence": "2026-12-30T13:38:28Z: Operator 2026-12-30: yes to drafting. The text goes public only on their approval. | 2026-12-30T13:39:22Z: Draft written in private-drafts/ (git-ignored). Re-run 2026-12-30 on Linux 7.2.7: cap 8 MiB succeeded with max 578, oom_kill 0; MemorySwapMax=0 gave oom-kill. Kubelet branch read at v1.38.0. The k3s probe from the notes was not re-run and is not quoted.",
+      "issued_at": "2026-12-30T13:38:27Z",
       "minted_during": "interrupt",
-      "caused_by": "resumes:W57",
-      "last_worked": "2026-12-30T13:36:43Z",
+      "caused_by": "operator",
+      "last_worked": "2026-12-30T13:39:22Z",
       "ticks_blocked": 0,
       "completed": null
     }

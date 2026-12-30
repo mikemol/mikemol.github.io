@@ -2,6 +2,8 @@ __pycache__/
 .doit.db
 .claude/paths-forward.flock
 .claude/paths-forward.md
+# Drafts the owner has not approved: never committed, so never public.
+/private-drafts/
 .DS_Store
 .tmp/
 .venv/
