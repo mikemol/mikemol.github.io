@@ -275,3 +275,8 @@
 2026-12-30T17:46:15Z  status W89  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T17:47:08Z  status W89  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T18:37:53Z  status W39  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T18:41:45Z  status W39  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:03:54Z  prune W28  edge-pruned writer    "luthen-observability:W4880"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:03:54Z  status W28  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:03:59Z  status W28  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T19:20:29Z  status W89  ready>working writer    "ready -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
