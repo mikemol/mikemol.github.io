@@ -1668,7 +1668,7 @@
     {
       "symbol": "W75",
       "title": "Three things still float: mise, the renderer's fonts, and the dev group installed by uv run",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1678,11 +1678,11 @@
       "issued_at": "2026-12-30T14:23:45Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T14:36:46Z",
+      "last_worked": "2026-12-30T15:07:49Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
-        ".github/workflows/deploy.yml"
+        "Containerfile.render"
       ],
       "size_class": "small"
     },
@@ -1805,7 +1805,7 @@
     {
       "symbol": "W82",
       "title": "check_site misses a swallowed line in a one-column table or one containing a pipe",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
@@ -1815,25 +1815,30 @@
       "issued_at": "2026-12-30T14:23:52Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T15:07:51Z",
+      "ticks_blocked": 0,
+      "completed": null,
+      "manifest": [
+        "scripts/check_site.py"
+      ],
+      "size_class": "small"
     },
     {
       "symbol": "W83",
       "title": "Site tests render without the site's extensions, and front matter does not escape quotes",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T15:07:48Z: Pull request #22 merged as f476435; publish run succeeded. The title escaping shipped in #21. no commit: the proof is the run.",
       "issued_at": "2026-12-30T14:23:53Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:00:01Z",
+      "last_worked": "2026-12-30T15:07:48Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T150748Z",
       "manifest": [
         "tests/test_check_site.py"
       ],
