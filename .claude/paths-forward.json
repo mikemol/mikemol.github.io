@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project_root": "/home/mikemol/github/mikemol.github.io",
-  "counter": 35,
+  "counter": 36,
   "waypoints": [
     {
       "symbol": "W1",
@@ -657,11 +657,11 @@
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": null,
-      "evidence": "2026-12-30T01:15:19Z: Executed probe 2026-12-29: gh api repos/mikemol/mikemol.github.io/rulesets answered [] (none applied). apply loop cannot: these are GitHub account settings, not host state, W29. | 2026-12-30T02:41:27Z: Operator ruling, typed in the host session 2026-12-30T02:39:32Z (line 673641, uuid c2948140-bc5a-4079-80d6-9a5348568f2f): 'It shouldn't need me to apply settings; the gh command has all the necessary auth.' Read in the transcript by this session before acting. State before: rulesets [], default token write and may approve, secret scanning and push protection disabled. | 2026-12-30T02:42:02Z: Applied 2026-12-30. Ruleset POST returned id 30856349, enforcement active, rules deletion, non_fast_forward, pull_request, required check build; GET rulesets lists it. Workflow permissions read back {default_workflow_permissions: read, can_approve_pull_request_reviews: false}. security_and_analysis read back secret_scanning enabled, secret_scanning_push_protection enabled. no commit: the proof is the API read-back.",
+      "evidence": "2026-12-30T01:15:19Z: Executed probe 2026-12-29: gh api repos/mikemol/mikemol.github.io/rulesets answered [] (none applied). apply loop cannot: these are GitHub account settings, not host state, W29. | 2026-12-30T02:41:27Z: Operator ruling, typed in the host session 2026-12-30T02:39:32Z (line 673641, uuid c2948140-bc5a-4079-80d6-9a5348568f2f): 'It shouldn't need me to apply settings; the gh command has all the necessary auth.' Read in the transcript by this session before acting. State before: rulesets [], default token write and may approve, secret scanning and push protection disabled. | 2026-12-30T02:42:02Z: Applied 2026-12-30. Ruleset POST returned id 30856349, enforcement active, rules deletion, non_fast_forward, pull_request, required check build; GET rulesets lists it. Workflow permissions read back {default_workflow_permissions: read, can_approve_pull_request_reviews: false}. security_and_analysis read back secret_scanning enabled, secret_scanning_push_protection enabled. no commit: the proof is the API read-back. | 2026-12-30T02:42:54Z: Checked 2026-12-30: ruleset 30856349 has bypass_actors [] and current_user_can_bypass never; a job named build runs on pull requests (run 52664981650 on PR 15). Landing from now on: a pull request per stack, merged by rebase when build is green; no bypass is declared. Flow: mikemol-commit (local gate), privacy audit, push a branch over HTTPS, gh pr create, gh pr merge --rebase --match-head-commit, fetch, rebase --onto origin/main, then the deploy's checks. A rebase merge rewrites shas, so a card cites the sha on origin/main.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T02:42:02Z",
+      "last_worked": "2026-12-30T02:42:54Z",
       "ticks_blocked": 0,
       "completed": "20261230T024202Z",
       "manifest": [
@@ -839,6 +839,25 @@
           }
         }
       ]
+    },
+    {
+      "symbol": "W36",
+      "title": "Ask mtools: mikemol-commit should read the repo's declared landing path and print the right next step, not 'push origin HEAD:main'",
+      "status": "blocked",
+      "enables": [],
+      "touches": [],
+      "blocked_on": [
+        "mtools:W4955"
+      ],
+      "blocked_kind": "agent",
+      "next_bounded_step": "",
+      "evidence": "",
+      "issued_at": "2026-12-30T02:43:50Z",
+      "minted_during": "interrupt",
+      "caused_by": "mikemol.github.io:W29",
+      "last_worked": "2026-12-30T02:45:25Z",
+      "ticks_blocked": 0,
+      "completed": null
     }
   ],
   "residue": [],
