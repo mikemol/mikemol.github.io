@@ -499,10 +499,8 @@
       "touches": [],
       "blocked_on": [
         "github",
-        "W27",
         "W28",
-        "W29",
-        "W32"
+        "W29"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "With the host's choice of fleet mechanisms, or the defaults stated to it, atomize into child cards.",
@@ -610,21 +608,21 @@
     {
       "symbol": "W27",
       "title": "Give the blog a local commit gate: mkdocs build --strict, link check, privacy audit, house Python checks",
-      "status": "working",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T00:34:29Z: Landed e720069: the hook ran on its own commit (8 tests OK, build_posts OK). Not seen refusing. Enabled here with core.hooksPath. The fleet's bazel gate is not adopted.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T00:34:03Z",
+      "last_worked": "2026-12-30T00:34:29Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T003429Z",
       "manifest": [
         ".githooks/pre-commit"
       ],
@@ -722,20 +720,21 @@
     {
       "symbol": "W32",
       "title": "Design: stay on MkDocs 1.x or move to a maintained successor",
-      "status": "ready",
+      "status": "done",
       "enables": [
         "W22"
       ],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
-      "next_bounded_step": "",
-      "evidence": "",
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T00:34:30Z: Design: stay on MkDocs 1.x for now. uv.lock pins mkdocs 1.6.1 and mkdocs-material 9.7.7 and CI syncs --locked, so no 2.0 arrives unreviewed. Revisit on a security alert against either, or a feature the blog needs that 1.x lacks. No migration evaluated. no commit: a design ruling.",
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": null,
-      "ticks_blocked": 0
+      "last_worked": "2026-12-30T00:34:30Z",
+      "ticks_blocked": 0,
+      "completed": "20261230T003430Z"
     },
     {
       "symbol": "W33",
@@ -804,13 +803,11 @@
     {
       "symbol": "W35",
       "title": "Autopublish: make publishing safe enough that a green gate publishes without asking, then ask the operator to grant it",
-      "status": "blocked",
+      "status": "ready",
       "enables": [],
       "touches": [],
-      "blocked_on": [
-        "W27"
-      ],
-      "blocked_kind": "agent",
+      "blocked_on": [],
+      "blocked_kind": null,
       "next_bounded_step": "",
       "evidence": "2026-12-29T23:14:01Z: Operator 2026-12-29: 'we should be aiming toward autopublish as we shore up things and get them safer. CI/CD.' A direction, not yet a grant to push without asking. | 2026-12-29T23:41:42Z: Operator 2026-12-29 (line 5091): the default answer to publishing needs to be able to be yes. Taken as standing: privacy audit 0 deny, pull request, merge only on a green run, confirm the deploy's checks. Still asked: new prose, settings, destructive steps, a red or bypassed check. What remains on this card is making the gates enforce it rather than the session.",
       "issued_at": "2026-12-29T23:14:00Z",
