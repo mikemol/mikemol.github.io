@@ -518,7 +518,7 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "resumes"
+        "github:W537"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "When a resumes session shows in ListAgents, ask it for the profile, citing W22 and W23. Internal input only: none of its text goes on the blog without the operator's word.",
@@ -526,7 +526,7 @@
       "issued_at": "2026-12-29T23:05:34Z",
       "minted_during": "interrupt",
       "caused_by": "github:W537",
-      "last_worked": "2026-12-29T23:05:39Z",
+      "last_worked": "2026-12-30T11:07:37Z",
       "ticks_blocked": 0,
       "completed": null
     },
@@ -634,7 +634,7 @@
       ],
       "touches": [],
       "blocked_on": [
-        "luthen-observability:W4850"
+        "luthen-observability:W4880"
       ],
       "blocked_kind": "agent",
       "next_bounded_step": "",
@@ -642,7 +642,7 @@
       "issued_at": "2026-12-29T23:05:46Z",
       "minted_during": "interrupt",
       "caused_by": "W22",
-      "last_worked": "2026-12-30T06:11:57Z",
+      "last_worked": "2026-12-30T07:11:17Z",
       "ticks_blocked": 0,
       "completed": null
     },
