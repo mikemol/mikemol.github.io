@@ -208,3 +208,18 @@
 2026-12-30T14:22:36Z  status W71  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:22:37Z  status W44  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:22:39Z  status W43  blocked>done writer    "blocked -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:23:08Z  redact W39  redacted  --        "sha256:f56f6e4f043f n=1"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:23:09Z  redact W39  redacted  --        "sha256:62724d99e70b n=1"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:23:10Z  redact W33  redacted  --        "sha256:ef964bd0172d n=1"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:23:42Z  interrupt W72  minted    -         "A PR can weaken the required build check it is judged by, then auto-merge itself"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:43Z  interrupt W73  minted    -         "build_posts --check cannot see a stale post, since it regenerates what it compares against"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:44Z  interrupt W74  minted    -         "deploy.yml has no concurrency group, so an older run can publish over a newer one"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:45Z  interrupt W75  minted    -         "Three things still float: mise, the renderer's fonts, and the dev group installed by uv run"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:46Z  interrupt W76  minted    -         "The site build is not strict, though the commit hook's comment says it is"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:47Z  interrupt W77  minted    -         "Done cards W24, W25 and W27 have titles claiming what did not land"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:48Z  interrupt W78  minted    -         "build_posts runs checks/palette.py for every project that declares tables"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:49Z  interrupt W79  minted    -         "Palette post: reddish purple's G disagrees between tables, and the membership witness is circular"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:50Z  interrupt W80  minted    -         "Earley post: a witness cannot fail, nullable rules look unhandled, and no recognizer is linked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:51Z  interrupt W81  minted    -         "drafts/earley.md is tracked on main, against the rule that unapproved drafts stay out of git"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:52Z  interrupt W82  minted    -         "check_site misses a swallowed line in a one-column table or one containing a pipe"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:23:53Z  interrupt W83  minted    -         "Site tests render without the site's extensions, and front matter does not escape quotes"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
