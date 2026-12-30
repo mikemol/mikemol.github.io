@@ -1601,17 +1601,20 @@
     {
       "symbol": "W72",
       "title": "A PR can weaken the required build check it is judged by, then auto-merge itself",
-      "status": "ready",
+      "status": "blocked",
       "enables": [],
       "touches": [],
-      "blocked_on": [],
-      "blocked_kind": null,
+      "blocked_on": [
+        "W85",
+        "W86"
+      ],
+      "blocked_kind": "agent",
       "next_bounded_step": "Once mtools adds its detail, put the options (a) plus (b) to the operator.",
       "evidence": "2026-12-30T14:59:39Z: Applied 2026-12-30 under the settings ruling and read back: the build check is now bound to app 15368 (GitHub Actions). The self-weakening case is not closed. | 2026-12-30T15:44:57Z: Operator 2026-12-30 (uuid 28c4455d-e70e-81c6-af74-aa4bf624e9b1, line 9846): no manual merging of build changes; ask GitHub and mtools sessions how precommit hooks enforce safety checks. | 2026-12-30T15:47:59Z: mtools (its W4975) 2026-12-30: no shipped tool stops a change editing its own pre-commit or CI definition; mtools relies on a pinned lander and a second party. It suggests CODEOWNERS review or a base-branch check; the former needs a human reviewer the operator has declined. A limit to test for any base-branch check: a PR workflow can report a job of the same name through the same Actions app. | 2026-12-30T15:58:13Z: Operator ruling 2026-12-30T15:55:25Z (host line 681185, uuid b90a31a0-c3f9-85db-b404-9534810458e4), 'W72, belt and suspenders': both W85 (judge pinned outside the PR) and W86 (gate-input PRs need a host-review status on the head sha). Mutant rows stay in W87. W86's design goes to the host before any code.",
       "issued_at": "2026-12-30T14:23:42Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T15:58:13Z",
+      "last_worked": "2026-12-30T16:12:33Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
@@ -1774,19 +1777,19 @@
     {
       "symbol": "W79",
       "title": "Palette post: reddish purple's G disagrees between tables, and the membership witness is circular",
-      "status": "working",
+      "status": "done",
       "enables": [],
       "touches": [],
       "blocked_on": [],
-      "blocked_kind": "human",
-      "next_bounded_step": "",
-      "evidence": "2026-12-30T15:45:39Z: Source read 2026-12-30: the palette figure at jfly.uni-koeln.de/color/image/pallete.jpg gives reddish purple RGB (204,121,167) and also (80,60,70) percent, so the disagreement is the source's and the post copied it. The page states selection rules but no derivation for the numbers; the 2008 preprint it cites is about a different four-colour set. The figure gives bluish green cyan 97, the post 95: a copying error. | 2026-12-30T16:05:33Z: 2026-12-30: searched further, found no published derivation (not exhaustive). Comparing the source's percentage column with its own 0-255 values: it reads as rounded by hand, each entry within 5 points of exact, except reddish purple green (60 stated, 47.5 computed). Inferred: a slip in that one entry. No rederivation is needed to correct the post. | 2026-12-30T16:06:43Z: Operator 2026-12-30, after being offered fix (a): 'Yes. And ensure the post includes note of the correction.'",
+      "blocked_kind": null,
+      "next_bounded_step": null,
+      "evidence": "2026-12-30T15:45:39Z: Source read 2026-12-30: the palette figure at jfly.uni-koeln.de/color/image/pallete.jpg gives reddish purple RGB (204,121,167) and also (80,60,70) percent, so the disagreement is the source's and the post copied it. The page states selection rules but no derivation for the numbers; the 2008 preprint it cites is about a different four-colour set. The figure gives bluish green cyan 97, the post 95: a copying error. | 2026-12-30T16:05:33Z: 2026-12-30: searched further, found no published derivation (not exhaustive). Comparing the source's percentage column with its own 0-255 values: it reads as rounded by hand, each entry within 5 points of exact, except reddish purple green (60 stated, 47.5 computed). Inferred: a slip in that one entry. No rederivation is needed to correct the post. | 2026-12-30T16:06:43Z: Operator 2026-12-30, after being offered fix (a): 'Yes. And ensure the post includes note of the correction.' | 2026-12-30T16:12:25Z: PR 27 merged 2026-12-30T16:09:30Z, commit 50b0992f275a57103f48531e060e2735b7b50a4f on main, deploy run 52788336842 watched to completion.",
       "issued_at": "2026-12-30T14:23:49Z",
       "minted_during": "interrupt",
       "caused_by": "github:W548",
-      "last_worked": "2026-12-30T16:06:43Z",
+      "last_worked": "2026-12-30T16:12:25Z",
       "ticks_blocked": 0,
-      "completed": null,
+      "completed": "20261230T161225Z",
       "manifest": [
         "posts/color-safe-palette/checks/palette.py",
         "posts/color-safe-palette/warrants.bib"
@@ -1898,27 +1901,23 @@
     {
       "symbol": "W85",
       "title": "Gate guard (a): move the check logic into a pinned package that deploy.yml only calls",
-      "status": "ready",
+      "status": "working",
       "enables": [],
       "touches": [],
       "blocked_on": [],
       "blocked_kind": null,
       "next_bounded_step": "",
-      "evidence": "",
+      "evidence": "2026-12-30T16:36:35Z: Design change: a second checkout of this repo at a pinned commit replaces a new package (same property: the checker is not the change's own). First slice pins check_site; build_posts --check needs a root option before it can run from the pinned copy.",
       "issued_at": "2026-12-30T15:47:33Z",
       "minted_during": "interrupt",
       "caused_by": "W72",
-      "last_worked": "2026-12-30T15:58:15Z",
+      "last_worked": "2026-12-30T16:36:35Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [
-        ".github/workflows/deploy.yml",
-        "pyproject.toml",
-        "uv.lock",
-        "scripts/check_site.py",
-        "scripts/build_posts.py"
+        ".github/workflows/deploy.yml"
       ],
-      "size_class": "medium"
+      "size_class": "small"
     },
     {
       "symbol": "W86",
@@ -1927,15 +1926,15 @@
       "enables": [],
       "touches": [],
       "blocked_on": [
-        "operator: act [credential] create a GitHub App for the review gate (github.com/settings/apps/new; permissions: checks write, contents read, pull requests read; webhook off; install on mikemol.github.io only), after deciding where its private key is held"
+        "luthen-observability:W4892"
       ],
-      "blocked_kind": "human",
+      "blocked_kind": "agent",
       "next_bounded_step": "Host reviews the design sent 2026-12-30; then try both forgeries on a throwaway PR before relying on the check.",
-      "evidence": "2026-12-30T16:03:41Z: Ran 2026-12-30 on throwaway PR 26 (closed, branch deleted), sha d1552b0e3dfa55d96b7da5b362b29604b03eee4c: a PR workflow posted host-review=success on its own head (creator github-actions[bot]) despite the read-only default token, and its job named gate-review succeeded under app 15368. Both forgeries pass. A check on the status creator would reject the first, not the second. no machine-held source: no App exists yet (W86). | 2026-12-30T16:05:28Z: 2026-12-30: host proposed custody in luthen's OpenBao with a luthen service posting the check; asked luthen-observability to card it and name the key path. Operator steps once named: create the App (checks write, pull requests read, this repo only), install it, put its key in OpenBao at that path.",
+      "evidence": "2026-12-30T16:03:41Z: Ran 2026-12-30 on throwaway PR 26 (closed, branch deleted), sha d1552b0e3dfa55d96b7da5b362b29604b03eee4c: a PR workflow posted host-review=success on its own head (creator github-actions[bot]) despite the read-only default token, and its job named gate-review succeeded under app 15368. Both forgeries pass. A check on the status creator would reject the first, not the second. no machine-held source: no App exists yet (W86). | 2026-12-30T16:05:28Z: 2026-12-30: host proposed custody in luthen's OpenBao with a luthen service posting the check; asked luthen-observability to card it and name the key path. Operator steps once named: create the App (checks write, pull requests read, this repo only), install it, put its key in OpenBao at that path. | 2026-12-30T16:09:28Z: luthen-observability carded the service as luthen-observability:W4892; it will answer whether OpenBao serves workloads, by which auth method, and the key path. Operator has nothing to run until then. | 2026-12-30T16:19:37Z: luthen-observability:W4892 answered 2026-12-30 from terraform: OpenBao serves readers with periodic role tokens held in a k8s Secret (no workload-identity auth method); proposed key path secret/luthen/github/gate-review-app, fields app_id, installation_id, private_key, written once by the operator from a tmpfs copy, as for the runner App. luthen takes the token-or-k8s-auth choice to the host.",
       "issued_at": "2026-12-30T15:47:33Z",
       "minted_during": "interrupt",
       "caused_by": "W72",
-      "last_worked": "2026-12-30T16:05:28Z",
+      "last_worked": "2026-12-30T16:19:37Z",
       "ticks_blocked": 0,
       "completed": null,
       "manifest": [

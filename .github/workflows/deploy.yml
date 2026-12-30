@@ -88,8 +88,19 @@ jobs:
           REQUIRE_PINNED_RENDERER: "1"
         run: uv run --no-dev mkdocs build --strict
 
+      # The checker that judges a change is not the change's own: it comes from a
+      # pinned commit of this repository, so editing scripts/check_site.py moves
+      # nothing here until this pin moves. The job still runs the change's code
+      # in earlier steps, so this stops a weakened check, not a hostile build.
+      - name: Fetch the pinned checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 50b0992f275a57103f48531e060e2735b7b50a4f
+          path: judge
+          persist-credentials: false
+
       - name: Check the built pages
-        run: uv run --no-dev python scripts/check_site.py site
+        run: uv run --no-dev python -I judge/scripts/check_site.py site
 
       # The audit reads what git tracks, so the built site is staged in a
       # throwaway repository that is removed before the upload.
