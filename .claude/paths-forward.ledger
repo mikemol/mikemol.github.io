@@ -132,3 +132,5 @@
 2026-12-30T02:42:02Z  status W29  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T02:42:02Z  status W35  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T02:42:04Z  status W35  ready>done writer    "ready -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T02:43:50Z  interrupt W36  minted    -         "Ask mtools: mikemol-commit should read the repo's declared landing path and print the right next step, not 'push origin HEAD:main'"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=mikemol.github.io:W29
+2026-12-30T02:43:55Z  status W36  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
