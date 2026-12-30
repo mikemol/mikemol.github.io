@@ -15,7 +15,7 @@
 
 @misc{motivation-screenshot-only,
   section = {motivation},
-  claim   = {So, while I've been using [this colorblind palette](http://jfly.iam.u-tokyo.ac.jp/color/#pallet) by Masataka Okabe and Kei Ito, the palette is presented only as a screenshot; I can't copy/paste values. Worse, it doesn't come with hex values, which are what I'm most likely to need.},
+  claim   = {So, while I've been using [this colorblind palette](https://jfly.uni-koeln.de/color/#pallet) by Masataka Okabe and Kei Ito, the palette is presented only as a screenshot; I can't copy/paste values. Worse, it doesn't come with hex values, which are what I'm most likely to need.},
   check   = {claim:okabe-ito-membership}
 }
 
@@ -31,6 +31,18 @@
   check   = {claim:channels-in-range}
 }
 
+@misc{correction-percentages,
+  section = {correction},
+  claim   = {Corrected 2026-12-30. The RGB percentages below are now computed from the 0--255 values. Earlier versions of this page copied them from the authors' figure, whose percentages are rounded and, for reddish purple's green, give 60 where its own 0--255 value of 121 is 47. This page also had cyan for bluish green as 95; the figure says 97.},
+  check   = {claim:correction}
+}
+
+@misc{correction-link,
+  section = {correction}, from = {correction-percentages}, join = {; },
+  claim   = {the link above now points to the authors' page at its current address.},
+  check   = {claim:okabe-ito-membership}
+}
+
 @misc{hex-is-the-decimal,
   section = {hex},
   claim   = {Each combined-hex value is exactly its own decimal triple written in base sixteen, so the two halves of this table cannot disagree: if a digit were mistyped the value would no longer equal the channels beside it.},
@@ -39,7 +51,7 @@
 
 @misc{channels-are-bounded,
   section = {hex},
-  claim   = {Every channel is within its range --- 0 to 255 in the decimal table, 0 to 100 in the percentage table --- which is what makes a slipped digit detectable rather than merely wrong.},
+  claim   = {Every channel is within its range --- 0 to 255 in the decimal table, 0 to 100 in the percentage table.},
   check   = {claim:channels-in-range}
 }
 

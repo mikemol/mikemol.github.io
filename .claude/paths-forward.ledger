@@ -250,3 +250,17 @@
 2026-12-30T15:16:10Z  status W82  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T15:45:01Z  status W81  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T15:46:13Z  status W80  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:47:33Z  interrupt W85  minted    -         "Gate guard (a): move the check logic into a pinned package that deploy.yml only calls"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W550
+2026-12-30T15:47:33Z  interrupt W86  minted    -         "Gate guard (b): a pinned check that fails a PR touching the gate unless its sha has a host-review status"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W550
+2026-12-30T15:47:34Z  interrupt W87  minted    -         "Gate guard (c): mutant rows for check_site, the privacy audit and build_posts --check"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W550
+2026-12-30T15:47:40Z  status W85  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:47:40Z  status W86  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:47:40Z  status W87  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:58:13Z  status W72  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:58:15Z  status W85  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:58:18Z  status W86  blocked>ready writer    "blocked -> ready"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:58:46Z  status W80  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:58:48Z  status W81  working>done writer    "working -> done"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T15:59:04Z  status W86  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T16:05:15Z  interrupt W88  minted    -         "Post idea: rederive a colour-blind-safe categorical palette from colour theory (Voronoi and Delaunay over simulated colour vision) and compare it with Okabe and Ito's"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=W79
+2026-12-30T16:06:43Z  status W79  blocked>working writer    "blocked -> working"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
