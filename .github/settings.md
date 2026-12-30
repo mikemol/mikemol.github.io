@@ -8,7 +8,15 @@ were applied that day. Run from the repository root.
 ## `main` is protected
 
 No deletion, no force push, and changes arrive by pull request with the `build`
-check green. No approving review is required: there is one maintainer.
+check green, as reported by GitHub Actions (app 15368) and by nothing else. No
+approving review is required: there is one maintainer.
+
+What this does not stop: the check is defined by the workflow in the pull
+request itself, so a change that weakens the workflow is judged by the weakened
+one.
+
+To change an applied ruleset:
+`gh api --method PUT repos/mikemol/mikemol.github.io/rulesets/30856349 --input .github/rulesets/main.json`
 
     gh api --method POST repos/mikemol/mikemol.github.io/rulesets --input .github/rulesets/main.json
 

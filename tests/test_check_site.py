@@ -11,6 +11,9 @@ import markdown
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_site.py"
 DEFECTS = runpy.run_path(str(SCRIPT))["defects"]
 TABLE = "| a | b |\n| --- | --- |\n| 1 | 2 |\n"
+# The site's own list (mkdocs.yml markdown_extensions) and the tables mkdocs adds.
+EXTENSIONS = ["tables", "toc", "admonition", "pymdownx.highlight"]
+EXTENSIONS += ["pymdownx.superfences"]
 
 
 def found(source: str) -> str:
@@ -20,7 +23,7 @@ def found(source: str) -> str:
         The defect lines joined.
 
     """
-    body = markdown.markdown(source, extensions=["tables"])
+    body = markdown.markdown(source, extensions=EXTENSIONS)
     return "\n".join(DEFECTS(f"<article>{body}</article>"))
 
 
