@@ -145,3 +145,5 @@
 2026-12-30T13:39:22Z  status W39  working>blocked writer    "working -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
 2026-12-30T14:08:51Z  interrupt W40  minted    -         "Get the host's review of the blog under the review protocol, and card what it finds"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=operator
 2026-12-30T14:08:58Z  status W40  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
+2026-12-30T14:13:05Z  interrupt W41  minted    -         "Post idea held for the operator, first evidence being the findings of github:W548"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81  evidence=github:W548
+2026-12-30T14:13:05Z  status W41  ready>blocked writer    "ready -> blocked"  session=9acbd3f8-7eea-4e2a-a89c-a53b368acb81
